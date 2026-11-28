@@ -1,0 +1,289 @@
+{
+  "schema": "jev-research-evidence-v1",
+  "verified_on": "2026-11-03",
+  "source_reports": [
+    {
+      "run": "full-clean-20261024T132502-8737a7",
+      "sha256": "d583f8957ec37ba2116042657b0ae032d22259f15f56f26c0ef9caa4102de2a2"
+    },
+    {
+      "run": "full-clean-20261031T145823-9256e3",
+      "sha256": "f67f5e91cef3fdb143e59d1393697cf3f296c4a9337763b71ed7a47ca2b375a8"
+    }
+  ],
+  "tasks": 50,
+  "scenes_per_task": 10,
+  "initial_fingerprints_match": true,
+  "summary": [
+    {
+      "mode": "pi05-native",
+      "episodes": 500,
+      "successes": 355,
+      "success_rate": 0.71,
+      "vla_calls": 3387,
+      "gate_calls": 0,
+      "vla_request_seconds": 324.2380573041228,
+      "gate_request_seconds": 0,
+      "rollout_seconds": 68223.87765203924
+    },
+    {
+      "mode": "pi05-random-sparse",
+      "episodes": 500,
+      "successes": 361,
+      "success_rate": 0.722,
+      "vla_calls": 3659,
+      "gate_calls": 0,
+      "vla_request_seconds": 349.53749982044246,
+      "gate_request_seconds": 0,
+      "rollout_seconds": 67046.67801239503
+    },
+    {
+      "mode": "pi05-decider-sparse",
+      "episodes": 500,
+      "successes": 377,
+      "success_rate": 0.754,
+      "vla_calls": 3550,
+      "gate_calls": 1760,
+      "vla_request_seconds": 339.0577786220674,
+      "gate_request_seconds": 538.3288519433481,
+      "rollout_seconds": 65800.41069554411
+    },
+    {
+      "mode": "pi05-checkpoint-replan",
+      "episodes": 500,
+      "successes": 381,
+      "success_rate": 0.762,
+      "vla_calls": 3704,
+      "gate_calls": 0,
+      "vla_request_seconds": 348.9413622642809,
+      "gate_request_seconds": 0,
+      "rollout_seconds": 63873.12081144394
+    }
+  ],
+  "paired_results": [
+    {
+      "reference": "pi05-native",
+      "supplement": "pi05-decider-sparse",
+      "gains": 44,
+      "losses": 22
+    },
+    {
+      "reference": "pi05-native",
+      "supplement": "pi05-checkpoint-replan",
+      "gains": 48,
+      "losses": 22
+    },
+    {
+      "reference": "pi05-decider-sparse",
+      "supplement": "pi05-checkpoint-replan",
+      "gains": 39,
+      "losses": 35
+    }
+  ],
+  "videos": [
+    {
+      "id": "handover_block-1004",
+      "mode": "pi05-native",
+      "success": false,
+      "status": "native_step_budget",
+      "steps": 800,
+      "vla_calls": 16,
+      "gate_calls": 0,
+      "initial_fingerprint": "5051ebd1f1889c7d29fc1713aeb97a0070f9ef8114043cdee86fdb80f71819db",
+      "video_bytes": 191888,
+      "video_sha256": "80c327fe706a8b1d21ef5d3d3edf96204ca7676d08365ed111a254c8b4553cef",
+      "result_sha256": "61c15a9555e5cc8a3d39fe078c95f1c1ee5142532ed2653725fd2be17d3089ae",
+      "source_run": "full-clean-20261024T132502-8737a7",
+      "source_member": "output/evaluation/handover_block-1004--pi05-native/rollout.mp4"
+    },
+    {
+      "id": "handover_block-1004",
+      "mode": "pi05-decider-sparse",
+      "success": true,
+      "status": "success",
+      "steps": 362,
+      "vla_calls": 9,
+      "gate_calls": 4,
+      "initial_fingerprint": "5051ebd1f1889c7d29fc1713aeb97a0070f9ef8114043cdee86fdb80f71819db",
+      "video_bytes": 91571,
+      "video_sha256": "f5393dae9b16802cf429ae06ac837fb1c93287a84dccdfb6b29bd18e973693fc",
+      "result_sha256": "2e47774ea7ce8c57338603c6961ec9da57f656341f9923497ad804da742bcd9c",
+      "source_run": "full-clean-20261024T132502-8737a7",
+      "source_member": "output/evaluation/handover_block-1004--pi05-decider-sparse/rollout.mp4"
+    },
+    {
+      "id": "click_bell-1003",
+      "mode": "pi05-native",
+      "success": true,
+      "status": "success",
+      "steps": 65,
+      "vla_calls": 2,
+      "gate_calls": 0,
+      "initial_fingerprint": "15965e3ab5f7babe2f1be13a04a8603d3c3b2f34ad09d4a498f9f2ffa8068207",
+      "video_bytes": 22893,
+      "video_sha256": "bd189274a7f535ae1b462ffad72fb37514f9950cb9cebb24f281725299603165",
+      "result_sha256": "0bb81382810f0fa987af1a78e125d4cab0ef53f1e98f887c14b495357947c38e",
+      "source_run": "full-clean-20261024T132502-8737a7",
+      "source_member": "output/evaluation/click_bell-1003--pi05-native/rollout.mp4"
+    },
+    {
+      "id": "click_bell-1003",
+      "mode": "pi05-checkpoint-replan",
+      "success": false,
+      "status": "native_step_budget",
+      "steps": 400,
+      "vla_calls": 9,
+      "gate_calls": 0,
+      "initial_fingerprint": "15965e3ab5f7babe2f1be13a04a8603d3c3b2f34ad09d4a498f9f2ffa8068207",
+      "video_bytes": 67204,
+      "video_sha256": "17a9f1287d6800357aceb48c31e0f2542df37e102b897b5b0c4e14bf43a21646",
+      "result_sha256": "db1f44f60b4a044d26dc5eab831f9e9b7fec635f665cefbb74e4f7922ec5c64a",
+      "source_run": "full-clean-20261031T145823-9256e3",
+      "source_member": "output/evaluation/click_bell-1003--pi05-checkpoint-replan/rollout.mp4"
+    },
+    {
+      "id": "put_bottles_dustbin-1001",
+      "mode": "pi05-native",
+      "success": false,
+      "status": "native_step_budget",
+      "steps": 1700,
+      "vla_calls": 34,
+      "gate_calls": 0,
+      "initial_fingerprint": "4eb1ba32dd6f337be18c7e25b19bc32833632356a1c00b5e0adedcd36ef16052",
+      "video_bytes": 479068,
+      "video_sha256": "d690a3be85a7a4756009136ada9c14b036da06ba6fd8f991f36695c9f4b786fe",
+      "result_sha256": "bea2f436a76bf5fd20fbd89ff6d28e66f812b6ee9aa7c9d1a08bb4246a4a597d",
+      "source_run": "full-clean-20261024T132502-8737a7",
+      "source_member": "output/evaluation/put_bottles_dustbin-1001--pi05-native/rollout.mp4"
+    },
+    {
+      "id": "put_bottles_dustbin-1001",
+      "mode": "pi05-checkpoint-replan",
+      "success": true,
+      "status": "success",
+      "steps": 659,
+      "vla_calls": 15,
+      "gate_calls": 0,
+      "initial_fingerprint": "4eb1ba32dd6f337be18c7e25b19bc32833632356a1c00b5e0adedcd36ef16052",
+      "video_bytes": 290898,
+      "video_sha256": "c996917caa77453681b51c87457ae3ec5f3ed7b4241908ff4f9e3c8a76cc190a",
+      "result_sha256": "bca6817a0d4985d1dc1462c909d34717c22210e957ddb57a7672308413e20b9c",
+      "source_run": "full-clean-20261031T145823-9256e3",
+      "source_member": "output/evaluation/put_bottles_dustbin-1001--pi05-checkpoint-replan/rollout.mp4"
+    },
+    {
+      "id": "place_object_scale-1000",
+      "mode": "pi05-decider-sparse",
+      "success": true,
+      "status": "success",
+      "steps": 145,
+      "vla_calls": 4,
+      "gate_calls": 2,
+      "initial_fingerprint": "d9a97424a60d84c590e55a4fe9599fb11477bf8e6cb8666a7836e5a52265e72a",
+      "video_bytes": 47880,
+      "video_sha256": "cbcc1b050046404a5ef1f418af1f80e2328c87d851bb1389ba0b2bf28bfc3fae",
+      "result_sha256": "1324ea85be0a89d33d1198d28057642f84de7317e024c376fc1ab4fe638eb0d1",
+      "source_run": "full-clean-20261024T132502-8737a7",
+      "source_member": "output/evaluation/place_object_scale-1000--pi05-decider-sparse/rollout.mp4"
+    },
+    {
+      "id": "place_object_scale-1000",
+      "mode": "pi05-checkpoint-replan",
+      "success": false,
+      "status": "native_step_budget",
+      "steps": 400,
+      "vla_calls": 9,
+      "gate_calls": 0,
+      "initial_fingerprint": "d9a97424a60d84c590e55a4fe9599fb11477bf8e6cb8666a7836e5a52265e72a",
+      "video_bytes": 108163,
+      "video_sha256": "dd2406e48e4cb9d6534b4fdc6eae4f0921235a34218976ee7fe863c91b3d5ea0",
+      "result_sha256": "c1aaa8c25b8d9411061a530e9cd6f10fe36079c3ae8bbeeb493feffa794202ff",
+      "source_run": "full-clean-20261031T145823-9256e3",
+      "source_member": "output/evaluation/place_object_scale-1000--pi05-checkpoint-replan/rollout.mp4"
+    },
+    {
+      "id": "click_alarmclock-1008",
+      "mode": "pi05-decider-sparse",
+      "success": false,
+      "status": "native_step_budget",
+      "steps": 400,
+      "vla_calls": 9,
+      "gate_calls": 4,
+      "initial_fingerprint": "c2e1144570f7a1f7f2daefc369da8ce665fb85b43f741a493f0ffdc433c0f3e9",
+      "video_bytes": 83648,
+      "video_sha256": "674f34e6fdf5f85e5e7dba1c66af2d846e78071576afa17a495ca6191efc2126",
+      "result_sha256": "8d9d5c399b5ac7f4d40232b4461df97d91f73d75a906b349a65fe7599e8d52b7",
+      "source_run": "full-clean-20261024T132502-8737a7",
+      "source_member": "output/evaluation/click_alarmclock-1008--pi05-decider-sparse/rollout.mp4"
+    },
+    {
+      "id": "click_alarmclock-1008",
+      "mode": "pi05-checkpoint-replan",
+      "success": true,
+      "status": "success",
+      "steps": 258,
+      "vla_calls": 7,
+      "gate_calls": 0,
+      "initial_fingerprint": "c2e1144570f7a1f7f2daefc369da8ce665fb85b43f741a493f0ffdc433c0f3e9",
+      "video_bytes": 60742,
+      "video_sha256": "f4cd783b8753c343339bc8f402d6f80874f8af257dc65cc381f0e514fec39025",
+      "result_sha256": "7b0822dbbd0411a28b1eaaa4f35f9e17e25a0b54530f3b4c25e8fadb0c431fd7",
+      "source_run": "full-clean-20261031T145823-9256e3",
+      "source_member": "output/evaluation/click_alarmclock-1008--pi05-checkpoint-replan/rollout.mp4"
+    }
+  ],
+  "additional_case_results": [
+    {
+      "id": "handover_block-1004",
+      "mode": "pi05-checkpoint-replan",
+      "success": true,
+      "status": "success",
+      "steps": 363,
+      "vla_calls": 9,
+      "gate_calls": 0,
+      "initial_fingerprint": "5051ebd1f1889c7d29fc1713aeb97a0070f9ef8114043cdee86fdb80f71819db"
+    },
+    {
+      "id": "click_bell-1003",
+      "mode": "pi05-decider-sparse",
+      "success": false,
+      "status": "native_step_budget",
+      "steps": 400,
+      "vla_calls": 9,
+      "gate_calls": 4,
+      "initial_fingerprint": "15965e3ab5f7babe2f1be13a04a8603d3c3b2f34ad09d4a498f9f2ffa8068207"
+    },
+    {
+      "id": "put_bottles_dustbin-1001",
+      "mode": "pi05-decider-sparse",
+      "success": true,
+      "status": "success",
+      "steps": 675,
+      "vla_calls": 15,
+      "gate_calls": 7,
+      "initial_fingerprint": "4eb1ba32dd6f337be18c7e25b19bc32833632356a1c00b5e0adedcd36ef16052"
+    },
+    {
+      "id": "place_object_scale-1000",
+      "mode": "pi05-native",
+      "success": false,
+      "status": "native_step_budget",
+      "steps": 400,
+      "vla_calls": 8,
+      "gate_calls": 0,
+      "initial_fingerprint": "d9a97424a60d84c590e55a4fe9599fb11477bf8e6cb8666a7836e5a52265e72a"
+    },
+    {
+      "id": "click_alarmclock-1008",
+      "mode": "pi05-native",
+      "success": true,
+      "status": "success",
+      "steps": 159,
+      "vla_calls": 4,
+      "gate_calls": 0,
+      "initial_fingerprint": "c2e1144570f7a1f7f2daefc369da8ce665fb85b43f741a493f0ffdc433c0f3e9"
+    }
+  ],
+  "media_note": "Original unmodified MP4; approximately one frame per 10 control steps, encoded at 3 fps; not wall-clock playback.",
+  "protocol_note": "Supplement is frozen-reference-checkpoint replay, not a deployable online periodic policy. Different run dates; timing comparisons are descriptive."
+}

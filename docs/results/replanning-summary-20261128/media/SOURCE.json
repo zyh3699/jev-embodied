@@ -1,0 +1,348 @@
+{
+  "schema": "jev-readme-media-provenance-v1",
+  "prepared_on": "2026-11-28",
+  "purpose": "Existing experiment footage for README; no AI-generated imagery.",
+  "ordinal_convention": "1-based order among matching data-URI MIME media in source HTML",
+  "interpretation_limits": [
+    "Development GIFs were already sampled every 10 control steps and played at fixed frame rate in the source HTML.",
+    "Full-50 derived GIFs retain all frames of the embedded source MP4; this is not a claim that the source MP4 records every control step.",
+    "Playback duration and animation speed are not wall-clock inference speed or deployment latency measurements.",
+    "Selected success/failure examples illustrate trajectories and do not substitute for aggregate evaluation.",
+    "Handover seed 1004 also succeeds with checkpoint-only replanning (363 steps); its improvement is not uniquely attributable to JEV.",
+    "Development seed 11 and full-50 seeds 1000/1004 belong to different evaluations and must not be pooled."
+  ],
+  "sources": {
+    "robotwin-development": {
+      "path": "/Users/zephyr/Desktop/robotwin2-demo.html",
+      "bytes": 29868674,
+      "sha256": "962a42e058ca3595b3224fc3321ccff2001a289644f9cc499482a2adb3ec673e",
+      "embedded_mime": "image/gif",
+      "embedded_media_count": 4
+    },
+    "robotwin-full50": {
+      "path": "/Users/zephyr/Desktop/jev-embodied/docs/jev-vla-research-proposal.html",
+      "bytes": 1955964,
+      "sha256": "2c5aa4b3bdaf617cbab7de5a540e5de784aa408d92b8b0bd370c15d8409be5d0",
+      "embedded_mime": "video/mp4",
+      "embedded_media_count": 10
+    }
+  },
+  "media": [
+    {
+      "group": "robotwin-development",
+      "source_media_ordinal": 1,
+      "task": "handover_block",
+      "seed": 11,
+      "mode": "pi05-native",
+      "success": false,
+      "control_steps": 800,
+      "original": {
+        "path": "robotwin-development/handover_block-11--pi05-native.gif",
+        "bytes": 4885145,
+        "sha256": "78bd8ab661345f1af321d65ae201157132f686c6e17cd6082c614dc3a879c512",
+        "byte_exact_extraction": true,
+        "metadata": {
+          "width": 576,
+          "height": 216,
+          "frame_count": 81,
+          "duration_seconds": 26.73,
+          "frame_duration_ms_values": [
+            330
+          ],
+          "average_fps": 3.0303030303030303,
+          "loop": 0
+        }
+      }
+    },
+    {
+      "group": "robotwin-development",
+      "source_media_ordinal": 2,
+      "task": "handover_block",
+      "seed": 11,
+      "mode": "pi05-decider-sparse",
+      "success": true,
+      "control_steps": 267,
+      "original": {
+        "path": "robotwin-development/handover_block-11--pi05-decider-sparse.gif",
+        "bytes": 1574456,
+        "sha256": "bd2e867fa4784e5d6ab6afb04905ca112c0615a73bc5d03022ad5f9c129071d7",
+        "byte_exact_extraction": true,
+        "metadata": {
+          "width": 576,
+          "height": 216,
+          "frame_count": 28,
+          "duration_seconds": 9.24,
+          "frame_duration_ms_values": [
+            330
+          ],
+          "average_fps": 3.0303030303030303,
+          "loop": 0
+        }
+      }
+    },
+    {
+      "group": "robotwin-full50",
+      "source_media_ordinal": 1,
+      "task": "handover_block",
+      "seed": 1004,
+      "mode": "pi05-native",
+      "success": false,
+      "control_steps": 800,
+      "original": {
+        "path": "robotwin-full50/handover_block-1004--pi05-native.mp4",
+        "bytes": 191888,
+        "sha256": "80c327fe706a8b1d21ef5d3d3edf96204ca7676d08365ed111a254c8b4553cef",
+        "byte_exact_extraction": true,
+        "metadata": {
+          "width": 576,
+          "height": 216,
+          "frame_count": 81,
+          "duration_seconds": 27.0,
+          "fps": 3.0,
+          "ffmpeg_stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 576x216, 56 kb/s, 3 fps, 3 tbr, 12288 tbn (default)"
+        }
+      },
+      "source_evidence": {
+        "id": "handover_block-1004",
+        "mode": "pi05-native",
+        "success": false,
+        "status": "native_step_budget",
+        "steps": 800,
+        "vla_calls": 16,
+        "gate_calls": 0,
+        "initial_fingerprint": "5051ebd1f1889c7d29fc1713aeb97a0070f9ef8114043cdee86fdb80f71819db",
+        "video_bytes": 191888,
+        "video_sha256": "80c327fe706a8b1d21ef5d3d3edf96204ca7676d08365ed111a254c8b4553cef",
+        "result_sha256": "61c15a9555e5cc8a3d39fe078c95f1c1ee5142532ed2653725fd2be17d3089ae",
+        "source_run": "full-clean-20261024T132502-8737a7",
+        "source_member": "output/evaluation/handover_block-1004--pi05-native/rollout.mp4"
+      },
+      "derived_gif": {
+        "path": "robotwin-full50/handover_block-1004--pi05-native.gif",
+        "bytes": 3151431,
+        "sha256": "ef8992850cb0bb12a7776cc50d169b2a18303313b3f0fb4cdecb55a57a697153",
+        "metadata": {
+          "width": 576,
+          "height": 216,
+          "frame_count": 81,
+          "duration_seconds": 27.0,
+          "frame_duration_ms_values": [
+            330,
+            340
+          ],
+          "average_fps": 3.0,
+          "loop": 0
+        },
+        "conversion": {
+          "tool": "FFmpeg 7.1",
+          "input": "handover_block-1004--pi05-native.mp4",
+          "filter_complex": "[0:v]split[a][b];[a]palettegen=stats_mode=full[p];[b][p]paletteuse=dither=sierra2_4a",
+          "fps": "passthrough; every decoded frame retained",
+          "scale": "none; original dimensions retained",
+          "temporal_editing": "none; no trimming, frame sampling, or speed change",
+          "palette": "global, full-sequence, sierra2_4a dithering",
+          "loop": "infinite",
+          "note": "GIF palette is lossy; GIF frame delays quantize timestamps to centiseconds."
+        }
+      }
+    },
+    {
+      "group": "robotwin-full50",
+      "source_media_ordinal": 2,
+      "task": "handover_block",
+      "seed": 1004,
+      "mode": "pi05-decider-sparse",
+      "success": true,
+      "control_steps": 362,
+      "original": {
+        "path": "robotwin-full50/handover_block-1004--pi05-decider-sparse.mp4",
+        "bytes": 91571,
+        "sha256": "f5393dae9b16802cf429ae06ac837fb1c93287a84dccdfb6b29bd18e973693fc",
+        "byte_exact_extraction": true,
+        "metadata": {
+          "width": 576,
+          "height": 216,
+          "frame_count": 38,
+          "duration_seconds": 12.666667,
+          "fps": 3.0,
+          "ffmpeg_stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 576x216, 57 kb/s, 3 fps, 3 tbr, 12288 tbn (default)"
+        }
+      },
+      "source_evidence": {
+        "id": "handover_block-1004",
+        "mode": "pi05-decider-sparse",
+        "success": true,
+        "status": "success",
+        "steps": 362,
+        "vla_calls": 9,
+        "gate_calls": 4,
+        "initial_fingerprint": "5051ebd1f1889c7d29fc1713aeb97a0070f9ef8114043cdee86fdb80f71819db",
+        "video_bytes": 91571,
+        "video_sha256": "f5393dae9b16802cf429ae06ac837fb1c93287a84dccdfb6b29bd18e973693fc",
+        "result_sha256": "2e47774ea7ce8c57338603c6961ec9da57f656341f9923497ad804da742bcd9c",
+        "source_run": "full-clean-20261024T132502-8737a7",
+        "source_member": "output/evaluation/handover_block-1004--pi05-decider-sparse/rollout.mp4"
+      },
+      "derived_gif": {
+        "path": "robotwin-full50/handover_block-1004--pi05-decider-sparse.gif",
+        "bytes": 1289264,
+        "sha256": "bee6add83f9f4430a58a472a5f3a4c86ac29f4156c637496f9a9be61e672d766",
+        "metadata": {
+          "width": 576,
+          "height": 216,
+          "frame_count": 38,
+          "duration_seconds": 12.66,
+          "frame_duration_ms_values": [
+            330,
+            340
+          ],
+          "average_fps": 3.0015797788309637,
+          "loop": 0
+        },
+        "conversion": {
+          "tool": "FFmpeg 7.1",
+          "input": "handover_block-1004--pi05-decider-sparse.mp4",
+          "filter_complex": "[0:v]split[a][b];[a]palettegen=stats_mode=full[p];[b][p]paletteuse=dither=sierra2_4a",
+          "fps": "passthrough; every decoded frame retained",
+          "scale": "none; original dimensions retained",
+          "temporal_editing": "none; no trimming, frame sampling, or speed change",
+          "palette": "global, full-sequence, sierra2_4a dithering",
+          "loop": "infinite",
+          "note": "GIF palette is lossy; GIF frame delays quantize timestamps to centiseconds."
+        }
+      }
+    },
+    {
+      "group": "robotwin-full50",
+      "source_media_ordinal": 7,
+      "task": "place_object_scale",
+      "seed": 1000,
+      "mode": "pi05-decider-sparse",
+      "success": true,
+      "control_steps": 145,
+      "original": {
+        "path": "robotwin-full50/place_object_scale-1000--pi05-decider-sparse.mp4",
+        "bytes": 47880,
+        "sha256": "cbcc1b050046404a5ef1f418af1f80e2328c87d851bb1389ba0b2bf28bfc3fae",
+        "byte_exact_extraction": true,
+        "metadata": {
+          "width": 576,
+          "height": 216,
+          "frame_count": 16,
+          "duration_seconds": 5.333333,
+          "fps": 3.0,
+          "ffmpeg_stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 576x216, 70 kb/s, 3 fps, 3 tbr, 12288 tbn (default)"
+        }
+      },
+      "source_evidence": {
+        "id": "place_object_scale-1000",
+        "mode": "pi05-decider-sparse",
+        "success": true,
+        "status": "success",
+        "steps": 145,
+        "vla_calls": 4,
+        "gate_calls": 2,
+        "initial_fingerprint": "d9a97424a60d84c590e55a4fe9599fb11477bf8e6cb8666a7836e5a52265e72a",
+        "video_bytes": 47880,
+        "video_sha256": "cbcc1b050046404a5ef1f418af1f80e2328c87d851bb1389ba0b2bf28bfc3fae",
+        "result_sha256": "1324ea85be0a89d33d1198d28057642f84de7317e024c376fc1ab4fe638eb0d1",
+        "source_run": "full-clean-20261024T132502-8737a7",
+        "source_member": "output/evaluation/place_object_scale-1000--pi05-decider-sparse/rollout.mp4"
+      },
+      "derived_gif": {
+        "path": "robotwin-full50/place_object_scale-1000--pi05-decider-sparse.gif",
+        "bytes": 554452,
+        "sha256": "97fcbe7f242a6707cab1722223200ab3e4e915c2c26c4807509e3898415df3bd",
+        "metadata": {
+          "width": 576,
+          "height": 216,
+          "frame_count": 16,
+          "duration_seconds": 5.33,
+          "frame_duration_ms_values": [
+            330,
+            340
+          ],
+          "average_fps": 3.0018761726078798,
+          "loop": 0
+        },
+        "conversion": {
+          "tool": "FFmpeg 7.1",
+          "input": "place_object_scale-1000--pi05-decider-sparse.mp4",
+          "filter_complex": "[0:v]split[a][b];[a]palettegen=stats_mode=full[p];[b][p]paletteuse=dither=sierra2_4a",
+          "fps": "passthrough; every decoded frame retained",
+          "scale": "none; original dimensions retained",
+          "temporal_editing": "none; no trimming, frame sampling, or speed change",
+          "palette": "global, full-sequence, sierra2_4a dithering",
+          "loop": "infinite",
+          "note": "GIF palette is lossy; GIF frame delays quantize timestamps to centiseconds."
+        }
+      }
+    },
+    {
+      "group": "robotwin-full50",
+      "source_media_ordinal": 8,
+      "task": "place_object_scale",
+      "seed": 1000,
+      "mode": "pi05-checkpoint-replan",
+      "success": false,
+      "control_steps": 400,
+      "original": {
+        "path": "robotwin-full50/place_object_scale-1000--pi05-checkpoint-replan.mp4",
+        "bytes": 108163,
+        "sha256": "dd2406e48e4cb9d6534b4fdc6eae4f0921235a34218976ee7fe863c91b3d5ea0",
+        "byte_exact_extraction": true,
+        "metadata": {
+          "width": 576,
+          "height": 216,
+          "frame_count": 41,
+          "duration_seconds": 13.666667,
+          "fps": 3.0,
+          "ffmpeg_stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 576x216, 62 kb/s, 3 fps, 3 tbr, 12288 tbn (default)"
+        }
+      },
+      "source_evidence": {
+        "id": "place_object_scale-1000",
+        "mode": "pi05-checkpoint-replan",
+        "success": false,
+        "status": "native_step_budget",
+        "steps": 400,
+        "vla_calls": 9,
+        "gate_calls": 0,
+        "initial_fingerprint": "d9a97424a60d84c590e55a4fe9599fb11477bf8e6cb8666a7836e5a52265e72a",
+        "video_bytes": 108163,
+        "video_sha256": "dd2406e48e4cb9d6534b4fdc6eae4f0921235a34218976ee7fe863c91b3d5ea0",
+        "result_sha256": "c1aaa8c25b8d9411061a530e9cd6f10fe36079c3ae8bbeeb493feffa794202ff",
+        "source_run": "full-clean-20261031T145823-9256e3",
+        "source_member": "output/evaluation/place_object_scale-1000--pi05-checkpoint-replan/rollout.mp4"
+      },
+      "derived_gif": {
+        "path": "robotwin-full50/place_object_scale-1000--pi05-checkpoint-replan.gif",
+        "bytes": 1438610,
+        "sha256": "9bf9ceb805cd9ee3512b0f772dc9ef40f3e32480eac02572caecac72433b0148",
+        "metadata": {
+          "width": 576,
+          "height": 216,
+          "frame_count": 41,
+          "duration_seconds": 13.66,
+          "frame_duration_ms_values": [
+            330,
+            340
+          ],
+          "average_fps": 3.001464128843338,
+          "loop": 0
+        },
+        "conversion": {
+          "tool": "FFmpeg 7.1",
+          "input": "place_object_scale-1000--pi05-checkpoint-replan.mp4",
+          "filter_complex": "[0:v]split[a][b];[a]palettegen=stats_mode=full[p];[b][p]paletteuse=dither=sierra2_4a",
+          "fps": "passthrough; every decoded frame retained",
+          "scale": "none; original dimensions retained",
+          "temporal_editing": "none; no trimming, frame sampling, or speed change",
+          "palette": "global, full-sequence, sierra2_4a dithering",
+          "loop": "infinite",
+          "note": "GIF palette is lossy; GIF frame delays quantize timestamps to centiseconds."
+        }
+      }
+    }
+  ]
+}

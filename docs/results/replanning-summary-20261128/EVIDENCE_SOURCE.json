@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "extracted_on": "2026-11-28",
+  "destination": "research-evidence.json",
+  "sha256": "3874a5d7d590a8ccbaac86d248d210fadf8b25b72bccc8ecf4feb53c03dd2cf5",
+  "source_repository_path": "docs/jev-vla-research-proposal.html",
+  "source_sha256": "2c5aa4b3bdaf617cbab7de5a540e5de784aa408d92b8b0bd370c15d8409be5d0",
+  "source_element": "script#research-evidence[type=application/json]",
+  "transformation": "Parse and pretty-print the embedded JSON; all fields and values preserved.",
+  "verification": "Parsed object equality with source verified. Original report hashes are historical provenance, not newly fetched server verification."
+}
