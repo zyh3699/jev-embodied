@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "imported_on": "2026-11-28",
+  "policy": "Copy code and selected small evidence only; leave original workspace, datasets, model weights and environments unchanged.",
+  "files": [
+    {
+      "source": "output/decider-replan-10k-20261123/train.py",
+      "destination": "train.py",
+      "sha256": "7c7470d6068083dbe167f33b2cbe1de8411c1ed4255311511167e843cf31c54b",
+      "preserved_verbatim": true
+    },
+    {
+      "source": "output/decider-replan-10k-20261123/prepare.py",
+      "destination": "historical/prepare.py",
+      "sha256": "8d52b57dcbf935e663fe0dbec875426047a9d54d2418f54c60adeb5598a3c66a",
+      "preserved_verbatim": true
+    },
+    {
+      "source": "output/decider-replan-10k-20261123/resplit.py",
+      "destination": "historical/resplit.py",
+      "sha256": "2671062e368b6f5ede6cba8cb6409d7d51bafd77d1e40594a6a20e9b86073399",
+      "preserved_verbatim": true
+    },
+    {
+      "source": "output/decider-replan-10k-20261123/package.py",
+      "destination": "historical/package.py",
+      "sha256": "9bde187462ee08cb96e01c1cc04098b9d1dda4c669cab50412e95aeeb8699d83",
+      "preserved_verbatim": true
+    },
+    {
+      "source": "output/decider-replan-10k-20261123/smoke.py",
+      "destination": "historical/smoke.py",
+      "sha256": "76e360d8b8f3f2ef77a3cdfd6d7ddc1aa5ad928df0efab62217d228de2df99c9",
+      "preserved_verbatim": true
+    },
+    {
+      "source": "output/decider-replan-10k-20261123/launch_remote.py",
+      "destination": "historical/launch_remote.py",
+      "sha256": "2a171af0e0d9d58d6fa565f17fea551e12155e1bbb7542d69f30ebd3825c805f",
+      "preserved_verbatim": true
+    },
+    {
+      "source": "output/decider-replan-10k-20261123/data-report.json",
+      "destination": "evidence/data-report.json",
+      "sha256": "d57c167ef3d78307925f3783dfc0b5744d4a2db7ecacb5830a48e86fceaedf37",
+      "preserved_verbatim": false,
+      "source_sha256": "b7d11b3078ce1b4ab9742fcc2778ae8b640f1e8c6b04c2fd46702b05bcafbf06",
+      "source_bytes": 7731,
+      "bytes": 7732,
+      "transformation": "append final newline only; JSON fields and values unchanged"
+    },
+    {
+      "source": "output/decider-replan-10k-20261123/dataset.sha256",
+      "destination": "evidence/dataset.sha256",
+      "sha256": "f80b418c523f0abc03becbdfdb1afd707f5b67d4e03e4030c225631dc10e771b",
+      "preserved_verbatim": true
+    },
+    {
+      "source": "output/jev-vla-weekly-20261125/evidence.json",
+      "destination": "evidence/training-summary.json",
+      "source_sha256": "7316b1166b0804d49aeddfb20fce52499d86619d6c0195d2c5385f49214078e5",
+      "source_bytes": 1676,
+      "sha256": "2e511ea9ba3d40cff5e22b253085276d939cc530cdcfcf2cfa37fa850b141960",
+      "bytes": 1398,
+      "preserved_verbatim": false,
+      "transformation": "derive from training field; preserve recorded metrics, add schema, provenance, label order and interpretation; no fresh server inspection or result recomputation",
+      "source_field": "training"
+    }
+  ]
+}

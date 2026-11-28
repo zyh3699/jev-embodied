@@ -1,0 +1,423 @@
+{
+  "protocol": "robotwin2-native-joint-lockstep-v1",
+  "rows": [
+    {
+      "id": "open_microwave-7",
+      "case": {
+        "id": "open_microwave-7",
+        "task": "open_microwave",
+        "seed": 7,
+        "prompt": "Grab the handle and open the rectangular microwave with clear glass panel."
+      },
+      "mode": "pi05-native",
+      "success": false,
+      "status": "step_budget",
+      "steps": 40,
+      "vla_calls": 1,
+      "gate_calls": 0,
+      "gate_errors": [],
+      "vla_seconds": [
+        0.09636042220517993
+      ],
+      "gate_seconds": [],
+      "reused_steps": 30,
+      "unaudited_reused_steps": 0,
+      "events": [
+        {
+          "step": 0,
+          "prediction_age": 0,
+          "native_horizon": 50,
+          "reason": "queue_exhausted",
+          "wall_seconds": 3.56663601892069
+        },
+        {
+          "step": 10,
+          "prediction_age": 10,
+          "reason": "native_remaining",
+          "wall_seconds": 7.45002327603288
+        },
+        {
+          "step": 20,
+          "prediction_age": 20,
+          "reason": "native_remaining",
+          "wall_seconds": 11.71796678006649
+        },
+        {
+          "step": 30,
+          "prediction_age": 30,
+          "reason": "native_remaining",
+          "wall_seconds": 15.932611825875938
+        }
+      ],
+      "protocol": "robotwin2-native-joint-lockstep-v1",
+      "initial_fingerprint": "c3e4ba8429a1de1a0ec5b39576b2a1d0ed5b95b185cce3720016babd5a6b6d64",
+      "robot_info": {
+        "arm_dim": [
+          6,
+          6
+        ],
+        "ee_dim": [
+          1,
+          1
+        ]
+      },
+      "rollout_seconds": 15.93261913699098,
+      "wall_seconds": 95.84032201394439
+    },
+    {
+      "id": "open_microwave-7",
+      "case": {
+        "id": "open_microwave-7",
+        "task": "open_microwave",
+        "seed": 7,
+        "prompt": "Grab the handle and open the rectangular microwave with clear glass panel."
+      },
+      "mode": "pi05-short",
+      "success": false,
+      "status": "step_budget",
+      "steps": 40,
+      "vla_calls": 4,
+      "gate_calls": 0,
+      "gate_errors": [],
+      "vla_seconds": [
+        0.09051941707730293,
+        0.09279128909111023,
+        0.0937868901528418,
+        0.09358358499594033
+      ],
+      "gate_seconds": [],
+      "reused_steps": 0,
+      "unaudited_reused_steps": 0,
+      "events": [
+        {
+          "step": 0,
+          "prediction_age": 0,
+          "native_horizon": 50,
+          "reason": "queue_exhausted",
+          "wall_seconds": 3.4796238760463893
+        },
+        {
+          "step": 10,
+          "prediction_age": 10,
+          "native_horizon": 50,
+          "reason": "short_prefix",
+          "wall_seconds": 7.366680579958484
+        },
+        {
+          "step": 20,
+          "prediction_age": 10,
+          "native_horizon": 50,
+          "reason": "short_prefix",
+          "wall_seconds": 11.453016447136179
+        },
+        {
+          "step": 30,
+          "prediction_age": 10,
+          "native_horizon": 50,
+          "reason": "short_prefix",
+          "wall_seconds": 15.749199552927166
+        }
+      ],
+      "protocol": "robotwin2-native-joint-lockstep-v1",
+      "initial_fingerprint": "c3e4ba8429a1de1a0ec5b39576b2a1d0ed5b95b185cce3720016babd5a6b6d64",
+      "robot_info": {
+        "arm_dim": [
+          6,
+          6
+        ],
+        "ee_dim": [
+          1,
+          1
+        ]
+      },
+      "rollout_seconds": 15.749204783001915,
+      "wall_seconds": 85.00352500984445
+    },
+    {
+      "id": "open_microwave-7",
+      "case": {
+        "id": "open_microwave-7",
+        "task": "open_microwave",
+        "seed": 7,
+        "prompt": "Grab the handle and open the rectangular microwave with clear glass panel."
+      },
+      "mode": "pi05-decider-sparse",
+      "success": false,
+      "status": "step_budget",
+      "steps": 40,
+      "vla_calls": 1,
+      "gate_calls": 1,
+      "gate_errors": [],
+      "vla_seconds": [
+        0.09244959312491119
+      ],
+      "gate_seconds": [
+        0.3521674850489944
+      ],
+      "reused_steps": 30,
+      "unaudited_reused_steps": 20,
+      "events": [
+        {
+          "step": 0,
+          "prediction_age": 0,
+          "native_horizon": 50,
+          "reason": "queue_exhausted",
+          "wall_seconds": 3.451831931946799
+        },
+        {
+          "step": 10,
+          "prediction_age": 10,
+          "answer": {
+            "probabilities": {
+              "continue": 0.622459352016449,
+              "replan": 0.3775406777858734
+            },
+            "evidence_probabilities": {
+              "sufficient": 0.6791787147521973,
+              "uncertain": 0.3208213150501251
+            },
+            "forward_seconds": 0.2991090409923345,
+            "preprocess_seconds": 0.015003298874944448,
+            "model_seconds": 0.2841069451533258,
+            "context_format": "compact-v2",
+            "input_characters": 4784,
+            "input_tokens": 4217,
+            "output_tokens": 0,
+            "model": "Mapika/decider-2b-vision",
+            "revision": "863e290863655f1d6b69324d77d09ac972d21609",
+            "code_revision": "d6fc522aed7fc392576a9b66a330409bc6c382bd",
+            "device": "cuda:0",
+            "temperature": 1.0,
+            "calibrated_for_robotics": false,
+            "inference": "one forward; two answer slots; no generated tokens",
+            "input_sha256": "2472ec1282d78d3a8e20c5ee39317c09458668706ac26ce218af4336d35288ca"
+          },
+          "reason": "gate_continue",
+          "wall_seconds": 7.510382781038061
+        },
+        {
+          "step": 20,
+          "prediction_age": 20,
+          "reason": "sparse_unreviewed_continue",
+          "wall_seconds": 11.485397201031446
+        },
+        {
+          "step": 30,
+          "prediction_age": 30,
+          "reason": "sparse_unreviewed_continue",
+          "wall_seconds": 15.42526435200125
+        }
+      ],
+      "protocol": "robotwin2-native-joint-lockstep-v1",
+      "initial_fingerprint": "c3e4ba8429a1de1a0ec5b39576b2a1d0ed5b95b185cce3720016babd5a6b6d64",
+      "robot_info": {
+        "arm_dim": [
+          6,
+          6
+        ],
+        "ee_dim": [
+          1,
+          1
+        ]
+      },
+      "rollout_seconds": 15.425269693834707,
+      "wall_seconds": 92.47593831201084
+    },
+    {
+      "id": "open_microwave-7",
+      "case": {
+        "id": "open_microwave-7",
+        "task": "open_microwave",
+        "seed": 7,
+        "prompt": "Grab the handle and open the rectangular microwave with clear glass panel."
+      },
+      "mode": "pi05-decider-compact",
+      "success": false,
+      "status": "step_budget",
+      "steps": 40,
+      "vla_calls": 2,
+      "gate_calls": 3,
+      "gate_errors": [],
+      "vla_seconds": [
+        0.09307743795216084,
+        0.10348106012679636
+      ],
+      "gate_seconds": [
+        0.30674342112615705,
+        0.3404641328379512,
+        0.33776698797009885
+      ],
+      "reused_steps": 20,
+      "unaudited_reused_steps": 0,
+      "events": [
+        {
+          "step": 0,
+          "prediction_age": 0,
+          "native_horizon": 50,
+          "reason": "queue_exhausted",
+          "wall_seconds": 3.468764120945707
+        },
+        {
+          "step": 10,
+          "prediction_age": 10,
+          "answer": {
+            "probabilities": {
+              "continue": 0.622459352016449,
+              "replan": 0.3775406777858734
+            },
+            "evidence_probabilities": {
+              "sufficient": 0.6791787147521973,
+              "uncertain": 0.3208213150501251
+            },
+            "forward_seconds": 0.2518819060642272,
+            "preprocess_seconds": 0.015851875999942422,
+            "model_seconds": 0.2360311970114708,
+            "context_format": "compact-v2",
+            "input_characters": 4784,
+            "input_tokens": 4217,
+            "output_tokens": 0,
+            "model": "Mapika/decider-2b-vision",
+            "revision": "863e290863655f1d6b69324d77d09ac972d21609",
+            "code_revision": "d6fc522aed7fc392576a9b66a330409bc6c382bd",
+            "device": "cuda:0",
+            "temperature": 1.0,
+            "calibrated_for_robotics": false,
+            "inference": "one forward; two answer slots; no generated tokens",
+            "input_sha256": "2472ec1282d78d3a8e20c5ee39317c09458668706ac26ce218af4336d35288ca"
+          },
+          "reason": "gate_continue",
+          "wall_seconds": 7.505347072146833
+        },
+        {
+          "step": 20,
+          "prediction_age": 20,
+          "answer": {
+            "probabilities": {
+              "continue": 0.5926666259765625,
+              "replan": 0.4073334336280823
+            },
+            "evidence_probabilities": {
+              "sufficient": 0.6513549089431763,
+              "uncertain": 0.3486451506614685
+            },
+            "forward_seconds": 0.287483919179067,
+            "preprocess_seconds": 0.014390110038220882,
+            "model_seconds": 0.2730948750395328,
+            "context_format": "compact-v2",
+            "input_characters": 4612,
+            "input_tokens": 4058,
+            "output_tokens": 0,
+            "model": "Mapika/decider-2b-vision",
+            "revision": "863e290863655f1d6b69324d77d09ac972d21609",
+            "code_revision": "d6fc522aed7fc392576a9b66a330409bc6c382bd",
+            "device": "cuda:0",
+            "temperature": 1.0,
+            "calibrated_for_robotics": false,
+            "inference": "one forward; two answer slots; no generated tokens",
+            "input_sha256": "24ab7982eb3af5ac69432ba494eea14582917f7e29c155c34f0b3d24fc23b3f7"
+          },
+          "reason": "gate_continue",
+          "wall_seconds": 11.873692046152428
+        },
+        {
+          "step": 30,
+          "prediction_age": 30,
+          "answer": {
+            "probabilities": {
+              "continue": 0.665410578250885,
+              "replan": 0.3345894515514374
+            },
+            "evidence_probabilities": {
+              "sufficient": 0.622459352016449,
+              "uncertain": 0.3775406777858734
+            },
+            "forward_seconds": 0.2835217381361872,
+            "preprocess_seconds": 0.014400925021618605,
+            "model_seconds": 0.269121577963233,
+            "context_format": "compact-v2",
+            "input_characters": 4549,
+            "input_tokens": 4001,
+            "output_tokens": 0,
+            "model": "Mapika/decider-2b-vision",
+            "revision": "863e290863655f1d6b69324d77d09ac972d21609",
+            "code_revision": "d6fc522aed7fc392576a9b66a330409bc6c382bd",
+            "device": "cuda:0",
+            "temperature": 1.0,
+            "calibrated_for_robotics": false,
+            "inference": "one forward; two answer slots; no generated tokens",
+            "input_sha256": "7c52974a9de188f77b793b2b1c0b483996aa5d1f01da2e5f7483be8d363e22c7"
+          },
+          "native_horizon": 50,
+          "reason": "gate_replan",
+          "wall_seconds": 16.543100391048938
+        }
+      ],
+      "protocol": "robotwin2-native-joint-lockstep-v1",
+      "initial_fingerprint": "c3e4ba8429a1de1a0ec5b39576b2a1d0ed5b95b185cce3720016babd5a6b6d64",
+      "robot_info": {
+        "arm_dim": [
+          6,
+          6
+        ],
+        "ee_dim": [
+          1,
+          1
+        ]
+      },
+      "rollout_seconds": 16.54310577805154,
+      "wall_seconds": 86.17229309887625
+    }
+  ],
+  "summary": {
+    "pi05-short": {
+      "n": 1,
+      "successes": 0,
+      "errors": 0,
+      "mean_wall_seconds": 85.00352500984445,
+      "mean_rollout_seconds": 15.749204783001915,
+      "vla_calls": 4,
+      "gate_calls": 0,
+      "gate_errors": 0
+    },
+    "pi05-native": {
+      "n": 1,
+      "successes": 0,
+      "errors": 0,
+      "mean_wall_seconds": 95.84032201394439,
+      "mean_rollout_seconds": 15.93261913699098,
+      "vla_calls": 1,
+      "gate_calls": 0,
+      "gate_errors": 0
+    },
+    "pi05-decider-compact": {
+      "n": 1,
+      "successes": 0,
+      "errors": 0,
+      "mean_wall_seconds": 86.17229309887625,
+      "mean_rollout_seconds": 16.54310577805154,
+      "vla_calls": 2,
+      "gate_calls": 3,
+      "gate_errors": 0
+    },
+    "pi05-decider-sparse": {
+      "n": 1,
+      "successes": 0,
+      "errors": 0,
+      "mean_wall_seconds": 92.47593831201084,
+      "mean_rollout_seconds": 15.425269693834707,
+      "vla_calls": 1,
+      "gate_calls": 1,
+      "gate_errors": 0
+    }
+  },
+  "planned": 4,
+  "case_order": [
+    {
+      "id": "open_microwave-7",
+      "task": "open_microwave",
+      "seed": 7,
+      "prompt": "Grab the handle and open the rectangular microwave with clear glass panel."
+    }
+  ],
+  "scope": "same frozen cotrained VLA; not unseen-task training generalization or hardware edge latency"
+}

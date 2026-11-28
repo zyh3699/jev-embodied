@@ -276,6 +276,25 @@ class ModelClient:
         connection = self.policy.connection
         if self.provider == "jev":
             payload = {"model": connection["model"], "state": state, "questions": questions}
+        elif self.provider == "jev-vl":
+            if not isinstance(questions, dict) or len(questions) != 1:
+                raise ValueError("JEV-27B-VL /v1/decide requires exactly one choice question")
+            question_name, spec = next(iter(questions.items()))
+            if (not isinstance(spec, dict) or spec.get("type") != "choice"
+                    or not isinstance(spec.get("criteria"), dict)
+                    or len(spec["criteria"]) < 2):
+                raise ValueError("JEV-27B-VL requires at least two named choice options")
+            option_ids = list(spec["criteria"])
+            wire_options = [f"{key}: {spec['criteria'][key]}" for key in option_ids]
+            parts = [{"type": "text", "text": json.dumps(state, ensure_ascii=False, allow_nan=False)}]
+            for view, data in (images or {}).items():
+                parts.extend([
+                    {"type": "text", "text": f"\nCurrent camera view: {view}\n"},
+                    {"image": "data:image/png;base64," + base64.b64encode(data).decode()},
+                ])
+            payload = {"kind": "choice", "state": parts,
+                       "question": spec.get("instructions", "Choose the best option."),
+                       "options": wire_options, "thinking": "off"}
         else:
             content = [{"type": "text", "text": json.dumps(state, ensure_ascii=False, allow_nan=False)}]
             for view, data in (images or {}).items():
@@ -295,6 +314,15 @@ class ModelClient:
             body = response.json()
             if self.provider == "jev":
                 result = body["answers"]
+            elif self.provider == "jev-vl":
+                returned = body.get("probabilities")
+                choice_index = body.get("choice_index")
+                if (not isinstance(returned, list) or len(returned) != len(option_ids)
+                        or type(choice_index) is not int or not 0 <= choice_index < len(option_ids)):
+                    raise ValueError("Malformed JEV-27B-VL decision response")
+                probabilities = {key: value for key, value in zip(option_ids, returned)}
+                result = {question_name: {"choice": option_ids[choice_index],
+                                          "probabilities": probabilities}}
             else:
                 items = body.get("choices")
                 if not isinstance(items, list) or len(items) != 1:
@@ -384,4 +412,5 @@ def usage_summary(calls):
             "latency_p95_ms": float(np.percentile(latencies, 95)) if latencies else None,
             "models": sorted({c["model"] for c in calls if c.get("model")}),
             "by_provider": {provider: {"requests": len(group), **token_summary(group, len(group))}
-                            for provider in ("chat", "jev") if (group := [c for c in calls if c["provider"] == provider])}}
+                            for provider in ("chat", "jev", "jev-vl")
+                            if (group := [c for c in calls if c["provider"] == provider])}}

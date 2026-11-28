@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RoboTwin 实验配置：原生 π0.5、JEV + VLA 与随机重规划。">
+  <title>RoboTwin 实验配置</title>
+  <style>
+    :root{--paper:#f7f6f0;--card:#fffefa;--ink:#20332f;--muted:#66756e;--line:#dce1d8;--accent:#17644f;--wash:#eaf1e9;--sans:"PingFang SC","Microsoft YaHei",sans-serif;--serif:"Songti SC","STSong",serif;--mono:"SFMono-Regular",Consolas,monospace}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+    main{max-width:1160px;margin:auto;padding:28px 36px 22px}h1,h2,h3,p{margin:0}h1{font:600 clamp(30px,4vw,43px)/1.2 var(--serif)}h2{font-size:18px}h3{font-size:16px}small{font-size:11px;color:var(--muted)}
+    .topline,.actions,.section-head,.footer{display:flex;align-items:center;justify-content:space-between;gap:14px}.topline{border-bottom:1px solid var(--ink);padding-bottom:13px}.eyebrow,.index,.number{font-family:var(--mono)}.eyebrow{font-size:10px;letter-spacing:1.8px;color:var(--accent)}.status{font-size:11px;color:var(--accent)}.status::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:6px}
+    button{font:11px var(--sans);padding:5px 10px;border:1px solid var(--line);border-radius:3px;color:var(--muted);background:transparent;cursor:pointer}button:hover{background:white}button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    .hero{padding:21px 0 19px}.hero p{font-size:14px;color:var(--muted);margin-top:9px}.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:13px 0;border-block:1px solid var(--line);margin-bottom:22px}.stat{border-left:1px solid var(--line);padding-left:26px}.stat:first-child{border:0;padding:0}.number{font-size:30px;letter-spacing:-1px;line-height:1.25}.unit{font:12px var(--sans);letter-spacing:0;color:var(--muted);margin-left:8px}.stat p{font-size:11px;color:var(--muted);margin-top:3px}
+    section{margin-bottom:21px}.section-head{justify-content:flex-start;gap:11px;margin-bottom:10px}.index{font-size:11px;color:var(--accent)}.flow{display:grid;grid-template-columns:1fr 28px 1fr 28px 1.15fr;align-items:stretch}.node{padding:14px 17px;background:var(--card);border:1px solid var(--line);border-top:2px solid var(--ink)}.node p{font-size:13px;color:var(--muted);margin-top:6px}.node.highlight{background:var(--wash);border-top-color:var(--accent)}.tag{font-size:10px;letter-spacing:1px;color:var(--muted);margin-bottom:4px}.arrow{display:grid;place-items:center;color:var(--accent);font-size:20px}.choices{display:flex;gap:8px;margin-top:9px}.choices span{font-size:12px;padding:4px 8px;background:rgba(255,255,255,.7)}.note{font-size:11px;color:var(--muted);margin-top:8px}
+    .columns{display:grid;grid-template-columns:1.12fr 1fr;gap:28px}.table-box{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}th{font-size:11px;font-weight:400;color:var(--muted);padding:7px 10px;border-bottom:1px solid var(--ink)}td{padding:13px 10px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:600;white-space:nowrap}.focus-row{background:var(--wash)}.focus-row td:first-child{border-left:2px solid var(--accent)}
+    .specs{border-top:1px solid var(--ink);margin:0}.specs>div{display:grid;grid-template-columns:100px 1fr;gap:10px;border-bottom:1px solid var(--line);padding:9px 0;font-size:13px}.specs dt{color:var(--muted)}.specs dd{margin:0}.specs small{display:block;margin-top:2px}.conditions{margin-top:10px;font-size:12px;color:var(--accent)}
+    .metrics{padding-top:13px;border-top:1px solid var(--line);display:flex;align-items:center;gap:20px}.metrics h2{font-size:14px;white-space:nowrap}.metric-list{display:flex;flex-wrap:wrap;gap:8px}.metric-list span{font-size:12px;padding:4px 10px;border:1px solid var(--line);background:var(--card)}.footer{border-top:1px solid var(--ink);padding-top:12px;font-size:10px;color:var(--muted)}
+    @media(max-width:760px){main{padding:22px}.columns{grid-template-columns:1fr;gap:0}.flow{display:flex;flex-direction:column}.arrow{height:24px;transform:rotate(90deg)}.metrics{align-items:flex-start}.choices span{flex:1}.stat{padding-left:14px}.number{font-size:26px}.unit{font-size:11px;margin-left:4px}}
+    @media(max-width:440px){main{padding:18px 14px}.eyebrow{font-size:8px;letter-spacing:.6px}.actions{gap:8px}.stat p{font-size:10px}.number{font-size:24px}.metrics,.footer{display:block}.metrics h2{margin-bottom:8px}.footer span{display:block}td{padding:11px 7px;font-size:12px}.specs>div{grid-template-columns:90px 1fr}.stats{column-gap:8px}.stat{padding-left:8px}}
+    @media print{@page{size:A4 landscape;margin:12mm}body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{padding:0;max-width:none}button{display:none}.hero{padding:15px 0}h1{font-size:32px}.stats{margin-bottom:16px;padding:10px 0}.number{font-size:26px}section{break-inside:avoid;margin-bottom:15px}.node{padding:11px 14px}td{padding:10px}h2{font-size:17px}.metrics{padding-top:10px}}
+  </style>
+</head>
+<body>
+<main>
+  <header class="topline">
+    <span class="eyebrow">ROBOTWIN 2.0 / EXPERIMENT SETUP</span>
+    <div class="actions"><span class="status">评测运行中</span><button id="print" type="button">打印 / PDF</button></div>
+  </header>
+
+  <div class="hero">
+    <h1>RoboTwin 实验配置</h1>
+    <p>比较 JEV + VLA 的任务完成率与执行开销。</p>
+  </div>
+
+  <div class="stats" aria-label="计划评测规模">
+    <div class="stat"><div class="number">50<span class="unit">个任务</span></div><p>每任务计划 10 个有效初态</p></div>
+    <div class="stat"><div class="number">500<span class="unit">个场景</span></div><p>相同初态，三条路线配对比较</p></div>
+    <div class="stat"><div class="number">1,500<span class="unit">次执行</span></div><p>原生 VLA / JEV + VLA / 随机重规划</p></div>
+  </div>
+
+  <section aria-labelledby="framework">
+    <div class="section-head"><span class="index">01</span><h2 id="framework">执行流程</h2></div>
+    <div class="flow">
+      <article class="node"><div class="tag">INPUT</div><h3>读取观察</h3><p>三路 RGB + 任务文本 + 关节状态</p></article>
+      <div class="arrow" aria-hidden="true">→</div>
+      <article class="node"><div class="tag">VLA · π0.5</div><h3>生成动作</h3><p>预测 50 步动作，每步 14 维</p></article>
+      <div class="arrow" aria-hidden="true">→</div>
+      <article class="node highlight"><div class="tag">JEV + VLA</div><h3>JEV 检查执行情况</h3><div class="choices"><span>继续原有动作</span><span>重新调用 VLA</span></div></article>
+    </div>
+    <p class="note">VLA：π0.5 检查点 29999 · JEV 决策模型：Mapika/decider-2b-vision</p>
+  </section>
+
+  <div class="columns">
+    <section aria-labelledby="routes">
+      <div class="section-head"><span class="index">02</span><h2 id="routes">对比路线</h2></div>
+      <div class="table-box"><table>
+        <thead><tr><th scope="col">路线</th><th scope="col">重新调用 VLA 的时机</th></tr></thead>
+        <tbody>
+          <tr><td>原生 π0.5</td><td>50 步动作耗尽后。</td></tr>
+          <tr class="focus-row"><td>JEV + VLA</td><td>动作耗尽，或 JEV 判断需要重规划。</td></tr>
+          <tr><td>随机重规划</td><td>动作耗尽，或检查点以 28.28% 概率提前重规划。</td></tr>
+        </tbody>
+      </table></div>
+      <p class="conditions">相同 VLA 权重 · 相同初态 · 固定参数 · 官方成功判据</p>
+    </section>
+
+    <section aria-labelledby="settings">
+      <div class="section-head"><span class="index">03</span><h2 id="settings">关键参数</h2></div>
+      <dl class="specs">
+        <div><dt>场景</dt><dd>demo_clean · Aloha AgileX 双臂</dd></div>
+        <div><dt>观察间隔</dt><dd>每 10 个控制步</dd></div>
+        <div><dt>JEV 调用</dt><dd>首次检查，之后每隔 8 个可复用检查点<small>可复用：观察时动作队列仍有剩余；随机组同频率抽签</small></dd></div>
+        <div><dt>继续条件</dt><dd>继续概率 ≥ 0.55，证据充分概率 ≥ 0.65</dd></div>
+        <div><dt>步数上限</dt><dd>按任务官方设置：400～1700 步</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <section class="metrics" aria-labelledby="metrics">
+    <h2 id="metrics">记录指标</h2>
+    <div class="metric-list"><span>任务成功率</span><span>执行耗时</span><span>模型调用次数</span><span>GIF / MP4</span></div>
+  </section>
+  <footer class="footer"><span>配置简表 · 2026-10-27</span><span>结果待汇总</span></footer>
+</main>
+<script>document.getElementById('print').addEventListener('click',function(){window.print();});</script>
+</body>
+</html>

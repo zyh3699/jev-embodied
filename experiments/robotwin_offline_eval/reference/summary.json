@@ -1,0 +1,1153 @@
+{
+  "label_manifest_sha256": "78a541f0fbf2f42408d6cade0f0585f246b0a57f1f9f8d88f734d3815f0f68ca",
+  "models": {
+    "original": "/mnt/data/share/checkpoints/Mapika/decider-2b-vision",
+    "finetuned": "/tmp/decider-replan-20261123-v1/output/checkpoint-01500"
+  },
+  "question": "Does the current observation show a visible problem requiring correction of the ongoing execution? Choose whether to continue or request replanning.",
+  "options": [
+    "Continue executing the current plan.",
+    "Request a new VLA plan from the current observation."
+  ],
+  "label_kind": "assistant visual proxy, not human/counterfactual ground truth",
+  "metrics": {
+    "original_head": {
+      "standard": {
+        "n": 46,
+        "confusion_true_rows_pred_columns": [
+          [
+            36,
+            2
+          ],
+          [
+            5,
+            3
+          ]
+        ],
+        "agreement_with_visual_labels": 0.8478260869565217,
+        "continue_recall": 0.9473684210526315,
+        "replan_recall": 0.375,
+        "balanced_accuracy": 0.6611842105263157,
+        "always_continue_accuracy": 0.8260869565217391,
+        "predicted_replan_all_samples": 8,
+        "option_order_agreement": 0.8873239436619719
+      },
+      "reversed": {
+        "n": 46,
+        "confusion_true_rows_pred_columns": [
+          [
+            38,
+            0
+          ],
+          [
+            8,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 0.8260869565217391,
+        "continue_recall": 1.0,
+        "replan_recall": 0.0,
+        "balanced_accuracy": 0.5,
+        "always_continue_accuracy": 0.8260869565217391,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 0.8873239436619719
+      }
+    },
+    "original_montage": {
+      "standard": {
+        "n": 46,
+        "confusion_true_rows_pred_columns": [
+          [
+            37,
+            1
+          ],
+          [
+            8,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 0.8043478260869565,
+        "continue_recall": 0.9736842105263158,
+        "replan_recall": 0.0,
+        "balanced_accuracy": 0.4868421052631579,
+        "always_continue_accuracy": 0.8260869565217391,
+        "predicted_replan_all_samples": 3,
+        "option_order_agreement": 0.9577464788732394
+      },
+      "reversed": {
+        "n": 46,
+        "confusion_true_rows_pred_columns": [
+          [
+            38,
+            0
+          ],
+          [
+            8,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 0.8260869565217391,
+        "continue_recall": 1.0,
+        "replan_recall": 0.0,
+        "balanced_accuracy": 0.5,
+        "always_continue_accuracy": 0.8260869565217391,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 0.9577464788732394
+      }
+    },
+    "finetuned_head": {
+      "standard": {
+        "n": 46,
+        "confusion_true_rows_pred_columns": [
+          [
+            26,
+            12
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "agreement_with_visual_labels": 0.6521739130434783,
+        "continue_recall": 0.6842105263157895,
+        "replan_recall": 0.5,
+        "balanced_accuracy": 0.5921052631578947,
+        "always_continue_accuracy": 0.8260869565217391,
+        "predicted_replan_all_samples": 22,
+        "option_order_agreement": 0.971830985915493
+      },
+      "reversed": {
+        "n": 46,
+        "confusion_true_rows_pred_columns": [
+          [
+            27,
+            11
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "agreement_with_visual_labels": 0.6739130434782609,
+        "continue_recall": 0.7105263157894737,
+        "replan_recall": 0.5,
+        "balanced_accuracy": 0.6052631578947368,
+        "always_continue_accuracy": 0.8260869565217391,
+        "predicted_replan_all_samples": 20,
+        "option_order_agreement": 0.971830985915493
+      }
+    },
+    "finetuned_montage": {
+      "standard": {
+        "n": 46,
+        "confusion_true_rows_pred_columns": [
+          [
+            24,
+            14
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "agreement_with_visual_labels": 0.6086956521739131,
+        "continue_recall": 0.631578947368421,
+        "replan_recall": 0.5,
+        "balanced_accuracy": 0.5657894736842105,
+        "always_continue_accuracy": 0.8260869565217391,
+        "predicted_replan_all_samples": 25,
+        "option_order_agreement": 0.971830985915493
+      },
+      "reversed": {
+        "n": 46,
+        "confusion_true_rows_pred_columns": [
+          [
+            23,
+            15
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "agreement_with_visual_labels": 0.6086956521739131,
+        "continue_recall": 0.6052631578947368,
+        "replan_recall": 0.625,
+        "balanced_accuracy": 0.6151315789473684,
+        "always_continue_accuracy": 0.8260869565217391,
+        "predicted_replan_all_samples": 27,
+        "option_order_agreement": 0.971830985915493
+      }
+    }
+  },
+  "per_task": {
+    "original_head": {
+      "beat_block_hammer": {
+        "n": 3,
+        "confusion_true_rows_pred_columns": [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 1.0,
+        "continue_recall": 1.0,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 1.0
+      },
+      "click_bell": {
+        "n": 3,
+        "confusion_true_rows_pred_columns": [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 1.0,
+        "continue_recall": 1.0,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 1.0
+      },
+      "move_pillbottle_pad": {
+        "n": 6,
+        "confusion_true_rows_pred_columns": [
+          [
+            4,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 0.6666666666666666,
+        "continue_recall": 1.0,
+        "replan_recall": 0.0,
+        "balanced_accuracy": 0.5,
+        "always_continue_accuracy": 0.6666666666666666,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 1.0
+      },
+      "pick_dual_bottles": {
+        "n": 6,
+        "confusion_true_rows_pred_columns": [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 0.5,
+        "continue_recall": 1.0,
+        "replan_recall": 0.0,
+        "balanced_accuracy": 0.5,
+        "always_continue_accuracy": 0.5,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 1.0
+      },
+      "place_fan": {
+        "n": 3,
+        "confusion_true_rows_pred_columns": [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 1.0,
+        "continue_recall": 1.0,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 3,
+        "option_order_agreement": 0.5
+      },
+      "place_mouse_pad": {
+        "n": 4,
+        "confusion_true_rows_pred_columns": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 1.0,
+        "continue_recall": 1.0,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 1.0
+      },
+      "place_object_basket": {
+        "n": 3,
+        "confusion_true_rows_pred_columns": [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 1.0,
+        "continue_recall": 1.0,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 1.0
+      },
+      "press_stapler": {
+        "n": 3,
+        "confusion_true_rows_pred_columns": [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 1.0,
+        "continue_recall": 1.0,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 1.0
+      },
+      "put_object_cabinet": {
+        "n": 3,
+        "confusion_true_rows_pred_columns": [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 1.0,
+        "continue_recall": 1.0,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 1.0
+      },
+      "scan_object": {
+        "n": 6,
+        "confusion_true_rows_pred_columns": [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "agreement_with_visual_labels": 1.0,
+        "continue_recall": 1.0,
+        "replan_recall": 1.0,
+        "balanced_accuracy": 1.0,
+        "always_continue_accuracy": 0.5,
+        "predicted_replan_all_samples": 3,
+        "option_order_agreement": 0.5
+      },
+      "stack_blocks_two": {
+        "n": 4,
+        "confusion_true_rows_pred_columns": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 1.0,
+        "continue_recall": 1.0,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 1.0
+      },
+      "turn_switch": {
+        "n": 2,
+        "confusion_true_rows_pred_columns": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 0.0,
+        "continue_recall": 0.0,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 2,
+        "option_order_agreement": 0.6
+      }
+    },
+    "original_montage": {
+      "beat_block_hammer": {
+        "n": 3,
+        "confusion_true_rows_pred_columns": [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 1.0,
+        "continue_recall": 1.0,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 1.0
+      },
+      "click_bell": {
+        "n": 3,
+        "confusion_true_rows_pred_columns": [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 1.0,
+        "continue_recall": 1.0,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 1.0
+      },
+      "move_pillbottle_pad": {
+        "n": 6,
+        "confusion_true_rows_pred_columns": [
+          [
+            4,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 0.6666666666666666,
+        "continue_recall": 1.0,
+        "replan_recall": 0.0,
+        "balanced_accuracy": 0.5,
+        "always_continue_accuracy": 0.6666666666666666,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 1.0
+      },
+      "pick_dual_bottles": {
+        "n": 6,
+        "confusion_true_rows_pred_columns": [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 0.5,
+        "continue_recall": 1.0,
+        "replan_recall": 0.0,
+        "balanced_accuracy": 0.5,
+        "always_continue_accuracy": 0.5,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 1.0
+      },
+      "place_fan": {
+        "n": 3,
+        "confusion_true_rows_pred_columns": [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 1.0,
+        "continue_recall": 1.0,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 1,
+        "option_order_agreement": 0.8333333333333334
+      },
+      "place_mouse_pad": {
+        "n": 4,
+        "confusion_true_rows_pred_columns": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 1.0,
+        "continue_recall": 1.0,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 1.0
+      },
+      "place_object_basket": {
+        "n": 3,
+        "confusion_true_rows_pred_columns": [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 1.0,
+        "continue_recall": 1.0,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 1,
+        "option_order_agreement": 0.8333333333333334
+      },
+      "press_stapler": {
+        "n": 3,
+        "confusion_true_rows_pred_columns": [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 1.0,
+        "continue_recall": 1.0,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 1.0
+      },
+      "put_object_cabinet": {
+        "n": 3,
+        "confusion_true_rows_pred_columns": [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 1.0,
+        "continue_recall": 1.0,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 1.0
+      },
+      "scan_object": {
+        "n": 6,
+        "confusion_true_rows_pred_columns": [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 0.5,
+        "continue_recall": 1.0,
+        "replan_recall": 0.0,
+        "balanced_accuracy": 0.5,
+        "always_continue_accuracy": 0.5,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 1.0
+      },
+      "stack_blocks_two": {
+        "n": 4,
+        "confusion_true_rows_pred_columns": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 1.0,
+        "continue_recall": 1.0,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 1.0
+      },
+      "turn_switch": {
+        "n": 2,
+        "confusion_true_rows_pred_columns": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 0.5,
+        "continue_recall": 0.5,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 1,
+        "option_order_agreement": 0.8
+      }
+    },
+    "finetuned_head": {
+      "beat_block_hammer": {
+        "n": 3,
+        "confusion_true_rows_pred_columns": [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 0.3333333333333333,
+        "continue_recall": 0.3333333333333333,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 2,
+        "option_order_agreement": 1.0
+      },
+      "click_bell": {
+        "n": 3,
+        "confusion_true_rows_pred_columns": [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 1.0,
+        "continue_recall": 1.0,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 1,
+        "option_order_agreement": 1.0
+      },
+      "move_pillbottle_pad": {
+        "n": 6,
+        "confusion_true_rows_pred_columns": [
+          [
+            4,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 0.6666666666666666,
+        "continue_recall": 1.0,
+        "replan_recall": 0.0,
+        "balanced_accuracy": 0.5,
+        "always_continue_accuracy": 0.6666666666666666,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 1.0
+      },
+      "pick_dual_bottles": {
+        "n": 6,
+        "confusion_true_rows_pred_columns": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "agreement_with_visual_labels": 0.5,
+        "continue_recall": 0.6666666666666666,
+        "replan_recall": 0.3333333333333333,
+        "balanced_accuracy": 0.5,
+        "always_continue_accuracy": 0.5,
+        "predicted_replan_all_samples": 2,
+        "option_order_agreement": 0.8333333333333334
+      },
+      "place_fan": {
+        "n": 3,
+        "confusion_true_rows_pred_columns": [
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 0.6666666666666666,
+        "continue_recall": 0.6666666666666666,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 1,
+        "option_order_agreement": 1.0
+      },
+      "place_mouse_pad": {
+        "n": 4,
+        "confusion_true_rows_pred_columns": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 1.0,
+        "continue_recall": 1.0,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 1.0
+      },
+      "place_object_basket": {
+        "n": 3,
+        "confusion_true_rows_pred_columns": [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 1.0,
+        "continue_recall": 1.0,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 1.0
+      },
+      "press_stapler": {
+        "n": 3,
+        "confusion_true_rows_pred_columns": [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 1.0,
+        "continue_recall": 1.0,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 1.0
+      },
+      "put_object_cabinet": {
+        "n": 3,
+        "confusion_true_rows_pred_columns": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 0.0,
+        "continue_recall": 0.0,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 6,
+        "option_order_agreement": 1.0
+      },
+      "scan_object": {
+        "n": 6,
+        "confusion_true_rows_pred_columns": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "agreement_with_visual_labels": 0.5,
+        "continue_recall": 0.0,
+        "replan_recall": 1.0,
+        "balanced_accuracy": 0.5,
+        "always_continue_accuracy": 0.5,
+        "predicted_replan_all_samples": 6,
+        "option_order_agreement": 1.0
+      },
+      "stack_blocks_two": {
+        "n": 4,
+        "confusion_true_rows_pred_columns": [
+          [
+            3,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 0.75,
+        "continue_recall": 0.75,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 3,
+        "option_order_agreement": 0.8333333333333334
+      },
+      "turn_switch": {
+        "n": 2,
+        "confusion_true_rows_pred_columns": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 0.5,
+        "continue_recall": 0.5,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 1,
+        "option_order_agreement": 1.0
+      }
+    },
+    "finetuned_montage": {
+      "beat_block_hammer": {
+        "n": 3,
+        "confusion_true_rows_pred_columns": [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 0.3333333333333333,
+        "continue_recall": 0.3333333333333333,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 3,
+        "option_order_agreement": 1.0
+      },
+      "click_bell": {
+        "n": 3,
+        "confusion_true_rows_pred_columns": [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 1.0,
+        "continue_recall": 1.0,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 1.0
+      },
+      "move_pillbottle_pad": {
+        "n": 6,
+        "confusion_true_rows_pred_columns": [
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 0.5,
+        "continue_recall": 0.75,
+        "replan_recall": 0.0,
+        "balanced_accuracy": 0.375,
+        "always_continue_accuracy": 0.6666666666666666,
+        "predicted_replan_all_samples": 1,
+        "option_order_agreement": 1.0
+      },
+      "pick_dual_bottles": {
+        "n": 6,
+        "confusion_true_rows_pred_columns": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "agreement_with_visual_labels": 0.3333333333333333,
+        "continue_recall": 0.3333333333333333,
+        "replan_recall": 0.3333333333333333,
+        "balanced_accuracy": 0.3333333333333333,
+        "always_continue_accuracy": 0.5,
+        "predicted_replan_all_samples": 3,
+        "option_order_agreement": 0.8333333333333334
+      },
+      "place_fan": {
+        "n": 3,
+        "confusion_true_rows_pred_columns": [
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 0.6666666666666666,
+        "continue_recall": 0.6666666666666666,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 3,
+        "option_order_agreement": 1.0
+      },
+      "place_mouse_pad": {
+        "n": 4,
+        "confusion_true_rows_pred_columns": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 1.0,
+        "continue_recall": 1.0,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 1.0
+      },
+      "place_object_basket": {
+        "n": 3,
+        "confusion_true_rows_pred_columns": [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 1.0,
+        "continue_recall": 1.0,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 1.0
+      },
+      "press_stapler": {
+        "n": 3,
+        "confusion_true_rows_pred_columns": [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 1.0,
+        "continue_recall": 1.0,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 0,
+        "option_order_agreement": 0.8333333333333334
+      },
+      "put_object_cabinet": {
+        "n": 3,
+        "confusion_true_rows_pred_columns": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 0.0,
+        "continue_recall": 0.0,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 6,
+        "option_order_agreement": 1.0
+      },
+      "scan_object": {
+        "n": 6,
+        "confusion_true_rows_pred_columns": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "agreement_with_visual_labels": 0.5,
+        "continue_recall": 0.0,
+        "replan_recall": 1.0,
+        "balanced_accuracy": 0.5,
+        "always_continue_accuracy": 0.5,
+        "predicted_replan_all_samples": 6,
+        "option_order_agreement": 1.0
+      },
+      "stack_blocks_two": {
+        "n": 4,
+        "confusion_true_rows_pred_columns": [
+          [
+            3,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 0.75,
+        "continue_recall": 0.75,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 2,
+        "option_order_agreement": 1.0
+      },
+      "turn_switch": {
+        "n": 2,
+        "confusion_true_rows_pred_columns": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "agreement_with_visual_labels": 0.5,
+        "continue_recall": 0.5,
+        "replan_recall": null,
+        "balanced_accuracy": null,
+        "always_continue_accuracy": 1.0,
+        "predicted_replan_all_samples": 1,
+        "option_order_agreement": 1.0
+      }
+    }
+  }
+}

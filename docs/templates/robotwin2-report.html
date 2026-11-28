@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>π0.5 + 稀疏门控 · RoboTwin 2.0 实验</title>
+  <style>
+    :root{--paper:#f6f5f0;--white:#fff;--ink:#222b27;--muted:#68716c;--line:#dcded5;--green:#286249;--pale:#edf3ed;--orange:#99613d;--mono:"SFMono-Regular",Consolas,monospace}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
+    body{margin:0;color:var(--ink);background:var(--paper);font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-underline-offset:4px}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #73a68a;outline-offset:5px}
+    .page{max-width:1160px;margin:auto;padding:0 40px 36px}.masthead{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:82px;border-top:4px solid var(--green);border-bottom:1px solid var(--line)}
+    .masthead .name{font:12px/1.6 var(--mono);letter-spacing:.08em}.masthead nav{display:flex;gap:22px;font-size:13px;color:var(--muted)}.masthead nav a{text-decoration:none}.masthead nav a:hover{color:var(--green)}
+    .hero{padding-top:45px}.eyebrow{font:12px/1.4 var(--mono);letter-spacing:.1em;color:var(--green)}h1,h2,h3,p{margin:0}h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:46px;font-weight:600;line-height:1.3;letter-spacing:-.02em;margin:13px 0 12px}h1 span{color:var(--green)}.lead{font-size:17px;max-width:760px}.model-note{margin-top:14px;font-size:13px;color:var(--muted)}
+    .metrics{display:grid;grid-template-columns:1fr 1fr;margin-top:30px;background:var(--white);border:1px solid var(--line)}.metric{padding:25px 30px 24px}.metric+.metric{border-left:1px solid var(--line)}.metric-label{font-size:13px;color:var(--muted)}.metric-value{font-size:52px;line-height:1.2;font-weight:550;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--green);margin:9px 0}.metric-sub{font-size:14px}.metric-sub strong{font-weight:600}.metric-footnote{margin-top:13px;font-size:13px;color:var(--muted)}
+    section{margin-top:44px}.section-heading{display:flex;align-items:baseline;gap:13px;margin-bottom:19px}.section-number{font:12px var(--mono);color:var(--green)}h2{font-size:22px;font-weight:600;letter-spacing:-.025em}h3{font-size:17px;font-weight:600}.subheading{margin-top:5px;color:var(--muted);font-size:14px}.setup{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.setup>div{padding:17px 12px 18px 0}.setup b{display:block;font-size:19px;font-weight:550}.setup span{font-size:12px;color:var(--muted)}.setup-note{font-size:13px;color:var(--muted);margin-top:13px;max-width:970px}
+    .framework{border:1px solid var(--line);background:var(--white);padding:25px}.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}.node{position:relative;min-height:105px;border:1px solid var(--line);padding:16px 15px;background:#fafaf7}.node:not(:last-child):after{content:"→";position:absolute;right:-23px;top:32px;color:#89938b;font-size:20px}.node.gate{background:var(--pale);border-color:#9fb9a8}.node small{display:block;font:10px/1.5 var(--mono);letter-spacing:.08em;color:var(--muted);margin-bottom:7px}.node strong{font-size:16px;font-weight:600}.node p{font-size:12px;color:var(--muted);margin-top:5px}.decisions{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-top:1px solid var(--line);padding-top:17px;margin-top:21px}.decision{font-size:13px}.decision b{font-size:13px;color:var(--green);font-weight:600}.decision:last-child b{color:var(--orange)}.decision p{margin-top:3px;color:var(--muted)}.framework-note{font-size:12px;color:var(--muted);margin-top:16px;border-top:1px solid var(--line);padding-top:13px}
+    .table-wrap{overflow-x:auto;background:var(--white);border:1px solid var(--line)}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:14px 17px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}thead th{font-size:12px;font-weight:500;color:var(--muted);background:#f0f1eb}tbody tr:last-child td{border-bottom:0}tbody tr.best{background:var(--pale)}tbody tr.best td:first-child{border-left:3px solid var(--green);padding-left:14px}.route-label{font-weight:550}.route-detail{display:block;font-size:11px;color:var(--muted);margin-top:3px}.table-note{font-size:12px;margin-top:10px;color:var(--muted)}.legend{font:11px var(--mono);background:#e1ecdf;color:var(--green);padding:3px 6px;margin-left:7px;vertical-align:middle}
+    details{margin-top:15px;border-bottom:1px solid var(--line);padding-bottom:14px}summary{cursor:pointer;font-size:13px;color:var(--muted);width:fit-content}details .table-wrap{margin-top:15px}details td,details th{padding:11px 15px}.task-cn{display:block;font-size:10px;color:var(--muted);font-family:var(--mono)}
+    .case-heading{display:flex;justify-content:space-between;align-items:center;gap:15px}.case-heading .plain-button{flex-shrink:0}.plain-button{border:1px solid #b9c5b8;background:transparent;padding:5px 11px;border-radius:2px;font-size:12px}.plain-button:hover{background:var(--pale)}.case{margin-top:22px}.case+.case{margin-top:30px}.case-title{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}.case-title .seed{font:11px var(--mono);color:var(--muted)}.case-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.run{margin:0;border:1px solid var(--line);background:var(--white);min-width:0}.run figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;font-size:13px}.status{font-size:11px;white-space:nowrap}.status.fail{color:var(--orange)}.status.pass{color:var(--green)}.run img{display:block;width:100%;height:auto;aspect-ratio:8/3;background:#18231f;object-fit:contain}.run-facts{padding:10px 14px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.case-explanation{border-left:2px solid #a8bea6;margin-top:10px;padding:3px 0 3px 12px;font-size:13px;color:var(--muted)}
+    .interpretation{border-top:2px solid var(--green);padding:19px 22px;background:var(--white)}.interpretation p{font-size:14px}.interpretation p+p{margin-top:12px}.interpretation strong{font-weight:600}.limitations{font-size:13px;color:var(--muted);margin-top:14px;line-height:1.8}.source{margin-top:27px}.source summary{font-size:12px}.source-body{font-size:12px;margin-top:12px;color:var(--muted)}.source-body code{font:11px/1.8 var(--mono);overflow-wrap:anywhere}.source .plain-button{margin-top:12px}.footer{margin-top:32px;padding-top:17px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;font-size:11px;color:var(--muted)}noscript{display:block;margin:20px 0;color:var(--orange)}
+    @media(max-width:760px){.page{padding:0 20px 25px}.masthead{min-height:68px}.masthead nav{gap:13px;font-size:12px}.masthead .name{font-size:10px}.hero{padding-top:30px}h1{font-size:35px}.lead{font-size:15px}.metric{padding:19px 18px}.metric-value{font-size:40px}.metric-sub{font-size:12px}.setup{grid-template-columns:repeat(2,1fr)}.setup>div:nth-child(-n+2){border-bottom:1px solid var(--line)}.setup b{font-size:17px}.framework{padding:18px}.flow{grid-template-columns:1fr;gap:20px}.node{min-height:84px}.node:not(:last-child):after{content:"↓";right:auto;left:calc(50% - 7px);top:auto;bottom:-25px;font-size:19px}.node small{margin-bottom:3px}.node p{margin-top:2px}.decisions{grid-template-columns:1fr;gap:13px}.case-pair{grid-template-columns:1fr;gap:12px}.case-title{flex-wrap:wrap;gap:4px 12px}section{margin-top:34px}h2{font-size:20px}.case-heading{align-items:flex-start}.case-heading .section-heading{gap:9px}.interpretation{padding:17px}.footer{flex-direction:column;gap:3px}th,td{padding:12px 13px}.metric-label{font-size:12px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media print{body{background:white}.page{max-width:none;padding:0}.masthead nav,.plain-button{display:none}.hero{padding-top:20px}h1{font-size:32px}.metric-value{font-size:37px}section{margin-top:25px}.framework,.table-wrap,.interpretation,.run,.metrics{break-inside:avoid}.case{break-inside:avoid}.run img{max-height:160px}details:not([open]){display:none}.footer{margin-top:20px}a{text-decoration:none}}
+  </style>
+</head>
+<body>
+<main class="page">
+  <header class="masthead">
+    <div class="name">ROBOTWIN 2.0 / 实验记录</div>
+    <nav aria-label="页面目录"><a href="#architecture">架构</a><a href="#results">结果</a><a href="#cases">案例</a></nav>
+  </header>
+  <div class="hero">
+    <div class="eyebrow">π0.5 + DECIDER · 2026.10</div>
+    <h1>π0.5 + <span>稀疏门控</span></h1>
+    <p class="lead">VLA 生成连续动作，判别模型低频决定是否提前重规划。</p>
+    <p class="model-note">门控模型：Mapika/decider-2b-vision，采用 JEV 式单次前向判别。</p>
+    <div class="metrics">
+      <div class="metric"><div class="metric-label">稀疏门控任务成功率</div><div class="metric-value" id="success-metric">90.0%</div><div class="metric-sub" id="success-sub">27/30 成功 · 原生 π0.5 为 25/30</div></div>
+      <div class="metric"><div class="metric-label">相对原生 π0.5 · 新增成功场景</div><div class="metric-value" id="gain-metric">+2</div><div class="metric-sub" id="gain-sub">保留原生全部成功样本，新增双臂交接与投瓶成功</div></div>
+    </div>
+    <p class="metric-footnote" id="success-delta">任务成功率从 83.3% 提升至 90.0%，提高 6.7 个百分点。</p>
+  </div>
+
+  <section aria-labelledby="setup-title">
+    <div class="section-heading"><span class="section-number">01</span><h2 id="setup-title">实验设置</h2></div>
+    <div class="setup"><div><b>6 个任务</b><span>接触、抓取、双臂协作</span></div><div><b>每任务 5 个种子</b><span>四路线使用相同初始场景</span></div><div><b>120 次实验</b><span>30 个场景 × 4 条路线</span></div><div><b>单张 H20</b><span>策略与门控模型均本地部署</span></div></div>
+    <p class="setup-note">策略为官方 RoboTwin 共同训练的 π0.5 Aloha AgileX 检查点 29999。输入三相机 RGB、任务描述与 14 维本体状态；输出 50 步双臂关节和夹爪动作。使用官方任务成功判据及步数上限，先筛选专家可解场景，再对四路线核对初始图像与状态。</p>
+  </section>
+
+  <section id="architecture" aria-labelledby="architecture-title">
+    <div class="section-heading"><span class="section-number">02</span><h2 id="architecture-title">系统架构</h2></div>
+    <div class="framework">
+      <div class="flow" aria-label="输入到动作生成、执行和低频判别的流程">
+        <div class="node"><small>OBSERVATION</small><strong>图像、任务、状态</strong><p>三相机 RGB + 14 维状态</p></div>
+        <div class="node"><small>VLA · π0.5</small><strong>生成 50 步动作</strong><p>直接采用 VLA 原生动作输出</p></div>
+        <div class="node"><small>EXECUTION</small><strong>执行 10 步</strong><p>获取新图像与实际执行效果</p></div>
+        <div class="node gate"><small>SPARSE GATE · DECIDER</small><strong>低频判断是否继续</strong><p>看前后图像、状态与剩余动作</p></div>
+      </div>
+      <div class="decisions">
+        <div class="decision"><b>常规执行阶段</b><p>直接复用当前动作序列。</p></div>
+        <div class="decision"><b>判断可以继续</b><p>执行当前动作序列的下一段。</p></div>
+        <div class="decision"><b>判断需要重规划</b><p>丢弃剩余动作，回到 π0.5 生成新动作。</p></div>
+      </div>
+      <p class="framework-note">首次可复用检查点调用 Decider，此后每 8 个可检查点调用一次，检查次数跨动作序列累计。50 步动作耗尽后由 VLA 生成新序列。继续分数 ≥ 0.55 且证据充分分数 ≥ 0.65 时复用。各任务共用同一套连续动作接口与调度逻辑。</p>
+    </div>
+  </section>
+
+  <section id="results" aria-labelledby="results-title">
+    <div class="section-heading"><span class="section-number">03</span><h2 id="results-title">实验结果</h2></div>
+    <div class="table-wrap"><table aria-label="四路线任务成功率及调用次数"><thead><tr><th scope="col">路线</th><th scope="col">任务成功率</th><th scope="col">VLA 调用</th><th scope="col">门控调用</th></tr></thead><tbody id="results-body"></tbody></table></div>
+    <p class="table-note">每路线 30 次实验；调用数为该路线总计。全部 120 次正常结束，模型与门控请求均通过有效性检查。</p>
+    <details><summary>查看六个任务的成功数</summary><div class="table-wrap"><table aria-label="各任务成功数"><thead><tr><th>任务</th><th>原生 π0.5</th><th>每 10 步重规划</th><th>紧凑门控</th><th>稀疏门控</th></tr></thead><tbody id="tasks-body"></tbody></table></div></details>
+  </section>
+
+  <section id="cases" aria-labelledby="cases-title">
+    <div class="case-heading"><div class="section-heading"><span class="section-number">04</span><h2 id="cases-title">多完成的两个案例</h2></div><button class="plain-button" id="motion-toggle" type="button" aria-pressed="false">暂停动画</button></div>
+    <p class="subheading">相同场景种子。稀疏门控保留原生的全部 25 个成功样本，并新增以下两个成功样本。</p>
+    <article class="case" aria-labelledby="handover-title">
+      <div class="case-title"><h3 id="handover-title">双臂交接</h3><span class="seed">handover_block · seed 11</span></div>
+      <div class="case-pair">
+        <figure class="run"><figcaption><span>原生 π0.5</span><span class="status fail">达到步数上限</span></figcaption><img class="replay" src="{{handover_block-11--pi05-native}}" alt="原生 π0.5 在双臂交接种子 11 中的三相机执行回放"><div class="run-facts" id="handover-native-facts">800 步 · 达到步数上限</div></figure>
+        <figure class="run"><figcaption><span>π0.5 + 稀疏门控</span><span class="status pass">成功</span></figcaption><img class="replay" src="{{handover_block-11--pi05-decider-sparse}}" alt="稀疏门控在相同双臂交接种子 11 中成功完成任务的三相机回放"><div class="run-facts" id="handover-sparse-facts">267 步 · 完成任务</div></figure>
+      </div>
+      <p class="case-explanation">原生路线执行至 800 步上限；稀疏门控在第 10 步触发重规划，267 步完成任务。</p>
+    </article>
+    <article class="case" aria-labelledby="bottles-title">
+      <div class="case-title"><h3 id="bottles-title">瓶子放入垃圾桶</h3><span class="seed">put_bottles_dustbin · seed 9</span></div>
+      <div class="case-pair">
+        <figure class="run"><figcaption><span>原生 π0.5</span><span class="status fail">达到步数上限</span></figcaption><img class="replay" src="{{put_bottles_dustbin-9--pi05-native}}" alt="原生 π0.5 在瓶子放入垃圾桶种子 9 中达到步数上限的三相机回放"><div class="run-facts" id="bottles-native-facts">1700 步 · 达到步数上限</div></figure>
+        <figure class="run"><figcaption><span>π0.5 + 稀疏门控</span><span class="status pass">成功</span></figcaption><img class="replay" src="{{put_bottles_dustbin-9--pi05-decider-sparse}}" alt="稀疏门控在相同瓶子放入垃圾桶种子 9 中成功完成任务的三相机回放"><div class="run-facts" id="bottles-sparse-facts">778 步 · 完成任务</div></figure>
+      </div>
+      <p class="case-explanation">原生路线执行至 1700 步上限；稀疏门控在第 10、100 步触发重规划，778 步完成任务。</p>
+    </article>
+    <p class="table-note">GIF 已嵌入页面，每 10 个控制步采样并以固定帧率播放；完整执行耗时与动作记录保存在原始实验归档中。</p>
+  </section>
+
+  <section aria-labelledby="conclusion-title">
+    <div class="section-heading"><span class="section-number">05</span><h2 id="conclusion-title">本轮实验结论</h2></div>
+    <div class="interpretation">
+      <p><strong>稀疏门控以低频判别保留动作连续性，并在检查点提供提前重规划的机会。</strong>本轮达到 90.0% 的任务成功率，保留原生全部成功样本，并新增两个成功场景。</p>
+      <p id="matched-note">在双方都成功的 25 个场景中，合计执行耗时增加约 2.2%，额外时间开销较小。</p>
+    </div>
+    <p class="limitations">本轮结论基于 6 个共同训练任务、每任务 5 个有效种子。后续可通过更多种子、跨任务验证，以及同等重规划预算的固定/随机触发对照，评估收益的稳定性。</p>
+  </section>
+
+  <details class="source"><summary>数据来源与结果摘要</summary><div class="source-body"><p>原始 DLC 结果目录：</p><code id="source-path"></code><p style="margin-top:8px">结果归档 SHA-256：</p><code id="source-hash"></code><p id="archive-note" style="margin-top:8px"></p><button type="button" class="plain-button" id="download-data">下载结果摘要 JSON</button></div></details>
+  <footer class="footer"><span>RoboTwin 2.0 · π0.5 + Decider · 2026 年 10 月</span><span>单页离线文件 · 图像与结果已内嵌</span></footer>
+  <noscript>架构和案例 GIF 可直接浏览；启用 JavaScript 后可查看完整数据汇总表。</noscript>
+</main>
+<script id="report-data" type="application/json">{{REPORT_JSON}}</script>
+<script>
+  'use strict';
+  const report=JSON.parse(document.getElementById('report-data').textContent);
+  const modeInfo={
+    'pi05-native':['原生 π0.5','执行完原生 50 步再重规划'],
+    'pi05-short':['每 10 步重规划','固定每 10 步调用一次 VLA'],
+    'pi05-decider-compact':['紧凑门控','每个可复用检查点都判断'],
+    'pi05-decider-sparse':['稀疏门控','每 8 个可检查点判断一次']
+  };
+  const taskNames={'handover_block':'双臂交接','lift_pot':'双臂抬锅','open_laptop':'打开笔记本电脑','open_microwave':'打开微波炉','put_bottles_dustbin':'瓶子放入垃圾桶','stack_bowls_three':'堆叠三个碗'};
+  const fmt=(n,d=2)=>Number(n).toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const set=(id,text)=>{document.getElementById(id).textContent=text;};
+  const native=report.modes.find(x=>x.id==='pi05-native');
+  const sparse=report.modes.find(x=>x.id==='pi05-decider-sparse');
+  set('success-metric',fmt(sparse.successes/sparse.n*100,1)+'%');
+  set('success-sub',`${sparse.successes}/${sparse.n} 成功 · 原生 π0.5 为 ${native.successes}/${native.n}`);
+  set('gain-metric','+'+report.paired.success_gain.length);
+  set('gain-sub',`保留原生 ${native.successes} 个成功样本，新增双臂交接与投瓶成功`);
+  set('success-delta',`任务成功率从 ${fmt(native.successes/native.n*100,1)}% 提升至 ${fmt(sparse.successes/sparse.n*100,1)}%，提高 ${fmt((sparse.successes/sparse.n-native.successes/native.n)*100,1)} 个百分点。`);
+  const tbody=document.getElementById('results-body');
+  for(const mode of report.modes){
+    const tr=document.createElement('tr');
+    if(mode.id==='pi05-decider-sparse')tr.className='best';
+    const title=document.createElement('td');
+    const name=document.createElement('span');name.className='route-label';name.textContent=modeInfo[mode.id][0];title.append(name);
+    if(mode.id==='pi05-decider-sparse'){const tag=document.createElement('span');tag.className='legend';tag.textContent='本轮最佳';title.append(tag);}
+    const detail=document.createElement('span');detail.className='route-detail';detail.textContent=modeInfo[mode.id][1];title.append(detail);tr.append(title);
+    for(const text of [`${mode.successes}/${mode.n} · ${fmt(mode.successes/mode.n*100,1)}%`,fmt(mode.vla_calls,0),fmt(mode.gate_calls,0)]){
+      const td=document.createElement('td');td.textContent=text;tr.append(td);
+    }
+    tbody.append(tr);
+  }
+  for(const task of report.task_success){
+    const tr=document.createElement('tr');const title=document.createElement('td');title.textContent=taskNames[task.task];
+    const code=document.createElement('span');code.className='task-cn';code.textContent=task.task;title.append(code);tr.append(title);
+    for(const mode of report.modes){const td=document.createElement('td');const value=task.modes[mode.id];td.textContent=`${value.successes}/${value.n}`;tr.append(td);}
+    document.getElementById('tasks-body').append(tr);
+  }
+  for(const [caseId,prefix] of [['handover_block-11','handover'],['put_bottles_dustbin-9','bottles']]){
+    const value=report.cases.find(x=>x.id===caseId);
+    for(const [mode,suffix] of [['pi05-native','native'],['pi05-decider-sparse','sparse']]){
+      const row=value[mode];set(`${prefix}-${suffix}-facts`,`${fmt(row.steps,0)} 步 · ${row.success?'完成任务':'达到步数上限'}`);
+    }
+  }
+  const paired=report.paired;
+  set('matched-note',`在双方都成功的 ${paired.both_success_n} 个场景中，合计执行耗时增加约 ${fmt((paired.sparse_seconds/paired.native_seconds-1)*100,1)}%，额外时间开销较小。`);
+  set('source-path',report.source+'/');set('source-hash',report.archive.sha256);
+  set('archive-note',`已校验原始归档；完整结果含 ${report.media_counts.gif} 个 GIF、${report.media_counts.mp4} 个视频及逐步动作日志。本页选取 4 个原始 GIF。`);
+  document.getElementById('download-data').addEventListener('click',()=>{
+    const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json;charset=utf-8'});const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download='robotwin2-development-summary.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  const pictures=[...document.querySelectorAll('.replay')];let paused=false;
+  for(const picture of pictures)picture.dataset.animatedSource=picture.getAttribute('src');
+  function setPaused(value){
+    paused=value;
+    for(const picture of pictures){
+      if(value&&picture.complete&&picture.naturalWidth){
+        const canvas=document.createElement('canvas');canvas.width=picture.naturalWidth;canvas.height=picture.naturalHeight;
+        canvas.getContext('2d').drawImage(picture,0,0);picture.src=canvas.toDataURL('image/png');
+      }else if(!value){picture.src=picture.dataset.animatedSource;}
+    }
+    document.getElementById('motion-toggle').textContent=value?'播放动画':'暂停动画';
+    document.getElementById('motion-toggle').setAttribute('aria-pressed',String(value));
+  }
+  document.getElementById('motion-toggle').addEventListener('click',()=>setPaused(!paused));
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){Promise.all(pictures.map(p=>p.decode().catch(()=>{}))).then(()=>setPaused(true));}
+  addEventListener('beforeprint',()=>setPaused(true));
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "date": "2026-10-09",
+  "model": {
+    "name": "autotrust/JEV-27B-VL",
+    "revision": "ba3f0d584994b37998f235c0a3f6f1beff32ba1e",
+    "dtype": "bfloat16",
+    "server": "vLLM 0.30.0 with official serve_decide.py",
+    "max_model_len": 16384,
+    "system2_decoding": {
+      "temperature": 0,
+      "top_k": 0,
+      "top_p": 1.0,
+      "thinking": false
+    }
+  },
+  "experiments": {
+    "cream_direct": {
+      "source_grounding": "direct",
+      "max_steps": 400,
+      "rows": {
+        "pi05": {"success": true, "status": "success", "steps": 177, "wall_seconds": 62.784, "model_calls": 0},
+        "jev27vl_unified": {"success": false, "status": "runtime_error", "steps": 0, "wall_seconds": 45.450, "system2_calls": 6, "system1_calls": 0, "failure": "six semantic grasp pixels failed measured RGB-D object-center validation"},
+        "jev27vl_system2_only": {"success": false, "status": "runtime_error", "steps": 0, "wall_seconds": 39.915, "system2_calls": 6, "system1_calls": 0, "failure": "six semantic grasp pixels failed measured RGB-D object-center validation"}
+      }
+    },
+    "cream_assisted": {
+      "source_grounding": "appearance-reference",
+      "max_steps": 500,
+      "rows": {
+        "pi05": {"success": true, "status": "success", "steps": 126, "wall_seconds": 44.401, "model_calls": 0},
+        "jev27vl_unified": {"success": false, "status": "step_budget", "steps": 500, "wall_seconds": 642.224, "system2_calls": 75, "system1_calls": 100, "system2_latency_p50_ms": 3265.285, "system1_latency_p50_ms": 1506.740},
+        "jev27vl_system2_only": {"success": false, "status": "step_budget", "steps": 500, "wall_seconds": 514.994, "system2_calls": 85, "system1_calls": 0, "system2_latency_p50_ms": 3278.144}
+      }
+    },
+    "alphabet_direct": {
+      "source_grounding": "direct",
+      "max_steps": 500,
+      "rows": {
+        "pi05": {"success": true, "status": "success", "steps": 155, "wall_seconds": 55.972, "model_calls": 0},
+        "jev27vl_unified": {"success": false, "status": "runtime_error", "steps": 230, "wall_seconds": 279.176, "system2_calls": 41, "system1_calls": 46, "system2_latency_p50_ms": 1831.276, "system1_latency_p50_ms": 1683.533, "failure": "target re-identification drifted to the basket lining and was rejected by three visual verification votes"},
+        "jev27vl_system2_only": {"success": false, "status": "step_budget", "steps": 500, "wall_seconds": 230.421, "system2_calls": 24, "system1_calls": 0, "system2_latency_p50_ms": 1767.121}
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "open_microwave-7",
+  "case": {
+    "id": "open_microwave-7",
+    "task": "open_microwave",
+    "seed": 7,
+    "prompt": "Grab the handle and open the rectangular microwave with clear glass panel."
+  },
+  "mode": "pi05-native",
+  "success": false,
+  "status": "step_budget",
+  "steps": 40,
+  "vla_calls": 1,
+  "gate_calls": 0,
+  "gate_errors": [],
+  "vla_seconds": [
+    0.09636042220517993
+  ],
+  "gate_seconds": [],
+  "reused_steps": 30,
+  "unaudited_reused_steps": 0,
+  "events": [
+    {
+      "step": 0,
+      "prediction_age": 0,
+      "native_horizon": 50,
+      "reason": "queue_exhausted",
+      "wall_seconds": 3.56663601892069
+    },
+    {
+      "step": 10,
+      "prediction_age": 10,
+      "reason": "native_remaining",
+      "wall_seconds": 7.45002327603288
+    },
+    {
+      "step": 20,
+      "prediction_age": 20,
+      "reason": "native_remaining",
+      "wall_seconds": 11.71796678006649
+    },
+    {
+      "step": 30,
+      "prediction_age": 30,
+      "reason": "native_remaining",
+      "wall_seconds": 15.932611825875938
+    }
+  ],
+  "protocol": "robotwin2-native-joint-lockstep-v1",
+  "initial_fingerprint": "c3e4ba8429a1de1a0ec5b39576b2a1d0ed5b95b185cce3720016babd5a6b6d64",
+  "robot_info": {
+    "arm_dim": [
+      6,
+      6
+    ],
+    "ee_dim": [
+      1,
+      1
+    ]
+  },
+  "rollout_seconds": 15.93261913699098,
+  "wall_seconds": 95.84032201394439
+}

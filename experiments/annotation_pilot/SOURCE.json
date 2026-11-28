@@ -1,0 +1,61 @@
+{
+  "schema": "jev-experiment-source-v1",
+  "experiment": "annotation_pilot",
+  "imported_at": "2026-11-28",
+  "source_root_description": "导入时仓库父目录的外部工作区快照；source_path 为相对来源，仅用于追溯。",
+  "execution_status": "not executed during import",
+  "import_policy": {
+    "preserve_historical_scripts": true,
+    "automatic_execution": false,
+    "network_or_gpu_execution": false,
+    "included": [
+      "historical Python code",
+      "versioned annotation prompt"
+    ],
+    "excluded": [
+      "images",
+      "jsonl datasets and labels",
+      "archives",
+      "weights",
+      "virtual environments",
+      "caches",
+      "billing snapshots",
+      "connectivity records",
+      "complete API reports and manifests"
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "historical/prepare_samples.py",
+      "source_path": "output/jev-label-pilot/prepare_samples.py",
+      "source_sha256": "d7652684dc6c884452b4cd6f3c4607e110c21ce60854d6b9fdf3cd771497e203",
+      "sha256": "d7652684dc6c884452b4cd6f3c4607e110c21ce60854d6b9fdf3cd771497e203",
+      "bytes": 19307,
+      "transformation": "none; byte-identical historical import"
+    },
+    {
+      "path": "historical/api_pilot.py",
+      "source_path": "output/jev-label-pilot/api_pilot.py",
+      "source_sha256": "5d1fbd14a3e63fe59d5536b0f1e480d26e5fda43b803455b8b6fa55411d32f44",
+      "sha256": "5d1fbd14a3e63fe59d5536b0f1e480d26e5fda43b803455b8b6fa55411d32f44",
+      "bytes": 15002,
+      "transformation": "none; byte-identical historical import"
+    },
+    {
+      "path": "historical/report_pilot.py",
+      "source_path": "output/jev-label-pilot/report_pilot.py",
+      "source_sha256": "8e79d50e840ea3fc79e2af2a1ecc64546d22ab7a406383cdfc510b601cd46a51",
+      "sha256": "8e79d50e840ea3fc79e2af2a1ecc64546d22ab7a406383cdfc510b601cd46a51",
+      "bytes": 30368,
+      "transformation": "none; byte-identical historical import"
+    },
+    {
+      "path": "historical/prompt-v1.txt",
+      "source_path": "output/jev-label-pilot/prompt-v1.txt",
+      "source_sha256": "8b418386ee3595f61edb5e4ce39f044fdab63c3fb1fbec1c5ab7776cba85ec5b",
+      "sha256": "8b418386ee3595f61edb5e4ce39f044fdab63c3fb1fbec1c5ab7776cba85ec5b",
+      "bytes": 2020,
+      "transformation": "none; byte-identical historical import"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "version": "libero-pi05-vs-jev27vl-v1-unified-visual-decision",
+  "created_at": "2026-10-09T14:06:17.444563+00:00",
+  "manifest": {
+    "format": "embodied-jev-suite-v1",
+    "name": "libero-phase2-supported-cream-cheese-smoke",
+    "backend": "libero",
+    "split": "development",
+    "cases": [
+      {
+        "id": "cream-cheese-init0",
+        "suite": "libero_object",
+        "task_id": 1,
+        "init_index": 0,
+        "seed": 7
+      }
+    ]
+  },
+  "modes": [
+    "pi05",
+    "jev27vl-unified",
+    "jev27vl-system2-only"
+  ],
+  "source_sha256": {
+    "phase2_compare.py": "6ecdc9485d670c963b24ab32c037233c1202f2d139142b1dc103920fb19c73f2",
+    "benchmark_worker.py": "554e5c2aa6f4a0a80fc9a33a470bc9d87b7acf649fbb5f4350047e8e817680d2",
+    "evaluation.py": "cd3f9f903f0eae97b2b52be2bfe34d4235f9ea7a6e284360a91a12bca219cc90",
+    "libero_policy.py": "ba38585664eb7592dd6e91449b7c42560a9e9736db41a09bfdd15b0e3581e5a3",
+    "phase2_chunks.py": "15d76f5b6f6c4562a02284e08f1107fabc2a66bada2d9031f8b4f3fba85af566",
+    "evaluation_meter.py": "10a10c96d31c1ba0d47a4b6e1276909e9053bc036051eabec640a7d9edd9fc96",
+    "policies.py": "20179042ba3c1aeb9e155854a41236de5f04d286dac7cf05f61008f1fafc6377",
+    "phase3_compare.py": "c903d8e13424560379ca470eadacb8187640a889e5383a921253591d40e86679",
+    "render_phase2_comparison.py": "d5f304556655cc27d19bb6f98aa467994eeb813e471b97fca23a2aac430cfa06"
+  },
+  "policy_contract": {
+    "pi05": "official openpi LIBERO policy; RGB plus proprioception and language directly produce finite 7D action chunks; JEV-27B-VL is never called",
+    "jev27vl-unified": "one local JEV-27B-VL checkpoint: System 2 grounds a semantic visual keyframe, then System 1 sees current external and wrist images and ranks exact calibrated Hx7 action chunks with probabilities",
+    "jev27vl-system2-only": "JEV-27B-VL System 2 grounds the same semantic visual keyframe; the generic executor takes its deterministic nominal grounded Hx7 chunk without the System 1 decision head",
+    "hybrid_executor": "direct semantic contact point, dynamic local support plane, relational placement and generic grasp/push/pull/rotate chunks; optional source-only public appearance reference fallback; no scene object pose, segmentation, success state or task-named skill"
+  },
+  "source_grounding": "appearance-reference",
+  "budget": {
+    "max_steps": 500,
+    "max_calls": 500,
+    "timeout": 2400.0,
+    "max_usd": 10,
+    "action_repeat": 5,
+    "candidate_scale": 0.5,
+    "pi05_replan_steps": 5,
+    "settle_steps": 10,
+    "jev_confidence_threshold": 0.35,
+    "jev_margin_threshold": 0.08,
+    "jev_entropy_threshold": 0.9,
+    "vlm_max_plan_decisions": 20,
+    "stagnation_actions": 3,
+    "stagnation_threshold": 0.001,
+    "visual_stagnation_threshold": 0.002
+  },
+  "endpoints": {
+    "pi05": {
+      "host": "127.0.0.1",
+      "port": 8000
+    },
+    "vlm": {
+      "base_url": "http://127.0.0.1:8002/v1",
+      "model": "autotrust/JEV-27B-VL",
+      "revision": "ba3f0d584994b37998f235c0a3f6f1beff32ba1e",
+      "decoding": {
+        "temperature": 0,
+        "top_k": 0,
+        "top_p": 1.0,
+        "thinking": false
+      }
+    },
+    "jev_connection_source": "environment",
+    "jev27vl_decide": "http://127.0.0.1:8002/v1/decide"
+  }
+}

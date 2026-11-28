@@ -1,0 +1,78 @@
+{
+  "schema": "jev-experiment-source-v1",
+  "experiment": "mechanism_audit",
+  "imported_at": "2026-11-28",
+  "source_root_description": "导入时仓库父目录的外部工作区快照；source_path 为相对来源，仅用于追溯。",
+  "execution_status": "not executed during import; archived results not recomputed",
+  "import_policy": {
+    "preserve_historical_scripts": true,
+    "automatic_execution": false,
+    "network_or_gpu_execution": false,
+    "included": [
+      "historical audit code",
+      "allowlisted aggregate summary",
+      "historical result narrative"
+    ],
+    "excluded": [
+      "absolute source path from event-audit JSON",
+      "archive inventory",
+      "complete per-episode reports",
+      "sample audits",
+      "run and status metadata",
+      "images",
+      "jsonl data",
+      "archives",
+      "logs",
+      "account data",
+      "weights",
+      "environments",
+      "caches"
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "historical/audit_remote.py",
+      "source_path": "实验结果_2026-11-10_三决策/audit_remote.py",
+      "source_sha256": "c399b69f65f790aeea05f212d175cd7c805a0f9eb656198bd94e1516d2a6c598",
+      "sha256": "c399b69f65f790aeea05f212d175cd7c805a0f9eb656198bd94e1516d2a6c598",
+      "bytes": 3659,
+      "transformation": "none; byte-identical historical import"
+    },
+    {
+      "path": "reference/event-audit-summary.json",
+      "source_path": "实验结果_2026-11-10_三决策/event-audit.json",
+      "source_sha256": "ae7fdf21c204cab67bb20f919fee1829d9b20e39b4546d3adfbba9bf3d35e6d3",
+      "source_bytes": 3303,
+      "sha256": "8e6ea4e522e3c433e9e51f0f7906bfb95f5ff10e2911b433d3936aabd9ffdca9",
+      "bytes": 3203,
+      "transformation": "allowlist aggregate fields; add schema and provenance note; no result recomputation",
+      "included_source_fields": [
+        "scope",
+        "rows",
+        "gate_events",
+        "gate_replan_true",
+        "nonempty_gate_events",
+        "nonempty_gate_replan_true",
+        "by_mode",
+        "prediction_comparisons",
+        "probability_observations",
+        "caveat"
+      ],
+      "excluded_source_fields": [
+        "source",
+        "archives"
+      ]
+    },
+    {
+      "path": "reference/结果汇总.txt",
+      "source_path": "实验结果_2026-11-10_三决策/结果汇总.txt",
+      "source_sha256": "080ba269b6bb7ca6a702c3ab49a92abe85352da8cfeeebe08b348e24ee9cddfa",
+      "source_bytes": 9602,
+      "sha256": "080ba269b6bb7ca6a702c3ab49a92abe85352da8cfeeebe08b348e24ee9cddfa",
+      "bytes": 9602,
+      "transformation": "none; byte-identical historical import",
+      "source_has_final_newline": true,
+      "review": "filename-only credential/account-sensitive pattern scan returned no matches; historical personal server path retained as provenance"
+    }
+  ]
+}

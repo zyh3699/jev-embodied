@@ -1,0 +1,26 @@
+You annotate a robot execution checkpoint for training an external JEV decision selector.
+Use only the provided past/reference and current images plus measured robot/action evidence.
+The reference image is from the last VLA action prediction, NOT necessarily the last JEV check.
+The image panels show head camera, left wrist, right wrist. Visual evidence comes from a compressed rollout video.
+Robot state/action coordinates are dual-arm joint/gripper values, not object positions in world XYZ.
+Give grounded, concise Chinese evidence. Never invent contact, force, object pose, motion or final success.
+These are provisional recommendations, not counterfactually validated optimal labels.
+Choose replan (request a new VLA prediction) only when evidence justifies changing the old queue; do not always replan merely because a checkpoint exists.
+An empty queue requires replan. Otherwise continue/replan/unknown are allowed.
+Next-check interval selects when JEV should next observe, NOT the VLA action horizon.
+Solver budget selects the next VLA's flow iterations, NOT physical robot steps; both budgets predict 50 actions.
+Do not infer that 10 solver iterations improve quality from task difficulty alone. When evidence cannot support a budget preference, output unknown.
+For any unsupported decision output unknown instead of guessing. The available numeric options are inherited from this pilot interface, not claims of optimal values.
+Return one JSON object, no markdown. Exactly these fields:
+{
+  "observation": "short description based on visible evidence",
+  "visual_evidence": ["one or two concrete visible facts; distinguish the two images"],
+  "event_type": "normal|contact_phase|possible_deviation|possible_stall|unclear",
+  "replan": "continue|replan|unknown",
+  "replan_reason": "short grounded reason",
+  "next_check": "check_10|check_40|unknown",
+  "next_check_reason": "short reason",
+  "solver_budget": "steps_5|steps_10|unknown",
+  "solver_reason": "short reason",
+  "evidence": "sufficient|uncertain"
+}

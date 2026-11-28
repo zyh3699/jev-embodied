@@ -7,6 +7,7 @@ from embodied_jev.phase2_chunks import (generate_grounded_action_chunks, nominal
     validate_keyframe)
 from embodied_jev.phase2_compare import (MODES, confidence_metrics, confidence_triggers,
     select_with_jev, stalled, validate_action_chunk)
+from embodied_jev.libero_policy import ModelClient, RequestBudget
 
 
 class Phase2ContractTests(unittest.TestCase):
@@ -255,6 +256,53 @@ class Phase2ContractTests(unittest.TestCase):
         self.assertEqual(client.stage, "jev_action_chunk_selection")
         self.assertEqual(state["candidate_chunk_count"], 3)
         self.assertEqual(state["recent_candidate_effects"], [])
+
+    def test_local_jev_vl_maps_decide_distribution_back_to_action_ids(self):
+        class Response:
+            def raise_for_status(self):
+                return None
+
+            def json(self):
+                return {"model": "autotrust/JEV-27B-VL", "choice_index": 1,
+                        "probabilities": [.2, .8],
+                        "usage": {"prompt_tokens": 11, "completion_tokens": 1}}
+
+        class Policy:
+            connection = {"url": "http://127.0.0.1:8002/v1/decide", "key": "local",
+                          "model": "autotrust/JEV-27B-VL"}
+
+            def __init__(self):
+                self.api_calls = []
+                self.payload = None
+
+            def _post(self, url, **kwargs):
+                self.payload = kwargs["json"]
+                self.api_calls.append({"http_status": 200, "model": "autotrust/JEV-27B-VL",
+                                       "input_tokens": 11, "output_tokens": 1, "latency_ms": 1.})
+                return Response()
+
+            def _public_plan_value(self, value):
+                return value
+
+            def close(self):
+                return None
+
+        client = object.__new__(ModelClient)
+        client.provider = "jev-vl"
+        client.budget = RequestBudget(2, 10, 1)
+        client.request_retries = 0
+        client.policy = Policy()
+        client.last_answer = None
+        questions = {"action_chunk": {"type": "choice", "instructions": "Pick one.",
+                                      "criteria": {"chunk_00": "hold", "chunk_01": "move"}}}
+        answer = client.request("test", {"task": "move"}, questions=questions,
+                                images={"external": b"png"})
+        self.assertEqual(answer["action_chunk"]["choice"], "chunk_01")
+        self.assertEqual(answer["action_chunk"]["probabilities"],
+                         {"chunk_00": .2, "chunk_01": .8})
+        self.assertEqual(client.policy.payload["kind"], "choice")
+        self.assertEqual(client.policy.payload["thinking"], "off")
+        self.assertIn("data:image/png;base64,", str(client.policy.payload["state"]))
 
     def test_phase2_has_direct_triggered_and_dense_modes(self):
         self.assertEqual(MODES, ("pi05", "vlm-jev-triggered", "vlm-jev-dense", "vlm-chunk-no-jev"))

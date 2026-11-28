@@ -1,0 +1,11 @@
+{
+  "sources_staged": true,
+  "assets_staged": true,
+  "asset_paths_configured": true,
+  "workspace": "/tmp/robotwin2/RoboTwin",
+  "assets": "/tmp/robotwin2/assets",
+  "runtime_ready": false,
+  "gpu_render_verified": false,
+  "checkpoint_extracted": false,
+  "experiment_executed": false
+}

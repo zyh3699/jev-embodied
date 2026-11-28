@@ -1,0 +1,23 @@
+{
+  "protocol": "robotwin2-hierarchical-outcomes-v1",
+  "tasks": ["hanging_mug", "move_pillbottle_pad", "move_stapler_pad", "click_bell", "stamp_seal", "stack_blocks_three", "blocks_ranking_size", "handover_block"],
+  "pilot_tasks": ["hanging_mug", "move_pillbottle_pad", "stack_blocks_three", "handover_block"],
+  "official_step_limits": {"hanging_mug":900,"move_pillbottle_pad":400,"move_stapler_pad":400,"click_bell":400,"stamp_seal":400,"stack_blocks_three":1200,"blocks_ranking_size":1200,"handover_block":800},
+  "task_selection": "Same historical native-only difficult-task selection as robotwin2-mechanism-hard8.json. Pilot uses a preregistered four-task subset; no outcome filtering.",
+  "collect_seed_start": 3000,
+  "evaluate_seed_start": 4000,
+  "smoke_seed_offset": 2000,
+  "seed_budget": 100,
+  "anchors_per_scene": 1,
+  "anchor_start_step": 40,
+  "anchor_selection": "First eligible nonterminal 10-step-grid state at or after control step40 with a nonempty old queue. No future outcome selection; pipeline pilot, not representative state coverage.",
+  "replicates": 2,
+  "collection_phase": "intervention_budget",
+  "branches": ["continue", "replan_5", "replan_10"],
+  "interval_supervision": "masked until a useful trained intervention policy is validated and frozen",
+  "candidate_flow_steps": [5,10],
+  "candidate_check_intervals": [10,20,40],
+  "candidate_status": "Exploratory discrete action set, not a claim of optimal intervals or budgets.",
+  "evaluation_status": "Frozen-weight mechanism exploration. A trained outcome model and learned interval policy remain proposed.",
+  "modes": ["pi05-native","replan10-k10","replan40-k10","jev-flat","jev-hier-replan","jev-hier-replan-schedule","jev-hier-full","random-hier-full"]
+}

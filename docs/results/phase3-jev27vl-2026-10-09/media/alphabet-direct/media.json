@@ -1,0 +1,25 @@
+{
+  "speed": 12.0,
+  "fps": 12,
+  "wall_seconds": 221.81112269102596,
+  "video_sha256": "171364210d86dca5d215108ecd0ace84e9174486a82778f38bc4289aa46b26f3",
+  "gif_sha256": "209787a7987352500456462449d84b9cb4d8978bf2268dde1a207971c0f0b369",
+  "gif_frames": 60,
+  "episodes": [
+    {
+      "mode": "pi05",
+      "path": "/mnt/oss/users/zyh/experiments/phase3-jev27vl-alphabet-direct-20261009-001/alphabet-soup-init0--pi05/episode.json",
+      "success": true
+    },
+    {
+      "mode": "jev27vl-unified",
+      "path": "/mnt/oss/users/zyh/experiments/phase3-jev27vl-alphabet-direct-20261009-001/alphabet-soup-init0--jev27vl-unified/episode.json",
+      "success": false
+    },
+    {
+      "mode": "jev27vl-system2-only",
+      "path": "/mnt/oss/users/zyh/experiments/phase3-jev27vl-alphabet-direct-20261009-001/alphabet-soup-init0--jev27vl-system2-only/episode.json",
+      "success": false
+    }
+  ]
+}

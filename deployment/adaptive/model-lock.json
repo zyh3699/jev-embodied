@@ -1,0 +1,19 @@
+{
+  "model_id": "Mapika/decider-2b-vision",
+  "revision": "863e290863655f1d6b69324d77d09ac972d21609",
+  "code_repository": "Mapika/decider",
+  "code_revision": "d6fc522aed7fc392576a9b66a330409bc6c382bd",
+  "license": "Apache-2.0",
+  "files": [
+    {"path":"README.md","size":5920,"git_blob":"b0457e5dea2475747619fbd4035884e41076c1fd"},
+    {"path":"chat_template.jinja","size":7755,"git_blob":"0ef09f214eaa6d9bca297988afc1454b5827b2c7"},
+    {"path":"config.json","size":2712,"git_blob":"e1e76f940a7235694a2a041265349970367ae2eb"},
+    {"path":"decider_config.json","size":83,"git_blob":"8cdabe1e98cfd9c26cd474632a0f6ff506f87aa1"},
+    {"path":"generation_config.json","size":116,"git_blob":"31ec2a53cc9cde720b0a8fbc68b9c4e73ac5a18f"},
+    {"path":"model.safetensors","size":4426558864,"sha256":"ac99c16652524d0c6a8017c987efb8aeaca5050f0bf3c7a3d92b927a57ec17ec"},
+    {"path":"processor_config.json","size":1221,"git_blob":"8438fb895445fc0863e7585e5168d5a8983e34b7"},
+    {"path":"tokenizer.json","size":19989493,"sha256":"b6d27c11283798debbfbcb1bd3bbdbcebac6c9b20d0be0c5b79231c97de97501"},
+    {"path":"tokenizer_config.json","size":1273,"git_blob":"06d628642cdc93231989c5f200fb136718a017e5"}
+  ],
+  "provenance": "Official HF model API with blobs=true and official GitHub commit API, inspected 2026-10-16. Pin applies to this experiment, not all future releases."
+}

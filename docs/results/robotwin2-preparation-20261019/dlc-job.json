@@ -1,0 +1,38 @@
+{
+  "project_archive": "/mnt/oss/users/zyh/releases/jev-robotwin2-dlc-20261019-v1/project.tar.gz",
+  "project_sha256": "9cdcf047e3863cbf6de9f201080ccbabc1410891e985e58b9a38d311a1fe1e54",
+  "sim_archive": "/mnt/oss/users/zyh/runtime/robotwin2-sim-cu121-20261019-v1.tar.gz",
+  "sim_sha256": "32331305195b12a157ca0effcae65dce412da3ee17e093bc9f9472eec26a1481",
+  "sim_runtime_id": "robotwin2-sim-cu121-20261019-v1",
+  "base_archive": "/mnt/oss/users/zyh/runtime/adaptive-runtime-cu121-20261018-v1.tar.gz",
+  "base_sha256": "675c74029dd13e0f9188a03440a554ed7850b9b0b16c4dad32234a4467d08f59",
+  "pi05_model": "/mnt/data/share/checkpoints/pi05-robotwin2/weights/RoboTwin-lerobot_v30-aloha_agilex-joint-0/29999",
+  "gate_model": "/mnt/data/share/checkpoints/Mapika/decider-2b-vision",
+  "gate_source": "/mnt/oss/users/zyh/releases/jev-adaptive-20261016/third_party/decider",
+  "output_root": "/mnt/oss/users/zyh/experiments/robotwin2-adaptive-v1",
+  "pi05_port": 8025,
+  "gate_port": 8026,
+  "profiles": {
+    "smoke": {
+      "tasks": [
+        "open_microwave"
+      ],
+      "seeds_per_task": 1,
+      "max_steps": 40,
+      "seed_budget": 5
+    },
+    "development": {
+      "tasks": [
+        "open_microwave",
+        "open_laptop",
+        "handover_block",
+        "lift_pot",
+        "stack_bowls_three",
+        "put_bottles_dustbin"
+      ],
+      "seeds_per_task": 5,
+      "max_steps": 2000,
+      "seed_budget": 20
+    }
+  }
+}

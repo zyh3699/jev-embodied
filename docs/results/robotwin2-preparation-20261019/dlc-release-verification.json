@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-19",
+  "release": "/mnt/oss/users/zyh/releases/jev-robotwin2-dlc-20261019-v1",
+  "project_sha256": "9cdcf047e3863cbf6de9f201080ccbabc1410891e985e58b9a38d311a1fe1e54",
+  "bootstrap_sha256": "d39c42b0eb6257265304ef3d9f1407dc24d526e3dea6800e3681dde1ca929356",
+  "sim_runtime_sha256": "32331305195b12a157ca0effcae65dce412da3ee17e093bc9f9472eec26a1481",
+  "base_runtime_sha256": "675c74029dd13e0f9188a03440a554ed7850b9b0b16c4dad32234a4467d08f59",
+  "checks": {
+    "frozen_project_hash_matches": true,
+    "published_bootstrap_matches_frozen_source_and_local_source": true,
+    "model_paths_present": true,
+    "runtime_sidecars_match_pins": true,
+    "robotwin_unit_tests_passed": 21,
+    "existing_adaptive_unit_tests_passed": 37,
+    "dsw_real_model_routes_completed": 4,
+    "dsw_real_model_gate_errors": 0,
+    "dsw_initial_fingerprints_match": true,
+    "dsw_gif_count": 4,
+    "dsw_gif_frames_each": 5,
+    "dsw_bootstrap_gpu_render_archive_exit_status": 0
+  },
+  "dsw_integration": {
+    "task": "open_microwave",
+    "seed": 7,
+    "steps_per_route": 40,
+    "status_all_routes": "step_budget",
+    "scope": "bounded interface check, not full-task success-rate evaluation",
+    "source_snapshot": "/tmp/robotwin2-code-v2",
+    "final_source_delta": "additional runtime metadata, action/evidence audit logging and bootstrap timing/restoration diagnostics; same policy mechanism",
+    "devices": "GPU0 policy/simulator; GPU1 gate; not single-GPU latency",
+    "archive": "/mnt/oss/users/zyh/data/robotwin2/preparation-reports/dsw-integration-20261019.tar.gz",
+    "archive_sha256": "08ea1455335bbdb183c81dbae10da5d929c64c01d88bba724d4e0e1c7828c7a0"
+  },
+  "dsw_bootstrap_check": {
+    "results": "/mnt/oss/users/zyh/experiments/robotwin2-adaptive-v1/smoke-20261019T065641-c3daab",
+    "debug_existing_base": true,
+    "gpu_check_only": true,
+    "results_archive_sha256": "43364de840340d468966fa5a380217e382440a6ae10b907f283cd1041a46206e"
+  },
+  "pending": [
+    "DLC fresh-container cold restoration of both runtime archives",
+    "DLC actual-node single-H20 real-model smoke",
+    "six-task five-seed four-route development evaluation"
+  ],
+  "dlc_submitted": false,
+  "github_pushed": false
+}

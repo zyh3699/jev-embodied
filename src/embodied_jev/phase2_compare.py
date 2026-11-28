@@ -28,6 +28,7 @@ from .policies import environment_connection, validate_answer
 
 PROTOCOL = "libero-pi05-vs-local-vlm-jev-v8-minimal-reference-fallback"
 MODES = ("pi05", "vlm-jev-triggered", "vlm-jev-dense", "vlm-chunk-no-jev")
+PHASE3_MODES = ("pi05", "jev27vl-unified", "jev27vl-system2-only")
 SOURCE_FILES = ("phase2_compare.py", "benchmark_worker.py", "evaluation.py",
                 "libero_policy.py", "phase2_chunks.py", "evaluation_meter.py", "policies.py")
 
@@ -384,7 +385,7 @@ def local_vlm_connection(args):
     if not base or not args.vlm_model:
         raise ValueError("VLM + Jev modes require --vlm-base-url and --vlm-model")
     return {"url": url, "key": key, "model": args.vlm_model, "json_mode": True,
-            "request_overrides": {"temperature": .2, "top_p": .8, "max_tokens": 1536,
+            "request_overrides": {"temperature": 0, "top_k": 0, "top_p": 1., "max_tokens": 1536,
                                   "chat_template_kwargs": {"enable_thinking": False}}}
 
 
@@ -397,7 +398,20 @@ def jev_connection(args):
     return connection
 
 
-def select_with_jev(client, prompt, proprioception, keyframe, candidates, recent, visual_change):
+def local_jev_vl_connection(args):
+    base = args.vlm_base_url.rstrip("/")
+    if base.endswith("/chat/completions"):
+        base = base[:-len("/chat/completions")]
+    if base.endswith("/v1"):
+        url = base + "/decide"
+    else:
+        url = base + "/v1/decide"
+    return {"url": url, "key": os.getenv("PHASE3_JEV_API_KEY", "local"),
+            "model": args.vlm_model}
+
+
+def select_with_jev(client, prompt, proprioception, keyframe, candidates, recent, visual_change,
+                    images=None):
     options = {key: (value["description"] + " Family=" + value["family"]
                      + "; exact normalized Hx7 sequence=" + json.dumps(value["actions"]))
                for key, value in candidates.items()}
@@ -416,7 +430,10 @@ def select_with_jev(client, prompt, proprioception, keyframe, candidates, recent
              "recent_executed_actions": recent[-6:], "recent_visual_change": visual_change,
              "recent_candidate_effects": recent_effects,
              "candidate_chunk_count": len(options)}
-    answer = client.request("jev_action_chunk_selection", state, questions=question)
+    kwargs = {"questions": question}
+    if images is not None:
+        kwargs["images"] = images
+    answer = client.request("jev_action_chunk_selection", state, **kwargs)
     if not isinstance(answer, dict) or set(answer) != {"action_chunk"}:
         raise ValueError("Jev must answer exactly one action-chunk question")
     selected, probabilities = validate_answer(answer["action_chunk"], options, require_highest=False)
@@ -803,11 +820,11 @@ def ground_plan(worker, plan, policy_input, previous_gripper, candidate_scale, g
     return candidates, calibration
 
 
-def run_episode(args, case, mode, directory, reference_fingerprint=None):
+def run_episode(args, case, mode, directory, reference_fingerprint=None, *, protocol=PROTOCOL):
     directory.mkdir(parents=True, exist_ok=False)
     (directory / "inputs").mkdir()
     (directory / "frames").mkdir()
-    row = {"id": case["id"], "case": case, "mode": mode, "protocol": PROTOCOL,
+    row = {"id": case["id"], "case": case, "mode": mode, "protocol": protocol,
            "success": None, "status": "setup_error", "steps": 0, "decisions": [], "frames": [], "api_calls": []}
     started = time.monotonic()
     worker = Worker(args.worker_python, directory / "worker.log")
@@ -840,7 +857,10 @@ def run_episode(args, case, mode, directory, reference_fingerprint=None):
         else:
             budget = RequestBudget(args.max_calls, args.timeout, args.max_usd)
             vlm = ModelClient("chat", local_vlm_connection(args), budget, request_retries=args.request_retries)
-            if mode != "vlm-chunk-no-jev":
+            if mode == "jev27vl-unified":
+                selector = ModelClient("jev-vl", local_jev_vl_connection(args), budget,
+                                       request_retries=args.request_retries)
+            elif mode not in {"vlm-chunk-no-jev", "jev27vl-system2-only"}:
                 selector = ModelClient("jev", jev_connection(args), budget, request_retries=args.request_retries)
         previous_gripper, recent = -1., []
         plan = None
@@ -922,12 +942,14 @@ def run_episode(args, case, mode, directory, reference_fingerprint=None):
                       and prior_controller_phase not in {"surface_manipulation",
                                                           "rotational_manipulation"}):
                     trigger_reasons.append("plan_horizon")
-                if (mode in {"vlm-jev-triggered", "vlm-chunk-no-jev"} and recent
+                if (mode in {"vlm-jev-triggered", "vlm-chunk-no-jev",
+                             "jev27vl-unified", "jev27vl-system2-only"} and recent
                         and recent[-1].get("chunk_family") in {"retreat", "tangent_probe"}
                         and prior_controller_phase not in {"surface_manipulation",
                                                            "rotational_manipulation"}):
                     trigger_reasons.append("previous_probe_or_retreat")
-                if (mode in {"vlm-jev-triggered", "vlm-chunk-no-jev"}
+                if (mode in {"vlm-jev-triggered", "vlm-chunk-no-jev",
+                             "jev27vl-unified", "jev27vl-system2-only"}
                         and prior_controller_phase not in {"contact_close", "grasp_squeeze"}
                         and current_visual_change is not None
                         and current_visual_change < args.visual_stagnation_threshold
@@ -952,18 +974,24 @@ def run_episode(args, case, mode, directory, reference_fingerprint=None):
                     worker, plan, policy_input, previous_gripper, args.candidate_scale,
                     plan_geometry, prior_controller_phase,
                     prior_candidate_geometry.get("gripper_aperture_m"))
-                if mode == "vlm-chunk-no-jev":
+                if mode in {"vlm-chunk-no-jev", "jev27vl-system2-only"}:
                     selected = nominal_chunk(candidates)
                     probabilities, metrics, selector_state, jev_attempts, low_confidence = {}, None, None, [], []
                 else:
+                    selector_images = None
+                    if mode == "jev27vl-unified":
+                        selector_images = {
+                            view: annotated_planner_png(image, policy_input["state"], ())
+                            for view, image in policy_input["images"].items()}
                     selected, probabilities, selector_state = select_with_jev(
                         selector, policy_input["prompt"], policy_input["state"], plan, candidates, recent,
-                        current_visual_change)
+                        current_visual_change, images=selector_images)
                     metrics = confidence_metrics(probabilities, selected)
                     jev_attempts = [{"plan_revision": plan_revision, "selection": selected,
                                      "probabilities": probabilities, "confidence": metrics}]
                     low_confidence = confidence_triggers(metrics, args)
-                if (mode == "vlm-jev-triggered" and low_confidence and not vlm_called
+                if (mode in {"vlm-jev-triggered", "jev27vl-unified"}
+                        and low_confidence and not vlm_called
                         and stalled(recent, args.stagnation_actions, args.stagnation_threshold)
                         and prior_controller_phase not in {"grasp_descent", "release_descent",
                                                            "contact_close", "grasp_squeeze",
@@ -984,9 +1012,14 @@ def run_episode(args, case, mode, directory, reference_fingerprint=None):
                         worker, plan, policy_input, previous_gripper, args.candidate_scale,
                         plan_geometry, prior_controller_phase,
                         prior_candidate_geometry.get("gripper_aperture_m"))
+                    selector_images = None
+                    if mode == "jev27vl-unified":
+                        selector_images = {
+                            view: annotated_planner_png(image, policy_input["state"], ())
+                            for view, image in policy_input["images"].items()}
                     selected, probabilities, selector_state = select_with_jev(
                         selector, policy_input["prompt"], policy_input["state"], plan, candidates, recent,
-                        current_visual_change)
+                        current_visual_change, images=selector_images)
                     metrics = confidence_metrics(probabilities, selected)
                     jev_attempts.append({"plan_revision": plan_revision, "selection": selected,
                                          "probabilities": probabilities, "confidence": metrics,
@@ -994,7 +1027,11 @@ def run_episode(args, case, mode, directory, reference_fingerprint=None):
                 actions = candidates[selected]["actions"][:args.action_repeat]
                 source = {"vlm-jev-triggered": "on-demand visual keyframe plus Jev action-chunk judgment",
                           "vlm-jev-dense": "dense visual keyframe plus Jev action-chunk judgment",
-                          "vlm-chunk-no-jev": "on-demand visual keyframe plus deterministic nominal chunk"}[mode]
+                          "vlm-chunk-no-jev": "on-demand visual keyframe plus deterministic nominal chunk",
+                          "jev27vl-unified": ("JEV-27B-VL System 2 visual keyframe plus System 1 "
+                                              "multimodal action-chunk judgment"),
+                          "jev27vl-system2-only": ("JEV-27B-VL System 2 visual keyframe plus "
+                                                   "deterministic nominal chunk")}[mode]
                 decision.update(source=source,
                                 vlm_called=vlm_called, vlm_trigger_reasons=trigger_reasons,
                                 vlm_keyframe=plan, plan_revision=plan_revision, plan_age=plan_age,
@@ -1073,7 +1110,8 @@ def aggregate(rows, modes):
         group = [row for row in rows if row["mode"] == mode]
         scored = [row for row in group if row.get("success") is not None]
         vlm_calls = [sum(call.get("provider") == "chat" for call in row.get("api_calls", [])) for row in group]
-        jev_calls = [sum(call.get("provider") == "jev" for call in row.get("api_calls", [])) for row in group]
+        jev_calls = [sum(call.get("provider") in {"jev", "jev-vl"}
+                         for call in row.get("api_calls", [])) for row in group]
         replans = [sum(bool(decision.get("vlm_called")) for decision in row.get("decisions", [])) for row in group]
         result[mode] = {"planned": len(group), "scored": len(scored),
                         "successes": sum(bool(row["success"]) for row in scored),
@@ -1088,13 +1126,14 @@ def aggregate(rows, modes):
     return result
 
 
-def run(args):
+def run(args, *, protocol=PROTOCOL, allowed_modes=MODES, phase_label="phase2-compare",
+        policy_contract=None, extra_source_files=()):
     manifest = load_manifest(args.manifest)
     if manifest["backend"] != "libero":
-        raise ValueError("phase2-compare requires a LIBERO manifest")
+        raise ValueError(f"{phase_label} requires a LIBERO manifest")
     modes = list(args.modes)
-    if not modes or len(modes) != len(set(modes)) or any(mode not in MODES for mode in modes):
-        raise ValueError("Modes must be unique values from the phase-two mode set")
+    if not modes or len(modes) != len(set(modes)) or any(mode not in allowed_modes for mode in modes):
+        raise ValueError(f"Modes must be unique values from the {phase_label} mode set")
     if (not 1 <= args.max_steps <= 1000 or not 1 <= args.max_calls <= 1000
             or not 1 <= args.action_repeat <= 20 or not 1 <= args.pi05_replan_steps <= 50
             or not 0 <= args.settle_steps <= 50 or not 0 < args.candidate_scale <= .5 or not 1 <= args.timeout <= 14400
@@ -1108,20 +1147,22 @@ def run(args):
     output.mkdir(parents=True, exist_ok=False)
     (output / "reproduction").mkdir()
     hashes = {}
-    for name in SOURCE_FILES:
+    for name in (*SOURCE_FILES, *extra_source_files):
         source = Path(__file__).with_name(name)
         hashes[name] = hashlib.sha256(source.read_bytes()).hexdigest()
         shutil.copy2(source, output / "reproduction" / name)
     renderer = Path(__file__).parents[2] / "scripts" / "render_phase2_comparison.py"
     hashes[renderer.name] = hashlib.sha256(renderer.read_bytes()).hexdigest()
     shutil.copy2(renderer, output / "reproduction" / renderer.name)
-    protocol = {"version": PROTOCOL, "created_at": datetime.now(timezone.utc).isoformat(),
-                "manifest": manifest, "modes": modes, "source_sha256": hashes,
-                "policy_contract": {"pi05": "official openpi LIBERO environment and direct finite 7D action chunks; Jev is never called",
+    contracts = policy_contract or {
+                    "pi05": "official openpi LIBERO environment and direct finite 7D action chunks; Jev is never called",
                     "vlm-jev-triggered": "cached semantic pixel keyframe; calibrated RGB-D geometry creates exact Hx7 chunks for Jev",
                     "vlm-jev-dense": ("fresh semantic pixel keyframe before each non-atomic ready-state Jev judgment; "
                                       "verified geometry is locked through physical contact transitions"),
-                    "vlm-chunk-no-jev": "cached semantic pixel keyframe with deterministic nominal grounded Hx7 selection",
+                    "vlm-chunk-no-jev": "cached semantic pixel keyframe with deterministic nominal grounded Hx7 selection"}
+    protocol_record = {"version": protocol, "created_at": datetime.now(timezone.utc).isoformat(),
+                "manifest": manifest, "modes": modes, "source_sha256": hashes,
+                "policy_contract": {**contracts,
                     "hybrid_executor": ("direct semantic contact point, dynamic local support plane, relational placement "
                                         "and generic grasp/push/pull/rotate chunks; optional source-only public appearance "
                                         "reference fallback; no scene object pose, segmentation, success state or task-named skill")},
@@ -1133,30 +1174,35 @@ def run(args):
                     "visual_stagnation_threshold")},
                 "endpoints": {"pi05": {"host": args.pi05_host, "port": args.pi05_port},
                               "vlm": {"base_url": args.vlm_base_url, "model": args.vlm_model,
-                                      "revision": args.vlm_revision},
-                              "jev_connection_source": args.jev_connection_source}}
-    write_json(output / "protocol.json", protocol)
+                                      "revision": args.vlm_revision,
+                                      "decoding": {"temperature": 0, "top_k": 0, "top_p": 1.0,
+                                                   "thinking": False}},
+                              "jev_connection_source": args.jev_connection_source,
+                              **({"jev27vl_decide": local_jev_vl_connection(args)["url"]}
+                                 if "jev27vl-unified" in modes else {})}}
+    write_json(output / "protocol.json", protocol_record)
     rows = []
     for case in manifest["cases"]:
         reference = None
         for mode in modes:
-            row = run_episode(args, case, mode, output / f"{case['id']}--{mode}", reference)
+            row = run_episode(args, case, mode, output / f"{case['id']}--{mode}", reference,
+                              protocol=protocol)
             reference = reference or row.get("initial_fingerprint")
             rows.append(row)
-            report = {"protocol": PROTOCOL, "rows": rows, "aggregate": aggregate(rows, modes)}
+            report = {"protocol": protocol, "rows": rows, "aggregate": aggregate(rows, modes)}
             write_json(output / "report.json", report)
             if row["status"] in {"setup_error", "runtime_error"} and not args.continue_on_error:
                 return report
-    report = {"protocol": PROTOCOL, "rows": rows, "aggregate": aggregate(rows, modes)}
+    report = {"protocol": protocol, "rows": rows, "aggregate": aggregate(rows, modes)}
     write_json(output / "report.json", report)
     return report
 
 
-def add_arguments(parser):
+def add_arguments(parser, *, modes=MODES):
     parser.add_argument("--manifest", required=True)
     parser.add_argument("--output", required=True, help="New output directory; never overwritten")
     parser.add_argument("--worker-python", required=True, help="Python executable in the LIBERO environment")
-    parser.add_argument("--modes", nargs="+", choices=MODES, default=list(MODES))
+    parser.add_argument("--modes", nargs="+", choices=modes, default=list(modes))
     parser.add_argument("--pi05-host", default="127.0.0.1")
     parser.add_argument("--pi05-port", type=int, default=8000)
     parser.add_argument("--pi05-replan-steps", type=int, default=5,

@@ -56,6 +56,14 @@ def main():
         help="Paired LIBERO pi0.5 versus triggered and dense local-VLM + Jev policies")
     from .phase2_compare import add_arguments as add_phase2_arguments
     add_phase2_arguments(phase2)
+    phase3 = sub.add_parser(
+        "phase3-compare",
+        help="Paired LIBERO pi0.5 versus local JEV-27B-VL unified visual decisions")
+    from .phase3_compare import add_arguments as add_phase3_arguments
+    add_phase3_arguments(phase3)
+    adaptive = sub.add_parser("adaptive-compare", help="Paired pi0.5 action reuse with a local visual decision gate")
+    from .adaptive_compare import add_arguments as add_adaptive_arguments
+    add_adaptive_arguments(adaptive)
     args = parser.parse_args()
     if args.command == "serve":
         import uvicorn
@@ -81,8 +89,24 @@ def main():
             parser.error(str(exc))
         if not report["complete"]:
             raise SystemExit(2)
+    elif args.command == "adaptive-compare":
+        from .adaptive_compare import run
+        try:
+            report = run(args)
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        if not all(group["complete"] for group in report["aggregate"].values()):
+            raise SystemExit(2)
     elif args.command == "phase2-compare":
         from .phase2_compare import run
+        try:
+            report = run(args)
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        if not all(group["complete"] for group in report["aggregate"].values()):
+            raise SystemExit(2)
+    elif args.command == "phase3-compare":
+        from .phase3_compare import run
         try:
             report = run(args)
         except (ValueError, OSError) as exc:

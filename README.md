@@ -2,14 +2,27 @@
 
 `jev-embodied` 是一个具身智能对比实验项目，研究 Jev 适合在机器人系统中承担什么角色，以及它与通用大模型、视觉语言模型和端到端 VLA 的关系。
 
-项目分为两个阶段：
+实验从结构化候选决策、连续动作对比和统一视觉模型，推进到 JEV + VLA 重规划、数据采集与 Decider 微调。完整入口见[实验导航](docs/EXPERIMENTS.md)，目录约定见[仓库指南](docs/REPOSITORY_GUIDE.md)。
+
+## 快速导航
+
+| 内容 | 入口 |
+| --- | --- |
+| 全部实验代码、配置与复现说明 | [实验导航](docs/EXPERIMENTS.md) · [机器可读索引](experiments/catalog.json) |
+| RoboTwin 全任务与重规划消融 | [全 50 任务](docs/ROBOTWIN2_FULL50_DLC.md) · [同检查时刻对照](docs/ROBOTWIN2_CHECKPOINT_REPLAN_DLC.md) |
+| 三决策、分层机制与分支采集 | [机制实验](docs/ROBOTWIN2_MECHANISM_DLC.md) · [分层与采集](docs/ROBOTWIN2_RESEARCH_DLC.md) |
+| Decider 数据准备与微调 | [训练说明](experiments/decider_replan/README.md) · [训练入口](experiments/decider_replan/train.py) |
+| 标注、离线评估与结果审计 | [独立实验目录](experiments/README.md) |
+
+以下保留一至三阶段的实验设置、结果和 GIF：
 
 | 阶段 | 研究问题 | 决策接口 | 主要环境 |
 |---|---|---|---|
 | 一阶段 | 面对结构化候选动作，Jev 与 GPT-6 Astra 的效率和成功率有何差异？ | 离散技能或分层子目标 | MuJoCo Panda、Meta-World、LIBERO |
 | 二阶段 | 当所有路线最终都输出连续机器人动作时，VLM+Jev 与端到端 VLA 的差距在哪里？ | 连续 `H×7` 动作块 | LIBERO、Franka Panda |
+| 三阶段 | 同一个本地多模态 JEV checkpoint 能否同时承担视觉规划与动作候选裁决？ | System 2 视觉关键点 + System 1 候选概率 | LIBERO、Franka Panda |
 
-所有成功率都来自仿真环境的官方物理判定，不使用模型自评。GIF 和视频由运行时保存的真实相机帧或仿真状态生成，并保留模型等待时间。
+以下闭环任务成功率来自仿真环境的任务判定，不使用模型自评。GIF 和视频由运行时保存的真实相机帧或仿真状态生成，并保留模型等待时间。后续 Decider 离线分类指标单独记录，不等同于机器人任务成功率。
 
 ## 总体框架
 
@@ -54,6 +67,23 @@ VLM + Jev 路线
 ```
 
 无 Jev 消融路线使用相同的 VLM 和 RGB-D 候选，但固定执行 `nominal` 动作块。它用于区分“候选生成能力”和“Jev 候选裁决能力”。
+
+### 三阶段：统一多模态 JEV
+
+```text
+双相机图像 + 任务 + 本体状态
+               ↓
+ JEV-27B-VL System 2 语义关键帧
+               ↓
+       RGB-D 几何与候选生成
+               ↓
+ JEV-27B-VL System 1 读取当前图像
+       并选择一个 H×7 动作块
+               ↓
+             执行
+```
+
+三阶段使用同一个 `autotrust/JEV-27B-VL` 服务提供 `/v1/chat/completions` 和 `/v1/decide`。它省去了“Qwen VLM + 远端 Jev”两套模型，但仍保留外部 RGB-D 几何与动作候选层，因此不是端到端 VLA。
 
 ## 实验口径
 
@@ -260,6 +290,49 @@ Jev 的优势是从少量、明确、可执行的候选中进行高频局部裁�
 
 无 Jev 路线有时墙钟时间更短并不矛盾：无 Jev 直接调用本地 `nominal_chunk()`，选择几乎没有成本；有 Jev 路线每轮都包含远端推理和网络等待，并可能选择更谨慎的动作。实验 B 中无 Jev 为 85.51 秒，Triggered Jev 为 154.43 秒，但两者都成功。因此应同时观察成功率、环境步数、模型调用时间和端到端时间，而不能把“Jev 单次判断比 VLM 规划轻量”解释为“Jev 一定比本地固定规则快”。
 
+# 三阶段：JEV-27B-VL 统一视觉决策
+
+## 实验设置
+
+| 项目 | 设置 |
+|---|---|
+| 模型 | `autotrust/JEV-27B-VL`，revision `ba3f0d5`，BF16 |
+| 部署 | 单张 NVIDIA H20，vLLM 0.30.0，16K 上下文 |
+| System 2 | 关闭 thinking，贪心 JSON 解码，生成语义视觉关键点 |
+| System 1 | 官方 `/v1/decide`，读取当前 external + wrist 图像并输出候选概率 |
+| 对照 | π0.5；同一 JEV-27B-VL System 2 + 固定 nominal 候选 |
+| 判定 | LIBERO 官方成功谓词；每条 JEV 路线最多 400 或 500 步 |
+
+## 路线与结果
+
+| 任务与输入口径 | π0.5 | JEV-27B-VL unified | System2-only |
+|---|---:|---:|---:|
+| cream cheese → basket，direct | 成功，177 步 | 失败，0 步安全中止 | 失败，0 步安全中止 |
+| cream cheese → basket，外观参考辅助 | 成功，126 步 | 失败，500 步 | 失败，500 步 |
+| alphabet soup → basket，direct | 成功，155 步 | 失败，230 步安全中止 | 失败，500 步 |
+
+Cream cheese direct：
+
+![JEV-27B-VL cream cheese direct](docs/results/phase3-jev27vl-2026-10-09/media/cream-direct/comparison.gif)
+
+Cream cheese assisted：
+
+![JEV-27B-VL cream cheese assisted](docs/results/phase3-jev27vl-2026-10-09/media/cream-assisted/comparison.gif)
+
+Alphabet soup direct：
+
+![JEV-27B-VL alphabet soup direct](docs/results/phase3-jev27vl-2026-10-09/media/alphabet-direct/comparison.gif)
+
+两个本地接口均已验证可用，System 1 在闭环中的中位延迟约 1.51–1.68 秒。当前任务成功率仍为 π0.5 3/3、unified 0/3、System2-only 0/3。主要失败来自精确抓取像素、抓取恢复时的对象重识别漂移、接触阶段不稳定和投放闭环，而不是接口无法运行。结果说明 JEV-27B-VL 能统一视觉规划与候选裁决，但不会因此自动获得 VLA 的连续动作能力。
+
+[完整三阶段报告、结构化指标与 MP4](docs/results/phase3-jev27vl-2026-10-09/RESULTS.md)
+
+## 自适应 VLA 动作复用实验
+
+冻结 `pi05_libero`，使用本地 `Mapika/decider-2b-vision` 判断是否继续执行已预测动作。动作全部来自同一个 VLA，比较固定短前缀、固定长前缀、图像变化阈值和视觉决策四条路线。该协议是计入全部模型等待时间的 LIBERO 锁步评测；尚不能据此宣称真实硬件 RTC 或端侧能耗收益。
+
+[实验设置与 DLC 网页提交步骤](docs/ADAPTIVE_DLC.md) · [模型与源码版本](deployment/adaptive/model-lock.json)
+
 # 运行项目
 
 ## 基础安装
@@ -337,13 +410,37 @@ jev-embodied phase2-compare \
 
 实验输出目录必须不存在。正式实验前建议先运行单任务 smoke 清单，确认模型服务、仿真 worker、初始状态配对和媒体记录链路正常。
 
+## 三阶段复现
+
+先按模型仓库的 `serve_decide.py` 在单张 80GB 以上 GPU 启动 JEV-27B-VL，同时开放 System 2 与 System 1；实验端运行：
+
+```bash
+jev-embodied phase3-compare \
+  --manifest benchmarks/libero-phase2-supported-smoke.json \
+  --output runs/phase3-jev27vl \
+  --worker-python .venv-libero/bin/python \
+  --modes pi05 jev27vl-unified jev27vl-system2-only \
+  --pi05-host 127.0.0.1 --pi05-port 8000 \
+  --vlm-base-url http://127.0.0.1:8002/v1 \
+  --vlm-model autotrust/JEV-27B-VL \
+  --vlm-revision ba3f0d584994b37998f235c0a3f6f1beff32ba1e \
+  --source-grounding direct \
+  --max-steps 500 --continue-on-error
+```
+
+服务端必须避免让 System 2 继承会触发额外采样核的默认 `top_k/top_p`；客户端已固定 `temperature=0, top_k=0, top_p=1.0`。完整部署参数和本轮环境问题记录见[三阶段实验报告](docs/results/phase3-jev27vl-2026-10-09/RESULTS.md)。
+
 ## 仓库结构
 
 ```text
 frontend/       实验配置与运行界面
 src/            Python 服务、策略、动作块生成与评测逻辑
-benchmarks/     Panda、Meta-World、LIBERO 冻结任务清单
+benchmarks/     Panda、Meta-World、LIBERO、RoboTwin 冻结任务清单
+deployment/     模型与资源锁文件、DLC 环境和启动配置
 scripts/        实验运行、回放、绘图和结果校验脚本
+experiments/    Decider 训练、标注、离线评估与机制审计源码
+tests/          CPU 单元测试、协议与模拟服务测试
+docs/           实验导航、仓库指南与部署说明
 docs/results/   协议、原始报告、结构化指标、GIF 和视频
 ```
 
@@ -351,6 +448,7 @@ docs/results/   协议、原始报告、结构化指标、GIF 和视频
 
 ```bash
 npm run build
+python scripts/check_repository.py
 python -m embodied_jev.cli --help
 python -m unittest discover -s tests
 ```

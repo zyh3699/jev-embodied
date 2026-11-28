@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "description": "实验入口索引，不自动执行；historical 路径需先阅读对应说明。implemented 仅表示代码存在。",
+  "experiments": [
+    {
+      "id": "phase1",
+      "title": "一阶段：结构化候选与分层技能",
+      "status": "historical_evaluated",
+      "entrypoints": [
+        "src/embodied_jev/evaluation.py",
+        "src/embodied_jev/libero_compare.py",
+        "scripts/run_metaworld_hierarchical_comparison.py"
+      ],
+      "configs": [
+        "benchmarks/builtin-smoke.json",
+        "benchmarks/metaworld-hierarchical-compare.json",
+        "benchmarks/libero-vision-compare.json"
+      ],
+      "docs": [
+        "docs/results/reproduction-fixed-2026-09-24/RESULTS.md"
+      ]
+    },
+    {
+      "id": "phase2",
+      "title": "二阶段：连续动作块对比",
+      "status": "historical_evaluated",
+      "entrypoints": [
+        "src/embodied_jev/phase2_compare.py",
+        "src/embodied_jev/phase2_chunks.py"
+      ],
+      "configs": [
+        "benchmarks/libero-phase2-assisted-final.json",
+        "benchmarks/libero-phase2-generalization-dev.json",
+        "benchmarks/libero-phase2-generalization-holdout.json"
+      ],
+      "docs": [
+        "docs/PHASE2_SERVER.md"
+      ]
+    },
+    {
+      "id": "phase3",
+      "title": "三阶段：JEV-VL 统一规划与裁决",
+      "status": "historical_evaluated",
+      "entrypoints": [
+        "src/embodied_jev/phase3_compare.py"
+      ],
+      "configs": [
+        "benchmarks/libero-phase2-supported-smoke.json"
+      ],
+      "docs": [
+        "docs/results/phase3-jev27vl-2026-10-09/RESULTS.md"
+      ]
+    },
+    {
+      "id": "adaptive_libero",
+      "title": "LIBERO：VLA 动作复用与门控",
+      "status": "implemented",
+      "entrypoints": [
+        "src/embodied_jev/adaptive_compare.py",
+        "scripts/dlc_adaptive.py",
+        "scripts/serve_decider_vision.py"
+      ],
+      "configs": [
+        "benchmarks/libero-adaptive-development.json",
+        "deployment/adaptive/job.json",
+        "deployment/adaptive/job-efficiency-v2.json"
+      ],
+      "docs": [
+        "docs/ADAPTIVE_DLC.md",
+        "docs/ADAPTIVE_EFFICIENCY_V2.md"
+      ]
+    },
+    {
+      "id": "robotwin_full50",
+      "title": "RoboTwin：全 50 任务与随机重规划对照",
+      "status": "implemented",
+      "entrypoints": [
+        "src/embodied_jev/robotwin_compare.py",
+        "scripts/dlc_robotwin.py",
+        "scripts/dlc_robotwin_scale.py"
+      ],
+      "configs": [
+        "benchmarks/robotwin2-full50.json",
+        "deployment/robotwin2/assets-lock.json",
+        "docs/results/robotwin2-full50-preparation-20261021/dlc-job.json"
+      ],
+      "docs": [
+        "docs/ROBOTWIN2_DLC.md",
+        "docs/ROBOTWIN2_FULL50_DLC.md"
+      ]
+    },
+    {
+      "id": "robotwin_checkpoint",
+      "title": "RoboTwin：同检查时刻重规划消融",
+      "status": "implemented",
+      "entrypoints": [
+        "scripts/export_robotwin_checkpoints.py",
+        "scripts/package_robotwin_checkpoint.py",
+        "src/embodied_jev/robotwin_checkpoint.py"
+      ],
+      "configs": [
+        "benchmarks/robotwin2-full50.json"
+      ],
+      "docs": [
+        "docs/ROBOTWIN2_CHECKPOINT_REPLAN_DLC.md"
+      ]
+    },
+    {
+      "id": "robotwin_mechanism",
+      "title": "RoboTwin：困难任务三决策机制",
+      "status": "implemented",
+      "entrypoints": [
+        "src/embodied_jev/robotwin_mechanism_compare.py",
+        "scripts/dlc_robotwin_mechanism.py"
+      ],
+      "configs": [
+        "benchmarks/robotwin2-mechanism-hard8.json",
+        "docs/results/robotwin2-mechanism-preparation-20261107/task-selection.json"
+      ],
+      "docs": [
+        "docs/ROBOTWIN2_MECHANISM_DLC.md"
+      ]
+    },
+    {
+      "id": "robotwin_research",
+      "title": "RoboTwin：分层机制与反事实采集",
+      "status": "implemented",
+      "entrypoints": [
+        "src/embodied_jev/robotwin_hierarchical_compare.py",
+        "src/embodied_jev/robotwin_counterfactual_compare.py",
+        "scripts/dlc_robotwin_research.py",
+        "scripts/export_counterfactual_labels.py"
+      ],
+      "configs": [
+        "benchmarks/robotwin2-research.json"
+      ],
+      "docs": [
+        "docs/ROBOTWIN2_RESEARCH_DLC.md"
+      ]
+    },
+    {
+      "id": "annotation_pilot",
+      "title": "历史 API 标注 pilot",
+      "status": "historical_tools",
+      "entrypoints": [
+        "experiments/annotation_pilot/historical/prepare_samples.py",
+        "experiments/annotation_pilot/historical/api_pilot.py",
+        "experiments/annotation_pilot/historical/report_pilot.py"
+      ],
+      "configs": [
+        "experiments/annotation_pilot/historical/prompt-v1.txt"
+      ],
+      "docs": [
+        "experiments/annotation_pilot/README.md"
+      ]
+    },
+    {
+      "id": "decider_replan",
+      "title": "ViFailback：10k 样本与 Decider 微调",
+      "status": "historical_training",
+      "entrypoints": [
+        "experiments/decider_replan/train.py",
+        "experiments/decider_replan/validate_data.py"
+      ],
+      "configs": [
+        "experiments/decider_replan/protocol.json"
+      ],
+      "docs": [
+        "experiments/decider_replan/README.md",
+        "experiments/decider_replan/evidence/training-summary.json"
+      ]
+    },
+    {
+      "id": "robotwin_offline_eval",
+      "title": "RoboTwin：历史轨迹离线评估",
+      "status": "historical_evaluated",
+      "entrypoints": [
+        "experiments/robotwin_offline_eval/historical/prepare.py",
+        "experiments/robotwin_offline_eval/historical/annotate.py",
+        "experiments/robotwin_offline_eval/historical/evaluate.py"
+      ],
+      "configs": [
+        "experiments/robotwin_offline_eval/reference/protocol.json"
+      ],
+      "docs": [
+        "experiments/robotwin_offline_eval/README.md",
+        "experiments/robotwin_offline_eval/reference/summary.json"
+      ]
+    },
+    {
+      "id": "mechanism_audit",
+      "title": "三决策结果审计",
+      "status": "historical_tools",
+      "entrypoints": [
+        "experiments/mechanism_audit/historical/audit_remote.py"
+      ],
+      "configs": [],
+      "docs": [
+        "experiments/mechanism_audit/README.md",
+        "experiments/mechanism_audit/reference/event-audit-summary.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "schema": "jev-historical-mechanism-audit-summary-v1",
+  "provenance_note": "从既有 event-audit.json 选择聚合字段；未重新扫描轨迹或重新计算实验结果。",
+  "scope": "Read-only sequential scan of both lane results.tar.gz; all result.json event lists audited.",
+  "rows": 320,
+  "gate_events": 3868,
+  "gate_replan_true": 0,
+  "nonempty_gate_events": 3115,
+  "nonempty_gate_replan_true": 0,
+  "by_mode": [
+    {
+      "mode": "jev-check40-k10",
+      "episodes": 40,
+      "gate_events": 484,
+      "gate_replan_false": 484,
+      "nonempty_gate_replan_false": 377,
+      "intervals": {
+        "40": 484
+      },
+      "used_solver_steps": {
+        "10": 391
+      },
+      "unique_input_hashes": 484
+    },
+    {
+      "mode": "jev-check10-k10",
+      "episodes": 40,
+      "gate_events": 1907,
+      "gate_replan_false": 1907,
+      "nonempty_gate_replan_false": 1516,
+      "intervals": {
+        "10": 1907
+      },
+      "used_solver_steps": {
+        "10": 391
+      },
+      "unique_input_hashes": 1907
+    },
+    {
+      "mode": "jev-adaptive-check-k10",
+      "episodes": 40,
+      "gate_events": 484,
+      "gate_replan_false": 484,
+      "nonempty_gate_replan_false": 377,
+      "intervals": {
+        "40": 484
+      },
+      "used_solver_steps": {
+        "10": 391
+      },
+      "unique_input_hashes": 484
+    },
+    {
+      "mode": "jev-budget-check40",
+      "episodes": 40,
+      "gate_events": 495,
+      "gate_replan_false": 495,
+      "nonempty_gate_replan_false": 455,
+      "intervals": {
+        "40": 495
+      },
+      "used_solver_steps": {
+        "5": 495
+      },
+      "unique_input_hashes": 495
+    },
+    {
+      "mode": "jev-joint",
+      "episodes": 40,
+      "gate_events": 498,
+      "gate_replan_false": 498,
+      "nonempty_gate_replan_false": 390,
+      "intervals": {
+        "40": 498
+      },
+      "used_solver_steps": {
+        "5": 400
+      },
+      "unique_input_hashes": 498
+    }
+  ],
+  "prediction_comparisons": [
+    {
+      "reference": "pi05-native",
+      "variant": "jev-check40-k10",
+      "n": 40,
+      "identical_prediction_schedules_seeds_budgets_and_action_arrays": 40,
+      "mismatches": []
+    },
+    {
+      "reference": "pi05-native",
+      "variant": "jev-check10-k10",
+      "n": 40,
+      "identical_prediction_schedules_seeds_budgets_and_action_arrays": 40,
+      "mismatches": []
+    },
+    {
+      "reference": "pi05-native",
+      "variant": "jev-adaptive-check-k10",
+      "n": 40,
+      "identical_prediction_schedules_seeds_budgets_and_action_arrays": 40,
+      "mismatches": []
+    },
+    {
+      "reference": "replan40-k5",
+      "variant": "jev-budget-check40",
+      "n": 40,
+      "identical_prediction_schedules_seeds_budgets_and_action_arrays": 40,
+      "mismatches": []
+    }
+  ],
+  "probability_observations": {
+    "min_continue": 0.7772998809814453,
+    "max_continue": 0.957912266254425,
+    "min_sufficient": 0.665410578250885,
+    "continue_threshold": 0.55,
+    "evidence_threshold": 0.65
+  },
+  "caveat": "The budget-only arm forces VLA replanning every 40 control steps independently of the decoded replan slot. Constant selected decisions do not mean constant probabilities."
+}

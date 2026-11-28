@@ -1,0 +1,51 @@
+{
+  "release": "/mnt/oss/users/zyh/releases/jev-robotwin2-full50-20261021-v1",
+  "project_sha256": "41d9681ac84c023d0065ce52e22d57947d331c34cb73ea852806bba8f0af83fb",
+  "output_root": "/mnt/oss/users/zyh/experiments/robotwin2-full50-v1",
+  "formal_dlc_submitted": false,
+  "planned_clean_episodes": 1500,
+  "tests": {
+    "robotwin_cpu": {"passed": 36, "errors": 0},
+    "adaptive_cpu": {"passed": 37, "errors": 0},
+    "local_scale_cpu": {"passed": 13, "errors": 0}
+  },
+  "published_bootstrap_check": {
+    "scope": "DSW two-GPU self-check only; not DLC cold restoration or four-GPU evaluation",
+    "debug_existing_base": true,
+    "results": "/mnt/oss/users/zyh/experiments/robotwin2-full50-v1/smoke-20261020T173204-ce6c9e",
+    "lane_exit_statuses": [0, 0],
+    "aggregation_errors": [],
+    "render_pci_bus_ids": ["0000:05:00.0", "0000:09:00.0"],
+    "render_ok": [true, true]
+  },
+  "model_interface_check": {
+    "scope": "DSW bounded three-route check; policy/sim GPU0 and gate GPU1, not single-GPU timing evidence",
+    "source_snapshot": "/tmp/robotwin2-full50-dev2-20261021",
+    "case": "open_microwave-1001",
+    "seed_1000_rejected_by_official_expert": true,
+    "steps_per_route": 40,
+    "routes_completed": 3,
+    "runtime_errors": 0,
+    "gate_calls": 1,
+    "gate_errors": 0,
+    "all_routes_initial_fingerprint": "802e524bb300735aa66c2fddcb17b83395aa64949535aac0794038650c8c8217",
+    "archive": "/mnt/oss/users/zyh/experiments/robotwin2-full50-preparation-20261021/model-interface.tar.gz",
+    "report": "/mnt/oss/users/zyh/experiments/robotwin2-full50-preparation-20261021/model-interface-report.json",
+    "note": "All routes stopped at the 40-step debug budget; no task success or latency conclusion is inferred. Check-owned model services exited normally."
+  },
+  "task_catalogue": {
+    "matches_restored_official_source": true,
+    "task_count": 50,
+    "new_initial_seed_start": 1000,
+    "seeds_per_task": 10,
+    "routes": ["pi05-native", "pi05-decider-sparse", "pi05-random-sparse"],
+    "four_gpu_plan_has_disjoint_complete_task_coverage": true
+  },
+  "evaluation_boundaries": [
+    "VLA is the same cotrained RoboTwin checkpoint; the additional 44 tasks are outside gate development, not VLA unseen training tasks.",
+    "The gate is Mapika/decider-2b-vision, not the official AutoTrust model.",
+    "Random control matches the frozen development trigger probability, not exact realized VLA call counts.",
+    "Actual four/eight-GPU DLC cold startup must be checked by the user-submitted smoke job.",
+    "No success rate or acceleration claim is made before the formal evaluation runs."
+  ]
+}

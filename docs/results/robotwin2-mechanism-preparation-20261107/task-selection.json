@@ -1,0 +1,524 @@
+{
+  "schema": "robotwin2-native-only-hard-task-selection-v1",
+  "prepared_date": "2026-11-07",
+  "source_report_path": "/private/tmp/jev-research-evidence-stF3B1/native-report.json",
+  "source_report_sha256": "d583f8957ec37ba2116042657b0ae032d22259f15f56f26c0ef9caa4102de2a2",
+  "source_protocol": "robotwin2-full50-demo_clean-v1",
+  "source_profile": "full-clean",
+  "source_task_config": "demo_clean",
+  "baseline_mode": "pi05-native",
+  "source_manifest_path": "benchmarks/robotwin2-full50.json",
+  "source_manifest_sha256": "8d2564bd500f1ee2d4de624af56465d744715f5beae1bbc9922d8486c4e4efe7",
+  "source_revision": "ea8b21121ebb3cd201ff5b3fe361944ac94eda3f",
+  "selection": {
+    "source_mode": "pi05-native",
+    "primary_metric": "historical_success_rate",
+    "ordering": [
+      "historical_success_rate ascending",
+      "task_id lexicographic ascending"
+    ],
+    "take": 8,
+    "rule": "Select the first eight tasks after sorting the full 50-task native baseline by historical success rate, breaking ties lexicographically by task id.",
+    "outcome_scope": "Only historical pi05-native outcomes are used; no other mode outcomes enter task selection.",
+    "metadata_file": "docs/results/robotwin2-mechanism-preparation-20261107/task-selection.json"
+  },
+  "selected_tasks": [
+    "hanging_mug",
+    "move_pillbottle_pad",
+    "move_stapler_pad",
+    "click_bell",
+    "stamp_seal",
+    "stack_blocks_three",
+    "blocks_ranking_size",
+    "handover_block"
+  ],
+  "selected_task_count": 8,
+  "selected_historical_native": {
+    "n": 80,
+    "successes": 20,
+    "success_rate": 0.25
+  },
+  "source_validation": {
+    "complete": true,
+    "native_case_count": 500,
+    "unique_native_case_ids": 500,
+    "native_successes": 355,
+    "native_success_rate": 0.71,
+    "invalid_native_outcomes": 0,
+    "task_count": 50,
+    "native_cases_per_task": 10,
+    "per_task_summary_matches_native_rows": true,
+    "official_step_limits_match_native_rows": true
+  },
+  "historical_native_seed_audit": {
+    "scope": "All 500 pi05-native scene identities in the source report, not only the selected eight tasks.",
+    "minimum": 1000,
+    "maximum": 1073,
+    "unique_seed_values": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011,
+      1012,
+      1013,
+      1014,
+      1015,
+      1016,
+      1017,
+      1019,
+      1020,
+      1021,
+      1022,
+      1023,
+      1024,
+      1025,
+      1027,
+      1028,
+      1029,
+      1030,
+      1032,
+      1034,
+      1035,
+      1038,
+      1040,
+      1066,
+      1067,
+      1073
+    ]
+  },
+  "evaluation_plan": {
+    "task_count": 8,
+    "seeds_per_task": 5,
+    "planned_scene_count": 40,
+    "seed_start": 2000,
+    "seed_budget": 100,
+    "candidate_seed_range_inclusive": [
+      2000,
+      2099
+    ],
+    "overlap_with_historical_native_seed_values": [],
+    "overlap_count": 0,
+    "actual_expert_feasible_seeds_prepared": false,
+    "max_steps": 0,
+    "step_budget_policy": "Use each task's full official step limit; max_steps=0 delegates to the native environment limit.",
+    "scene_selection": {
+      "rule": "For each task, test candidate seeds in ascending order and accept the first five official expert-feasible scenes before any model rollout.",
+      "eligibility": "env.plan_success and env.check_success() after env.play_once()",
+      "task_config": "demo_clean",
+      "reuse_across_modes": "Freeze the accepted scene identities and prompts; all modes must share the same scenes and initial observation fingerprints.",
+      "no_outcome_filtering": "Do not select, replace, or drop scenes based on any model rollout outcome.",
+      "infeasible_or_error_handling": "Record every attempt and reason. If fewer than five eligible scenes are found in the candidate range, report incomplete preparation rather than silently reducing the denominator."
+    }
+  },
+  "ranking_note": "Rank is a deterministic ordinal position after rate-then-task-id sorting, not a statistical distinction between tied or noisy task success estimates. This hard-task subset is exploratory and does not estimate full-catalog performance.",
+  "full50_native_ranking": [
+    {
+      "task": "hanging_mug",
+      "n": 10,
+      "successes": 1,
+      "success_rate": 0.1,
+      "rank": 1,
+      "official_step_limit": 900
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "n": 10,
+      "successes": 1,
+      "success_rate": 0.1,
+      "rank": 2,
+      "official_step_limit": 400
+    },
+    {
+      "task": "move_stapler_pad",
+      "n": 10,
+      "successes": 1,
+      "success_rate": 0.1,
+      "rank": 3,
+      "official_step_limit": 400
+    },
+    {
+      "task": "click_bell",
+      "n": 10,
+      "successes": 2,
+      "success_rate": 0.2,
+      "rank": 4,
+      "official_step_limit": 400
+    },
+    {
+      "task": "stamp_seal",
+      "n": 10,
+      "successes": 2,
+      "success_rate": 0.2,
+      "rank": 5,
+      "official_step_limit": 400
+    },
+    {
+      "task": "stack_blocks_three",
+      "n": 10,
+      "successes": 3,
+      "success_rate": 0.3,
+      "rank": 6,
+      "official_step_limit": 1200
+    },
+    {
+      "task": "blocks_ranking_size",
+      "n": 10,
+      "successes": 5,
+      "success_rate": 0.5,
+      "rank": 7,
+      "official_step_limit": 1200
+    },
+    {
+      "task": "handover_block",
+      "n": 10,
+      "successes": 5,
+      "success_rate": 0.5,
+      "rank": 8,
+      "official_step_limit": 800
+    },
+    {
+      "task": "place_bread_skillet",
+      "n": 10,
+      "successes": 5,
+      "success_rate": 0.5,
+      "rank": 9,
+      "official_step_limit": 500
+    },
+    {
+      "task": "place_cans_plasticbox",
+      "n": 10,
+      "successes": 5,
+      "success_rate": 0.5,
+      "rank": 10,
+      "official_step_limit": 800
+    },
+    {
+      "task": "place_dual_shoes",
+      "n": 10,
+      "successes": 5,
+      "success_rate": 0.5,
+      "rank": 11,
+      "official_step_limit": 600
+    },
+    {
+      "task": "place_mouse_pad",
+      "n": 10,
+      "successes": 5,
+      "success_rate": 0.5,
+      "rank": 12,
+      "official_step_limit": 400
+    },
+    {
+      "task": "put_object_cabinet",
+      "n": 10,
+      "successes": 5,
+      "success_rate": 0.5,
+      "rank": 13,
+      "official_step_limit": 700
+    },
+    {
+      "task": "turn_switch",
+      "n": 10,
+      "successes": 5,
+      "success_rate": 0.5,
+      "rank": 14,
+      "official_step_limit": 400
+    },
+    {
+      "task": "move_can_pot",
+      "n": 10,
+      "successes": 6,
+      "success_rate": 0.6,
+      "rank": 15,
+      "official_step_limit": 400
+    },
+    {
+      "task": "pick_diverse_bottles",
+      "n": 10,
+      "successes": 6,
+      "success_rate": 0.6,
+      "rank": 16,
+      "official_step_limit": 400
+    },
+    {
+      "task": "place_can_basket",
+      "n": 10,
+      "successes": 6,
+      "success_rate": 0.6,
+      "rank": 17,
+      "official_step_limit": 700
+    },
+    {
+      "task": "press_stapler",
+      "n": 10,
+      "successes": 6,
+      "success_rate": 0.6,
+      "rank": 18,
+      "official_step_limit": 400
+    },
+    {
+      "task": "scan_object",
+      "n": 10,
+      "successes": 6,
+      "success_rate": 0.6,
+      "rank": 19,
+      "official_step_limit": 500
+    },
+    {
+      "task": "beat_block_hammer",
+      "n": 10,
+      "successes": 7,
+      "success_rate": 0.7,
+      "rank": 20,
+      "official_step_limit": 400
+    },
+    {
+      "task": "place_fan",
+      "n": 10,
+      "successes": 7,
+      "success_rate": 0.7,
+      "rank": 21,
+      "official_step_limit": 400
+    },
+    {
+      "task": "place_object_scale",
+      "n": 10,
+      "successes": 7,
+      "success_rate": 0.7,
+      "rank": 22,
+      "official_step_limit": 400
+    },
+    {
+      "task": "put_bottles_dustbin",
+      "n": 10,
+      "successes": 7,
+      "success_rate": 0.7,
+      "rank": 23,
+      "official_step_limit": 1700
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "n": 10,
+      "successes": 8,
+      "success_rate": 0.8,
+      "rank": 24,
+      "official_step_limit": 1200
+    },
+    {
+      "task": "click_alarmclock",
+      "n": 10,
+      "successes": 8,
+      "success_rate": 0.8,
+      "rank": 25,
+      "official_step_limit": 400
+    },
+    {
+      "task": "move_playingcard_away",
+      "n": 10,
+      "successes": 8,
+      "success_rate": 0.8,
+      "rank": 26,
+      "official_step_limit": 400
+    },
+    {
+      "task": "place_a2b_left",
+      "n": 10,
+      "successes": 8,
+      "success_rate": 0.8,
+      "rank": 27,
+      "official_step_limit": 400
+    },
+    {
+      "task": "place_empty_cup",
+      "n": 10,
+      "successes": 8,
+      "success_rate": 0.8,
+      "rank": 28,
+      "official_step_limit": 500
+    },
+    {
+      "task": "place_shoe",
+      "n": 10,
+      "successes": 8,
+      "success_rate": 0.8,
+      "rank": 29,
+      "official_step_limit": 500
+    },
+    {
+      "task": "rotate_qrcode",
+      "n": 10,
+      "successes": 8,
+      "success_rate": 0.8,
+      "rank": 30,
+      "official_step_limit": 400
+    },
+    {
+      "task": "pick_dual_bottles",
+      "n": 10,
+      "successes": 9,
+      "success_rate": 0.9,
+      "rank": 31,
+      "official_step_limit": 400
+    },
+    {
+      "task": "place_a2b_right",
+      "n": 10,
+      "successes": 9,
+      "success_rate": 0.9,
+      "rank": 32,
+      "official_step_limit": 400
+    },
+    {
+      "task": "place_bread_basket",
+      "n": 10,
+      "successes": 9,
+      "success_rate": 0.9,
+      "rank": 33,
+      "official_step_limit": 700
+    },
+    {
+      "task": "place_burger_fries",
+      "n": 10,
+      "successes": 9,
+      "success_rate": 0.9,
+      "rank": 34,
+      "official_step_limit": 500
+    },
+    {
+      "task": "place_container_plate",
+      "n": 10,
+      "successes": 9,
+      "success_rate": 0.9,
+      "rank": 35,
+      "official_step_limit": 400
+    },
+    {
+      "task": "place_object_basket",
+      "n": 10,
+      "successes": 9,
+      "success_rate": 0.9,
+      "rank": 36,
+      "official_step_limit": 700
+    },
+    {
+      "task": "place_phone_stand",
+      "n": 10,
+      "successes": 9,
+      "success_rate": 0.9,
+      "rank": 37,
+      "official_step_limit": 400
+    },
+    {
+      "task": "stack_blocks_two",
+      "n": 10,
+      "successes": 9,
+      "success_rate": 0.9,
+      "rank": 38,
+      "official_step_limit": 800
+    },
+    {
+      "task": "stack_bowls_three",
+      "n": 10,
+      "successes": 9,
+      "success_rate": 0.9,
+      "rank": 39,
+      "official_step_limit": 1200
+    },
+    {
+      "task": "adjust_bottle",
+      "n": 10,
+      "successes": 10,
+      "success_rate": 1,
+      "rank": 40,
+      "official_step_limit": 400
+    },
+    {
+      "task": "dump_bin_bigbin",
+      "n": 10,
+      "successes": 10,
+      "success_rate": 1,
+      "rank": 41,
+      "official_step_limit": 600
+    },
+    {
+      "task": "grab_roller",
+      "n": 10,
+      "successes": 10,
+      "success_rate": 1,
+      "rank": 42,
+      "official_step_limit": 400
+    },
+    {
+      "task": "handover_mic",
+      "n": 10,
+      "successes": 10,
+      "success_rate": 1,
+      "rank": 43,
+      "official_step_limit": 600
+    },
+    {
+      "task": "lift_pot",
+      "n": 10,
+      "successes": 10,
+      "success_rate": 1,
+      "rank": 44,
+      "official_step_limit": 400
+    },
+    {
+      "task": "open_laptop",
+      "n": 10,
+      "successes": 10,
+      "success_rate": 1,
+      "rank": 45,
+      "official_step_limit": 700
+    },
+    {
+      "task": "open_microwave",
+      "n": 10,
+      "successes": 10,
+      "success_rate": 1,
+      "rank": 46,
+      "official_step_limit": 1500
+    },
+    {
+      "task": "place_object_stand",
+      "n": 10,
+      "successes": 10,
+      "success_rate": 1,
+      "rank": 47,
+      "official_step_limit": 400
+    },
+    {
+      "task": "shake_bottle",
+      "n": 10,
+      "successes": 10,
+      "success_rate": 1,
+      "rank": 48,
+      "official_step_limit": 700
+    },
+    {
+      "task": "shake_bottle_horizontally",
+      "n": 10,
+      "successes": 10,
+      "success_rate": 1,
+      "rank": 49,
+      "official_step_limit": 700
+    },
+    {
+      "task": "stack_bowls_two",
+      "n": 10,
+      "successes": 10,
+      "success_rate": 1,
+      "rank": 50,
+      "official_step_limit": 900
+    }
+  ]
+}

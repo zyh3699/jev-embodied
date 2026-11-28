@@ -1,0 +1,66 @@
+{
+  "archive": "/mnt/oss/users/zyh/runtime/robotwin2-sim-cu121-20261019-v1.tar.gz",
+  "sha256": "32331305195b12a157ca0effcae65dce412da3ee17e093bc9f9472eec26a1481",
+  "bytes": 4088932331,
+  "runtime_id": "robotwin2-sim-cu121-20261019-v1",
+  "root": "/tmp/robotwin2-runtime",
+  "cuda_architecture": "sm_90",
+  "build_identity": {
+    "base": true,
+    "runtime_root": "/tmp/robotwin2-runtime",
+    "build_complete": true,
+    "gpu_validated": false,
+    "runtime_id": "robotwin2-sim-cu121-20261019-v1",
+    "dependency_lock_sha256": "1ca4f6b67f0d5096a00ab6d56d991467c572f12a6a69c97d3c310d550ae80ab3",
+    "cuda_components": {
+      "cuda_nvcc": [
+        "12.1.105",
+        "0b85f7eee17788abbd170b0b493c74ce2e9fd5a9604461b99c2c378165e1083b"
+      ],
+      "cuda_cudart": [
+        "12.1.105",
+        "6096ec878c8c443258d39c6e9cf2decef127f8aa8da594fdc5a336d047ab6bd9"
+      ],
+      "cuda_cccl": [
+        "12.1.109",
+        "b84ef3ec3dc1b4891267be25846f0c3ed7f9fa84154d59eba805402b86991baa"
+      ]
+    }
+  },
+  "backend": {
+    "backend": "torch",
+    "scope": "CuRobo environment/expert-planner optimizer only; all evaluation modes identical",
+    "files": [
+      {
+        "path": "sim/lib/python3.10/site-packages/curobo/content/configs/task/gradient_ik.yml",
+        "original_sha256": "c83954f640a137ae8db0bc3370eef387cf67cb12fe9e9fd05f71f331ca3ea32b",
+        "current_sha256": "3d3c091d6ce488dd60a3c5788a04e3f6c219706a3cbaed903ab78dc3522f6086"
+      },
+      {
+        "path": "sim/lib/python3.10/site-packages/curobo/content/configs/task/gradient_ik_autotune.yml",
+        "original_sha256": "ad3f34da4f8f7e9b699ffb84e2cb2bdeb5a6b693dfbab715c4bd10400c51db1c",
+        "current_sha256": "6dc9a3306b2b2e53b41541a58bd72b34e063170864b558bd5be272d86a8f10c9"
+      },
+      {
+        "path": "sim/lib/python3.10/site-packages/curobo/content/configs/task/gradient_trajopt.yml",
+        "original_sha256": "6533d27ce6b8dfecdf007158fea57a35b5c285f43958b85e27fabf776ff78b42",
+        "current_sha256": "699c7795e129016b250f7b7e6db6c4c05ff442ce79c805c8d8b595f9bf079889"
+      },
+      {
+        "path": "sim/lib/python3.10/site-packages/curobo/content/configs/task/finetune_trajopt.yml",
+        "original_sha256": "0811d6f8afc362c76b783ef1a5e548047d15eb714bf630238c608c05287bfa14",
+        "current_sha256": "0d6642668d8e19ea42db35da9dd07497598d7c7306a294ee53df1dcd48fdc934"
+      },
+      {
+        "path": "sim/lib/python3.10/site-packages/curobo/content/configs/task/finetune_trajopt_slow.yml",
+        "original_sha256": "de54f3b219b202f0311147ca9948ae709cd00811b52c9b82221147cfa4e95aca",
+        "current_sha256": "311fc2c702521724c2ddded880493561d3a8f4a5ac66d1da6b6d0eff2f112f16"
+      },
+      {
+        "path": "sim/lib/python3.10/site-packages/curobo/content/configs/task/gradient_mpc.yml",
+        "original_sha256": "c7773e5e65c2c16e76f829c0e304ee367abfbaedb6dabf12054d4f363ac434a6",
+        "current_sha256": "fe7b18f20e36f1ce86d7d716bdcc9d68d09d78233bddaeb2f8588824c15b4de3"
+      }
+    ]
+  }
+}

@@ -24,9 +24,19 @@ except ImportError:  # The phase2 extra installs this; a system ffmpeg remains a
 PANEL_WIDTH, HEIGHT = 480, 820
 BG, PANEL, TEXT, MUTED = "#0d1b24", "#172a36", "#edf3ef", "#9fb2bd"
 COLORS = {"pi05": "#8ecae6", "vlm-jev-triggered": "#b6d58f", "vlm-jev-dense": "#c7a8e8",
-          "vlm-chunk-no-jev": "#f4a261"}
+          "vlm-chunk-no-jev": "#f4a261", "jev27vl-unified": "#80d8c7",
+          "jev27vl-system2-only": "#ffb86b", "pi05-fixed": "#8ecae6", "pi05-long": "#d4b4ff",
+          "pi05-threshold": "#ffb86b", "pi05-shadow": "#a0b0c0", "pi05-decider": "#80d8c7",
+          "pi05-decider-relaxed": "#e7cb83", "pi05-decider-compact": "#8fbbff", "pi05-decider-sparse": "#a3d69a"}
 LABELS = {"pi05": "pi0.5 direct", "vlm-jev-triggered": "Triggered VLM + Jev",
-          "vlm-jev-dense": "Dense VLM + Jev", "vlm-chunk-no-jev": "Triggered VLM, no Jev"}
+          "vlm-jev-dense": "Dense VLM + Jev", "vlm-chunk-no-jev": "Triggered VLM, no Jev",
+          "jev27vl-unified": "JEV-27B-VL unified", "jev27vl-system2-only": "JEV-27B-VL System 2",
+          "pi05-fixed": "pi0.5 fixed prefix", "pi05-long": "pi0.5 long prefix",
+          "pi05-threshold": "pi0.5 image threshold", "pi05-shadow": "pi0.5 + shadow gate",
+          "pi05-decider": "pi0.5 + Decider vision",
+          "pi05-decider-relaxed": "Decider: lower thresholds",
+          "pi05-decider-compact": "Decider: compact input",
+          "pi05-decider-sparse": "Decider: sparse audits (open loop between)"}
 
 
 def font(size):
@@ -96,6 +106,8 @@ def render(episode_paths, output, speed=8., fps=12):
     output.mkdir(parents=True, exist_ok=False)
     end = max(episode.duration for episode in episodes)
     count = math.ceil(end / speed * fps) + fps * 2
+    phase_name = ("adaptive VLA (lockstep)" if any(mode.startswith("pi05-") for mode in modes) else
+                  "phase-three" if any(mode.startswith("jev27vl-") for mode in modes) else "phase-two")
     video = output / "comparison.mp4"
     gif = output / "comparison.gif"
     sample_indices = {round(index * (count - 1) / 59) for index in range(60)}
@@ -115,7 +127,7 @@ def render(episode_paths, output, speed=8., fps=12):
             elapsed = min(end, frame_id / fps * speed)
             canvas = Image.new("RGB", (width, HEIGHT), BG)
             draw = ImageDraw.Draw(canvas)
-            draw.text((22, 14), "jev-embodied · phase-two paired evaluation", font=FONTS[28], fill=TEXT)
+            draw.text((22, 14), f"jev-embodied · {phase_name} paired evaluation", font=FONTS[28], fill=TEXT)
             draw.text((22, 55), f"shared wall clock · {speed:g}x · {elapsed:.1f}/{end:.1f}s · model waits included",
                       font=FONTS[15], fill=MUTED)
             for column, episode in enumerate(episodes):
@@ -129,12 +141,16 @@ def render(episode_paths, output, speed=8., fps=12):
                 if completed:
                     status = "success" if episode.row["success"] else episode.row["status"]
                 elif active:
-                    status = "waiting for local VLM" if active["provider"] == "chat" else "waiting for Jev"
+                    status = {"chat": "waiting for local VLM", "pi05": "waiting for pi0.5",
+                              "decider": "waiting for local Decider"}.get(active["provider"], "waiting for Jev")
                 else:
                     status = "executing action"
                 vlm_calls = sum(call["provider"] == "chat" for call in calls)
-                jev_calls = sum(call["provider"] == "jev" for call in calls)
-                draw.text((x + 14, 137), f"step {frame['step']} · VLM {vlm_calls} · Jev {jev_calls}",
+                jev_calls = sum(call["provider"] in {"jev", "jev-vl", "decider"} for call in calls)
+                pi_calls = sum(call["provider"] == "pi05" for call in calls)
+                counts = (f"pi0.5 {pi_calls} · gate {jev_calls}" if mode.startswith("pi05-") else
+                          f"VLM {vlm_calls} · Jev {jev_calls}")
+                draw.text((x + 14, 137), f"step {frame['step']} · {counts}",
                           font=FONTS[15], fill=MUTED)
                 draw.text((x + 14, 164), status, font=FONTS[18], fill="#f2ce82" if active else color)
                 external = episode.image(frame["images"]["external"]["path"]).resize((432, 432))
@@ -143,21 +159,25 @@ def render(episode_paths, output, speed=8., fps=12):
                 canvas.paste(wrist, (x + 324, 213))
                 draw.text((x + 328, 342), "wrist camera", font=FONTS[13], fill=MUTED)
                 if decision:
-                    if mode == "pi05":
+                    if mode.startswith("pi05-"):
+                        headline = decision["source"]
+                        detail = f"executed {decision['executed_chunk_length']} steps; prediction age {decision['prediction_age_steps']}"
+                    elif mode == "pi05":
                         headline = f"action chunk {decision['executed_chunk_length']}/{decision['chunk_length']}"
                         detail = f"inference {decision['inference_latency_ms']:.0f} ms"
                     else:
                         selected = decision["selection"]
                         family = decision.get("candidate_chunks", {}).get(selected, {}).get("family", selected)
-                        headline = (("deterministic chunk: " if mode == "vlm-chunk-no-jev" else "Jev chunk: ")
+                        no_head = mode in {"vlm-chunk-no-jev", "jev27vl-system2-only"}
+                        headline = (("deterministic chunk: " if no_head else "Jev chunk: ")
                                     + str(family))
                         confidence = decision.get("confidence") or {}
-                        detail = ("nominal candidate; no Jev request" if mode == "vlm-chunk-no-jev" else
+                        detail = ("nominal candidate; no Jev request" if no_head else
                                   f"max={confidence.get('max_probability', 0):.1%} · "
                                   f"margin={confidence.get('top_two_margin', 0):.1%}")
                     draw.text((x + 14, 646), headline, font=FONTS[18], fill=color)
                     draw.text((x + 14, 674), detail, font=FONTS[13], fill=MUTED)
-                    if mode != "pi05":
+                    if mode != "pi05" and not mode.startswith("pi05-"):
                         plan = decision.get("vlm_keyframe", {})
                         trigger = ", ".join(decision.get("vlm_trigger_reasons", [])) or "cached plan reused"
                         wrap(draw, f"phase: {plan.get('phase', '-')} · {plan.get('summary', '-')}",

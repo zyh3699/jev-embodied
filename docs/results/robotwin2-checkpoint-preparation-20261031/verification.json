@@ -1,0 +1,20 @@
+{
+  "release": "/mnt/oss/users/zyh/releases/jev-robotwin2-checkpoint-replan-20261031-v1",
+  "project_sha256": "d2238aeadbd43e973d5d694f866b9549b0826239c6776d1972087f2efedb072b",
+  "reference_run": "/mnt/oss/users/zyh/experiments/robotwin2-full50-v1/full-clean-20261024T132502-8737a7",
+  "reference_archive_sha256": "32de0e62a31f93a20f453f98937ba68feb03b4cb90d685d00bf576a977a84cdd",
+  "manifest_sha256": "a4ea741a218e76617e7de93fda47622d15f8709580295a00f1c84e9a5058636f",
+  "reference_archive_fully_hash_verified": true,
+  "frozen_scenes": 500,
+  "reference_jev_call_steps": 1760,
+  "new_planned_episodes": 500,
+  "mode": "pi05-checkpoint-replan",
+  "tests": {"robotwin_cpu_passed": 50, "adaptive_cpu_passed": 37, "errors": 0},
+  "no_gpu_experiment_started_during_preparation": true,
+  "dlc_submitted": false,
+  "cold_model_runtime_validation": "User-submitted DLC smoke required; existing frozen runtime reused.",
+  "schedule": "Replay exact observed reference JEV-call control steps, not a new opportunity counter.",
+  "censoring": "Stop on the new rollout terminal/budget; after reference termination, no checkpoint extrapolation, native exhaustion replans only.",
+  "reference_outcomes_used_for_control": false,
+  "timing_comparison_scope": "Descriptive paired comparison across different job dates; not simultaneous benchmark."
+}

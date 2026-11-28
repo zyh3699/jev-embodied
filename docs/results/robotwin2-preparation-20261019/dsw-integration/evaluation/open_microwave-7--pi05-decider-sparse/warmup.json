@@ -1,0 +1,17 @@
+{
+  "vla": [
+    {
+      "seconds": 0.09700139402411878,
+      "horizon": 50
+    },
+    {
+      "seconds": 0.08992882794700563,
+      "horizon": 50
+    },
+    {
+      "seconds": 0.08943387004546821,
+      "horizon": 50
+    }
+  ],
+  "scope": "unscored, no simulator step"
+}

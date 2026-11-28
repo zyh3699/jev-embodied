@@ -1,0 +1,39 @@
+{
+  "runtime_id": "adaptive-cu121-candidate-20261018-v1",
+  "status": "candidate-not-built-or-gpu-validated",
+  "runtime_root": "/tmp/phase2-bootstrap",
+  "base_archive": "/mnt/oss/users/zyh/runtime/adaptive-runtime-20261016.tar.gz",
+  "base_archive_sha256": "50faa5fa4d2cea6f7e181ddf8eb26657bb1bbd132ee04411362944c0c5d89c97",
+  "output_archive": "/mnt/oss/users/zyh/runtime/adaptive-runtime-cu121-20261018-v1.tar.gz",
+  "python_relative": "python/cpython-3.11.16-linux-x86_64-gnu/bin/python3.11",
+  "gate_python_relative": "venvs/vlm/bin/python",
+  "torch_index": "https://download.pytorch.org/whl/cu121",
+  "default_index": "https://pypi.org/simple",
+  "gate_requirements": [
+    "torch==2.5.1+cu121",
+    "torchvision==0.20.1+cu121",
+    "transformers==5.18.0",
+    "numpy==1.26.4",
+    "pillow==12.3.0",
+    "fastapi==0.142.2",
+    "uvicorn==0.54.0",
+    "httpx==0.28.1"
+  ],
+  "inherited_environments": {
+    "runner": "unchanged from the SHA-256-pinned base archive",
+    "libero": "unchanged from the SHA-256-pinned base archive",
+    "pi05": {"jax": "0.5.3", "jaxlib": "0.5.3", "jax-cuda12-plugin": "0.5.3", "jax-cuda12-pjrt": "0.5.3"}
+  },
+  "require_gpu_checks": ["decider_torch", "pi05_jax", "libero_egl"],
+  "notes": [
+    "Top-level candidate pins only; the builder creates a transitive hash lock before installation and records all installed versions.",
+    "No wheel download, solver run, GPU operation or model inference has validated this candidate yet.",
+    "A fresh dedicated container is required. Never delete or modify the existing DSW runtime to run this builder.",
+    "PyTorch compilation is disabled for this compatibility candidate; record this backend change in performance comparisons.",
+    "The inherited JAX CUDA-12 environment must pass actual DLC GPU compilation; the CUDA-12 label is not proof of compatibility."
+  ],
+  "references": [
+    "https://pytorch.org/get-started/previous-versions/",
+    "https://docs.jax.dev/en/latest/installation.html"
+  ]
+}

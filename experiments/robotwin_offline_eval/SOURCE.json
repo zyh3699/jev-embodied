@@ -1,0 +1,96 @@
+{
+  "schema": "jev-experiment-source-v1",
+  "experiment": "robotwin_offline_eval",
+  "imported_at": "2026-11-28",
+  "source_root_description": "导入时仓库父目录的外部工作区快照；source_path 为相对来源，仅用于追溯。",
+  "execution_status": "not executed during import",
+  "import_policy": {
+    "preserve_historical_scripts": true,
+    "automatic_execution": false,
+    "network_or_gpu_execution": false,
+    "included": [
+      "historical Python code",
+      "unaltered protocol",
+      "unaltered aggregate metrics",
+      "unaltered original explanation"
+    ],
+    "excluded": [
+      "images",
+      "per-sample jsonl",
+      "videos",
+      "archives",
+      "weights",
+      "logs",
+      "virtual environments",
+      "caches"
+    ],
+    "scientific_caveat": "Assistant visual proxy labels; not independently human-verified, not counterfactual replanning-benefit ground truth."
+  },
+  "artifacts": [
+    {
+      "path": "historical/prepare.py",
+      "source_path": "output/robotwin-offline-eval-20261123/prepare.py",
+      "source_sha256": "28bad19cd59f594f75772c92a187b41d90db68b058c34484a0246b37744ce819",
+      "sha256": "28bad19cd59f594f75772c92a187b41d90db68b058c34484a0246b37744ce819",
+      "bytes": 5537,
+      "transformation": "none; byte-identical historical import",
+      "source_has_final_newline": true
+    },
+    {
+      "path": "historical/annotate.py",
+      "source_path": "output/robotwin-offline-eval-20261123/annotate.py",
+      "source_sha256": "12100354d17a3dd4792da40dd15f7c7f91e726a34c3c1c54a6f2ccf94c213ad5",
+      "sha256": "12100354d17a3dd4792da40dd15f7c7f91e726a34c3c1c54a6f2ccf94c213ad5",
+      "bytes": 4203,
+      "transformation": "none; byte-identical historical import",
+      "source_has_final_newline": true
+    },
+    {
+      "path": "historical/evaluate.py",
+      "source_path": "output/robotwin-offline-eval-20261123/evaluate.py",
+      "source_sha256": "f1d0121ed8de1064c6d61663171f68e787f023ea9f83d06780a9dc70384b0327",
+      "sha256": "f1d0121ed8de1064c6d61663171f68e787f023ea9f83d06780a9dc70384b0327",
+      "bytes": 4552,
+      "transformation": "none; byte-identical historical import",
+      "source_has_final_newline": true
+    },
+    {
+      "path": "historical/archive.py",
+      "source_path": "output/robotwin-offline-eval-20261123/archive.py",
+      "source_sha256": "e4c8e7e36708b9b34b4e8dbd0682ae79a1d092e325dd225c39f5f0daf4bc3363",
+      "sha256": "e4c8e7e36708b9b34b4e8dbd0682ae79a1d092e325dd225c39f5f0daf4bc3363",
+      "bytes": 976,
+      "transformation": "none; byte-identical historical import",
+      "source_has_final_newline": true
+    },
+    {
+      "path": "reference/protocol.json",
+      "source_path": "output/robotwin-offline-eval-20261123/protocol.json",
+      "source_sha256": "0db15b10fa39b5489d3e65bc12632a2662d0ab5bb3d32a998e6b90727b42ec4b",
+      "sha256": "e5443a3f6391341689014d17d83f2716640468a938419db786dc58948b705b44",
+      "bytes": 1848,
+      "transformation": "append final newline only; JSON fields and values unchanged",
+      "source_has_final_newline": false,
+      "source_bytes": 1847
+    },
+    {
+      "path": "reference/summary.json",
+      "source_path": "output/robotwin-offline-eval-20261123/summary.json",
+      "source_sha256": "5404c3afbdf55cb1d5d87b255102fdc6299633d483dc8b67e1968020101ff6bd",
+      "sha256": "00f63d740714e85493878871386926e80f517304f3a95b74132b51f04265f040",
+      "bytes": 28716,
+      "transformation": "append final newline only; JSON fields and values unchanged",
+      "source_has_final_newline": false,
+      "source_bytes": 28715
+    },
+    {
+      "path": "reference/结果说明.txt",
+      "source_path": "output/robotwin-offline-eval-20261123/结果说明.txt",
+      "source_sha256": "30d213bf7775a58aaeb998d3aaca1d035aaeea6e1a0257ed4ea3ba35ad66e236",
+      "sha256": "30d213bf7775a58aaeb998d3aaca1d035aaeea6e1a0257ed4ea3ba35ad66e236",
+      "bytes": 4631,
+      "transformation": "none; byte-identical historical import",
+      "source_has_final_newline": true
+    }
+  ]
+}

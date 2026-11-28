@@ -1,0 +1,17 @@
+{
+  "format":"embodied-jev-suite-v1", "name":"adaptive-action-reuse-development", "backend":"libero", "split":"development",
+  "cases":[
+    {"id":"object-alphabet-init0","suite":"libero_object","task_id":0,"init_index":0,"seed":7},
+    {"id":"object-alphabet-init1","suite":"libero_object","task_id":0,"init_index":1,"seed":8},
+    {"id":"object-cream-init0","suite":"libero_object","task_id":1,"init_index":0,"seed":7},
+    {"id":"object-cream-init1","suite":"libero_object","task_id":1,"init_index":1,"seed":8},
+    {"id":"spatial-bowl-init0","suite":"libero_spatial","task_id":0,"init_index":0,"seed":7},
+    {"id":"spatial-bowl-init1","suite":"libero_spatial","task_id":0,"init_index":1,"seed":8},
+    {"id":"goal-drawer-init0","suite":"libero_goal","task_id":0,"init_index":0,"seed":7},
+    {"id":"goal-drawer-init1","suite":"libero_goal","task_id":0,"init_index":1,"seed":8},
+    {"id":"goal-push-init0","suite":"libero_goal","task_id":5,"init_index":0,"seed":7},
+    {"id":"goal-push-init1","suite":"libero_goal","task_id":5,"init_index":1,"seed":8},
+    {"id":"goal-stove-init0","suite":"libero_goal","task_id":7,"init_index":0,"seed":7},
+    {"id":"goal-stove-init1","suite":"libero_goal","task_id":7,"init_index":1,"seed":8}
+  ]
+}

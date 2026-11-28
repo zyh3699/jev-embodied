@@ -1,0 +1,279 @@
+{
+  "protocol": "robotwin2-native-joint-lockstep-v1",
+  "rows": [
+    {
+      "id": "open_microwave-1001",
+      "case": {
+        "id": "open_microwave-1001",
+        "task": "open_microwave",
+        "seed": 1001,
+        "prompt": "Use the left arm to grab and pull the microwave with glossy dark gray finish.",
+        "task_config": "demo_clean"
+      },
+      "mode": "pi05-native",
+      "success": false,
+      "status": "step_budget",
+      "steps": 40,
+      "vla_calls": 1,
+      "gate_calls": 0,
+      "gate_errors": [],
+      "vla_seconds": [
+        0.0903588100336492
+      ],
+      "gate_seconds": [],
+      "reused_steps": 30,
+      "unaudited_reused_steps": 0,
+      "protocol": "robotwin2-native-joint-lockstep-v1",
+      "initial_fingerprint": "802e524bb300735aa66c2fddcb17b83395aa64949535aac0794038650c8c8217",
+      "robot_info": {
+        "arm_dim": [
+          6,
+          6
+        ],
+        "ee_dim": [
+          1,
+          1
+        ]
+      },
+      "render_device": {
+        "device": "cuda:0",
+        "pci_bus_id": "0000:05:00.0",
+        "cuda_id": 0,
+        "cuda_visible_devices": "0"
+      },
+      "native_step_limit": 1500,
+      "max_steps": 40,
+      "policy_runtime": {
+        "ready": true,
+        "model": "/mnt/data/share/checkpoints/pi05-robotwin2/weights/RoboTwin-lerobot_v30-aloha_agilex-joint-0/29999",
+        "asset_id": "RoboTwin_lerobot_v30",
+        "dimension": 14,
+        "robot_info": {
+          "arm_dim": [
+            6,
+            6
+          ],
+          "ee_dim": [
+            1,
+            1
+          ]
+        },
+        "native_horizon": 50,
+        "model_internal_dimension": 32,
+        "sampler_steps": 10,
+        "action_contract": "official Aloha joint/gripper outputs, unchanged",
+        "checkpoint_step": "29999"
+      },
+      "rollout_seconds": 15.492894235998392,
+      "wall_seconds": 95.51828967803158,
+      "audit_file": "open_microwave-1001--pi05-native/result.json",
+      "event_count": 4
+    },
+    {
+      "id": "open_microwave-1001",
+      "case": {
+        "id": "open_microwave-1001",
+        "task": "open_microwave",
+        "seed": 1001,
+        "prompt": "Use the left arm to grab and pull the microwave with glossy dark gray finish.",
+        "task_config": "demo_clean"
+      },
+      "mode": "pi05-random-sparse",
+      "success": false,
+      "status": "step_budget",
+      "steps": 40,
+      "vla_calls": 1,
+      "gate_calls": 0,
+      "gate_errors": [],
+      "vla_seconds": [
+        0.09018810209818184
+      ],
+      "gate_seconds": [],
+      "reused_steps": 30,
+      "unaudited_reused_steps": 0,
+      "protocol": "robotwin2-native-joint-lockstep-v1",
+      "initial_fingerprint": "802e524bb300735aa66c2fddcb17b83395aa64949535aac0794038650c8c8217",
+      "robot_info": {
+        "arm_dim": [
+          6,
+          6
+        ],
+        "ee_dim": [
+          1,
+          1
+        ]
+      },
+      "render_device": {
+        "device": "cuda:0",
+        "pci_bus_id": "0000:05:00.0",
+        "cuda_id": 0,
+        "cuda_visible_devices": "0"
+      },
+      "native_step_limit": 1500,
+      "max_steps": 40,
+      "policy_runtime": {
+        "ready": true,
+        "model": "/mnt/data/share/checkpoints/pi05-robotwin2/weights/RoboTwin-lerobot_v30-aloha_agilex-joint-0/29999",
+        "asset_id": "RoboTwin_lerobot_v30",
+        "dimension": 14,
+        "robot_info": {
+          "arm_dim": [
+            6,
+            6
+          ],
+          "ee_dim": [
+            1,
+            1
+          ]
+        },
+        "native_horizon": 50,
+        "model_internal_dimension": 32,
+        "sampler_steps": 10,
+        "action_contract": "official Aloha joint/gripper outputs, unchanged",
+        "checkpoint_step": "29999"
+      },
+      "rollout_seconds": 15.152683497872204,
+      "wall_seconds": 85.06270298897289,
+      "audit_file": "open_microwave-1001--pi05-random-sparse/result.json",
+      "event_count": 4
+    },
+    {
+      "id": "open_microwave-1001",
+      "case": {
+        "id": "open_microwave-1001",
+        "task": "open_microwave",
+        "seed": 1001,
+        "prompt": "Use the left arm to grab and pull the microwave with glossy dark gray finish.",
+        "task_config": "demo_clean"
+      },
+      "mode": "pi05-decider-sparse",
+      "success": false,
+      "status": "step_budget",
+      "steps": 40,
+      "vla_calls": 1,
+      "gate_calls": 1,
+      "gate_errors": [],
+      "vla_seconds": [
+        0.09083728794939816
+      ],
+      "gate_seconds": [
+        0.35812631505541503
+      ],
+      "reused_steps": 30,
+      "unaudited_reused_steps": 20,
+      "protocol": "robotwin2-native-joint-lockstep-v1",
+      "initial_fingerprint": "802e524bb300735aa66c2fddcb17b83395aa64949535aac0794038650c8c8217",
+      "robot_info": {
+        "arm_dim": [
+          6,
+          6
+        ],
+        "ee_dim": [
+          1,
+          1
+        ]
+      },
+      "render_device": {
+        "device": "cuda:0",
+        "pci_bus_id": "0000:05:00.0",
+        "cuda_id": 0,
+        "cuda_visible_devices": "0"
+      },
+      "native_step_limit": 1500,
+      "max_steps": 40,
+      "policy_runtime": {
+        "ready": true,
+        "model": "/mnt/data/share/checkpoints/pi05-robotwin2/weights/RoboTwin-lerobot_v30-aloha_agilex-joint-0/29999",
+        "asset_id": "RoboTwin_lerobot_v30",
+        "dimension": 14,
+        "robot_info": {
+          "arm_dim": [
+            6,
+            6
+          ],
+          "ee_dim": [
+            1,
+            1
+          ]
+        },
+        "native_horizon": 50,
+        "model_internal_dimension": 32,
+        "sampler_steps": 10,
+        "action_contract": "official Aloha joint/gripper outputs, unchanged",
+        "checkpoint_step": "29999"
+      },
+      "gate_runtime": {
+        "ready": true,
+        "model": "Mapika/decider-2b-vision",
+        "revision": "863e290863655f1d6b69324d77d09ac972d21609",
+        "code_revision": "d6fc522aed7fc392576a9b66a330409bc6c382bd",
+        "device": "cuda:0",
+        "temperature": 1.0,
+        "calibrated_for_robotics": false,
+        "inference": "one forward; two answer slots; no generated tokens"
+      },
+      "rollout_seconds": 15.428683008998632,
+      "wall_seconds": 89.39541762601584,
+      "audit_file": "open_microwave-1001--pi05-decider-sparse/result.json",
+      "event_count": 4
+    }
+  ],
+  "summary": {
+    "pi05-native": {
+      "n": 1,
+      "successes": 0,
+      "errors": 0,
+      "mean_wall_seconds": 95.51828967803158,
+      "mean_rollout_seconds": 15.492894235998392,
+      "vla_calls": 1,
+      "gate_calls": 0,
+      "gate_errors": 0
+    },
+    "pi05-decider-sparse": {
+      "n": 1,
+      "successes": 0,
+      "errors": 0,
+      "mean_wall_seconds": 89.39541762601584,
+      "mean_rollout_seconds": 15.428683008998632,
+      "vla_calls": 1,
+      "gate_calls": 1,
+      "gate_errors": 0
+    },
+    "pi05-random-sparse": {
+      "n": 1,
+      "successes": 0,
+      "errors": 0,
+      "mean_wall_seconds": 85.06270298897289,
+      "mean_rollout_seconds": 15.152683497872204,
+      "vla_calls": 1,
+      "gate_calls": 0,
+      "gate_errors": 0
+    }
+  },
+  "planned": 3,
+  "case_order": [
+    {
+      "id": "open_microwave-1001",
+      "task": "open_microwave",
+      "seed": 1001,
+      "prompt": "Use the left arm to grab and pull the microwave with glossy dark gray finish.",
+      "task_config": "demo_clean"
+    }
+  ],
+  "requested_tasks": [
+    "open_microwave"
+  ],
+  "seeds_per_task": 1,
+  "complete": true,
+  "schedule": {
+    "prefix": 10,
+    "sparse_interval": 8,
+    "continue_threshold": 0.55,
+    "evidence_threshold": 0.65,
+    "random_replan_probability": 0.2827586206896552,
+    "seed_start": 1000,
+    "random_probability_source": "41 replans / 145 sparse gate requests in frozen six-task development run"
+  },
+  "all_gate_requests_valid": true,
+  "scope": "same frozen cotrained VLA; not unseen-task training generalization or hardware edge latency"
+}

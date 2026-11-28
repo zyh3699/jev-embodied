@@ -1,0 +1,19 @@
+{
+  "selection": "official expert feasibility before any model rollout",
+  "attempts": [
+    {
+      "task": "open_microwave",
+      "seed": 7,
+      "eligible": true,
+      "prompt": "Grab the handle and open the rectangular microwave with clear glass panel."
+    }
+  ],
+  "cases": [
+    {
+      "id": "open_microwave-7",
+      "task": "open_microwave",
+      "seed": 7,
+      "prompt": "Grab the handle and open the rectangular microwave with clear glass panel."
+    }
+  ]
+}

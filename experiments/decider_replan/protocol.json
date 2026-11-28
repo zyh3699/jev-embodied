@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "experiment_id": "decider-replan-10k-20261123-v1",
+  "status": "historical_training_complete",
+  "model": "Mapika/decider-2b-vision",
+  "model_lock": "deployment/adaptive/model-lock.json",
+  "input": ["current_rgb_image", "task_text", "fixed_question", "two_options"],
+  "output": ["continue", "request_replanning"],
+  "label_semantics": "weak_visible_intervention_proxy_not_counterfactual_benefit",
+  "dataset": {"name": "ViFailback", "train": 8000, "validation": 1000, "test": 1000},
+  "training": {"epochs": 3, "world_size": 2, "batch_per_device": 2, "gradient_accumulation": 4, "effective_batch": 16, "learning_rate": 0.000005, "optimizer": "AdamW", "optimizer_steps": 1500, "compute_dtype": "bfloat16", "trainable_weights_dtype": "float32", "freeze_name_substrings": ["visual", "vision"], "lora": false, "loss": "sample_weighted_cross_entropy", "shuffle_option_order": true},
+  "notes": ["Documentation of the historical run; train.py uses CLI arguments, not this JSON.", "No robot proprioception or action sequences are supplied to the classifier.", "Checkpoint archives do not include exact optimizer-resume state.", "No closed-loop Flow Matching probe experiment is claimed here."]
+}

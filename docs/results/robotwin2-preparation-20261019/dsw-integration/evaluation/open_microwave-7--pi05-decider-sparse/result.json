@@ -1,0 +1,90 @@
+{
+  "id": "open_microwave-7",
+  "case": {
+    "id": "open_microwave-7",
+    "task": "open_microwave",
+    "seed": 7,
+    "prompt": "Grab the handle and open the rectangular microwave with clear glass panel."
+  },
+  "mode": "pi05-decider-sparse",
+  "success": false,
+  "status": "step_budget",
+  "steps": 40,
+  "vla_calls": 1,
+  "gate_calls": 1,
+  "gate_errors": [],
+  "vla_seconds": [
+    0.09244959312491119
+  ],
+  "gate_seconds": [
+    0.3521674850489944
+  ],
+  "reused_steps": 30,
+  "unaudited_reused_steps": 20,
+  "events": [
+    {
+      "step": 0,
+      "prediction_age": 0,
+      "native_horizon": 50,
+      "reason": "queue_exhausted",
+      "wall_seconds": 3.451831931946799
+    },
+    {
+      "step": 10,
+      "prediction_age": 10,
+      "answer": {
+        "probabilities": {
+          "continue": 0.622459352016449,
+          "replan": 0.3775406777858734
+        },
+        "evidence_probabilities": {
+          "sufficient": 0.6791787147521973,
+          "uncertain": 0.3208213150501251
+        },
+        "forward_seconds": 0.2991090409923345,
+        "preprocess_seconds": 0.015003298874944448,
+        "model_seconds": 0.2841069451533258,
+        "context_format": "compact-v2",
+        "input_characters": 4784,
+        "input_tokens": 4217,
+        "output_tokens": 0,
+        "model": "Mapika/decider-2b-vision",
+        "revision": "863e290863655f1d6b69324d77d09ac972d21609",
+        "code_revision": "d6fc522aed7fc392576a9b66a330409bc6c382bd",
+        "device": "cuda:0",
+        "temperature": 1.0,
+        "calibrated_for_robotics": false,
+        "inference": "one forward; two answer slots; no generated tokens",
+        "input_sha256": "2472ec1282d78d3a8e20c5ee39317c09458668706ac26ce218af4336d35288ca"
+      },
+      "reason": "gate_continue",
+      "wall_seconds": 7.510382781038061
+    },
+    {
+      "step": 20,
+      "prediction_age": 20,
+      "reason": "sparse_unreviewed_continue",
+      "wall_seconds": 11.485397201031446
+    },
+    {
+      "step": 30,
+      "prediction_age": 30,
+      "reason": "sparse_unreviewed_continue",
+      "wall_seconds": 15.42526435200125
+    }
+  ],
+  "protocol": "robotwin2-native-joint-lockstep-v1",
+  "initial_fingerprint": "c3e4ba8429a1de1a0ec5b39576b2a1d0ed5b95b185cce3720016babd5a6b6d64",
+  "robot_info": {
+    "arm_dim": [
+      6,
+      6
+    ],
+    "ee_dim": [
+      1,
+      1
+    ]
+  },
+  "rollout_seconds": 15.425269693834707,
+  "wall_seconds": 92.47593831201084
+}

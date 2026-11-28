@@ -1,0 +1,25 @@
+{
+  "speed": 8.0,
+  "fps": 12,
+  "wall_seconds": 54.36855207197368,
+  "video_sha256": "1487f0b4e543b0334264a6726df55d3baecb098124d78a748bacb0d81c2c1322",
+  "gif_sha256": "bd12221ea381aefa439b252ee3dc22ab049976242ba1b8c5c173a3f51d4403bb",
+  "gif_frames": 60,
+  "episodes": [
+    {
+      "mode": "pi05",
+      "path": "/mnt/oss/users/zyh/experiments/phase3-jev27vl-smoke-20261009-003/cream-cheese-init0--pi05/episode.json",
+      "success": true
+    },
+    {
+      "mode": "jev27vl-unified",
+      "path": "/mnt/oss/users/zyh/experiments/phase3-jev27vl-smoke-20261009-003/cream-cheese-init0--jev27vl-unified/episode.json",
+      "success": false
+    },
+    {
+      "mode": "jev27vl-system2-only",
+      "path": "/mnt/oss/users/zyh/experiments/phase3-jev27vl-smoke-20261009-003/cream-cheese-init0--jev27vl-system2-only/episode.json",
+      "success": false
+    }
+  ]
+}

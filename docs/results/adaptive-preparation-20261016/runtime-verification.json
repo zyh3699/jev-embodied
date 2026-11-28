@@ -1,0 +1,23 @@
+{
+  "ready": true,
+  "archive_bytes": 9289464149,
+  "archive_sha256": "50faa5fa4d2cea6f7e181ddf8eb26657bb1bbd132ee04411362944c0c5d89c97",
+  "members_checked": 150176,
+  "required_files": [
+    "python/cpython-3.11.16-linux-x86_64-gnu/bin/python3.11",
+    "python/cpython-3.8.20-linux-x86_64-gnu/bin/python3.8",
+    "venvs/phase2/bin/python",
+    "venvs/libero/bin/python",
+    "venvs/vlm/bin/python",
+    "openpi/.venv/bin/python",
+    "openpi/src/openpi/policies/policy_config.py",
+    "openpi/third_party/libero/libero/libero/envs/__init__.py",
+    "openpi/.venv/lib/python3.11/site-packages/wandb/__init__.py",
+    "libero-config/config.yaml",
+    "egl/10_nvidia.json",
+    "models-staging/openpi-runtime/big_vision/paligemma_tokenizer.model"
+  ],
+  "validation": "checksum, safe paths and complete gzip/tar traversal; no extraction",
+  "cold_restore_tested": false,
+  "dlc_submitted": false
+}

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="以提高任务成功率为目标的JEV与VLA执行监督：相关论文、干预机制、实验结果、训练数据与样本规模。">
+<title>JEV + VLA · 面向任务成功率的执行监督</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%232e5547'/%3E%3Cpath d='M8 9h16M8 16h12M8 23h8' stroke='%23f9f7ef' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#f7f5ee;--white:#fffef9;--ink:#273830;--muted:#687168;--line:#d8ddd3;--green:#2e5547;--soft:#e9eee3;--amber:#855c2c;--warm:#f0e8d9;--mono:"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:#152e22}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--green);outline-offset:4px}button,input,select{font:inherit}button,select{cursor:pointer}h1,h2,h3,p,figure{margin:0}h1,h2{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif}h1{font-size:clamp(31px,4.3vw,49px);line-height:1.3;letter-spacing:-.9px}h2{font-size:29px;line-height:1.4;font-weight:600}h3{font-size:17px;font-weight:600}p+p{margin-top:9px}strong{font-weight:600}main{max-width:1136px;margin:auto;padding:0 48px 45px}.topbar{position:sticky;top:0;z-index:5;background:rgba(247,245,238,.97);border-bottom:1px solid var(--line)}.topbar-inner{max-width:1136px;margin:auto;padding:14px 48px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font:600 12px/1.4 var(--mono);letter-spacing:1.3px;white-space:nowrap}.nav{display:flex;gap:22px}.nav a{font-size:12px;text-decoration:none;color:var(--muted)}.nav a:hover,.nav a[aria-current="location"]{color:var(--ink)}.print{border:0;border-left:1px solid var(--line);background:none;padding:0 0 0 20px;font-size:12px;color:var(--muted)}header{padding:60px 0 34px;border-bottom:2px solid var(--ink)}.eyebrow{display:flex;justify-content:space-between;gap:16px;font:11px/1.5 var(--mono);letter-spacing:1.2px;color:var(--muted);margin-bottom:20px}.lead{font-size:18px;max-width:780px;margin-top:18px;color:var(--muted)}.opening{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:32px}.opening div{padding-left:14px;border-left:2px solid var(--line);font-size:14px}.opening b{display:block;font-size:12px;color:var(--green);margin-bottom:5px}.opening span{color:var(--muted)}section{padding:39px 0 41px;border-bottom:1px solid var(--line)}.section-head{display:grid;grid-template-columns:45px 1fr;gap:12px;margin-bottom:20px;align-items:baseline}.index{font:13px/1.5 var(--mono);color:var(--green)}.section-sub{margin:9px 0 0;color:var(--muted);font-size:15px}.section-body{padding-left:57px}.taxonomy{border-top:1px solid var(--ink)}.tax-row{display:grid;grid-template-columns:175px 1fr 235px;gap:22px;padding:20px 0;border-bottom:1px solid var(--line)}.tax-row:last-child{border-bottom:0}.tax-row h3{font-size:16px}.tax-row p{font-size:14px;color:var(--muted);line-height:1.75}.tax-question{margin-top:5px}.paper-links{font-size:14px;line-height:1.95}.paper-links a{white-space:normal}.paper-links .sep{color:#afb8ab;margin:0 6px}.relationship{border-left:1px solid var(--line);padding-left:18px}.callout{padding:17px 20px;margin-top:20px;border-left:3px solid var(--green);background:var(--soft);font-size:15px}.callout.warm{border-color:var(--amber);background:var(--warm)}.callout p{color:var(--muted);font-size:14px;margin-top:5px}details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;list-style:none;font-size:13px;color:var(--green);display:flex;justify-content:space-between;align-items:center;gap:16px}summary::-webkit-details-marker{display:none}summary::after{content:"＋";font:16px var(--mono)}details[open]>summary::after{content:"−"}.detail-content{padding-top:16px}.paper-list{display:grid;grid-template-columns:1fr 1fr;gap:20px 30px}.paper-item p{font-size:13px;color:var(--muted);margin-top:4px}.paper-item a{font-size:14px}.paper-item span{font-size:11px;color:var(--muted);margin-left:7px}.flow{display:grid;grid-template-columns:1fr 30px 1.35fr 30px 1fr 30px .85fr;align-items:stretch;margin:23px 0 8px}.node{padding:19px 16px;border:1px solid var(--line);background:var(--white)}.node.em{background:var(--soft);border-color:#b9c8b4}.node h3{font-size:16px}.node p{font-size:13px;color:var(--muted);line-height:1.8;margin-top:8px}.arrow{display:grid;place-items:center;color:var(--green);font-size:22px}.loop{color:var(--green);font-size:12px;text-align:right}.two-cols{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:22px}.contribution{padding-top:14px;border-top:1px solid var(--ink)}.contribution .label{font:11px/1.5 var(--mono);color:var(--green);letter-spacing:.6px;margin-bottom:7px}.contribution p{font-size:14px;color:var(--muted);margin-top:8px}.plain-list{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:14px}.plain-list li{margin:6px 0}.note{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.8}.pill{display:inline-block;font:11px/1.6 "PingFang SC",sans-serif;padding:2px 7px;background:var(--soft);color:var(--green);vertical-align:middle;margin-left:10px}.result-strip{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 13px;border-block:1px solid var(--line)}.result-strip>div{padding:15px 14px;border-right:1px solid var(--line)}.result-strip>div:first-child{padding-left:0}.result-strip>div:last-child{border-right:0}.result-strip b{display:block;font:28px/1.3 var(--mono);font-weight:500}.result-strip span{font-size:12px;color:var(--muted)}.subheading{font-size:15px;font-weight:600;margin-top:26px}.table-wrap{overflow-x:auto;margin-top:15px}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}th{font-size:12px;font-weight:400;color:var(--muted);padding:9px 11px;border-bottom:1px solid var(--ink)}td{padding:10px 11px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{padding-left:0}.numeric{text-align:right;white-space:nowrap}.highlight td{background:var(--soft)}.highlight td:first-child{padding-left:11px}.total-row td{border-top:1px solid var(--ink);font-weight:600}.diagnostics{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:24px}.diagnostics article{border-top:2px solid #b5c3af;padding-top:13px}.diagnostics h3{font-size:15px}.diagnostics b{display:block;font:25px/1.4 var(--mono);font-weight:500;margin:8px 0 5px}.diagnostics p{font-size:13px;color:var(--muted)}.training-stages{counter-reset:stage}.stage{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:17px 0;border-bottom:1px solid var(--line)}.stage:before{counter-increment:stage;content:counter(stage,decimal-leading-zero);font:13px var(--mono);color:var(--green);padding-top:5px}.stage h3{font-size:16px}.stage p{font-size:14px;color:var(--muted);margin-top:6px}.stage:last-child{border-bottom:0}.branch-example{display:grid;grid-template-columns:1fr 1.5fr;gap:24px;background:var(--white);border:1px solid var(--line);padding:20px;margin-top:20px}.branch-example h3{font-size:15px}.branch-example p{font-size:13px;color:var(--muted);margin-top:7px}.branch-lines{font-size:13px}.branch-line{display:grid;grid-template-columns:105px 1fr;gap:12px;padding:5px 0}.branch-line span{color:var(--muted)}.data-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:21px}.data-rules h3{font-size:14px}.data-rules p{font-size:13px;color:var(--muted);margin-top:5px}pre{background:#24372e;color:#e7ebdf;font:12px/1.8 var(--mono);padding:20px;overflow-x:auto;margin:10px 0 0;tab-size:2}code{font-family:var(--mono);font-size:.88em;overflow-wrap:anywhere}.api-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:20px}.api{padding:18px 0;border-block:1px solid var(--line)}.api h3{font-size:16px}.api p{font-size:14px;color:var(--muted);margin-top:7px}.api .endpoint{display:block;margin-top:13px;font-size:11px;color:var(--green);line-height:1.7;overflow-wrap:anywhere}.budget-card{margin-top:25px;background:var(--white);border:1px solid var(--line);padding:24px}.budget-header{display:flex;align-items:center;justify-content:space-between;gap:20px}.control{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted)}select,input{color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:2px;padding:5px 10px;font-size:14px}input{width:78px}.cost-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:20px}.cost-grid .price{font:34px/1.35 var(--mono);color:var(--green);display:block}.cost-grid .cost-title{font-size:13px;color:var(--muted)}.budget-rule{font-size:13px;color:var(--muted);margin-top:15px}.gpu-box{margin-top:23px;padding-top:22px;border-top:1px solid var(--line);display:grid;grid-template-columns:1.2fr 1fr;gap:30px}.gpu-box p{font-size:13px;color:var(--muted);margin-top:8px}.gpu-box strong{color:var(--ink)}.gpu-value{font:25px/1.5 var(--mono);margin-top:12px}.small-table{font-size:12px}.small-table td{padding:8px}.source-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 28px;font-size:12px}.source-grid p{font-size:12px;color:var(--muted)}footer{padding-top:24px;display:flex;justify-content:space-between;gap:25px;color:var(--muted);font-size:11px}.footer-right{text-align:right}.section-head h2:target{scroll-margin-top:80px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:950px){main{padding-inline:30px}.topbar-inner{padding-inline:30px}.section-body{padding-left:0}.tax-row{grid-template-columns:150px 1fr 200px;gap:17px}.flow{grid-template-columns:1fr 22px 1.25fr 22px 1fr 22px .8fr}.node{padding:14px 12px}.nav{gap:15px}}
+@media(max-width:700px){body{font-size:15px}main{padding:0 20px 30px}.topbar-inner{padding:12px 20px;flex-wrap:wrap;gap:8px}.brand{font-size:11px}.nav{order:3;width:100%;justify-content:space-between;gap:8px}.print{font-size:11px}header{padding-top:33px}.eyebrow{font-size:10px;letter-spacing:.4px}.lead{font-size:16px}.opening{gap:18px;margin-top:21px}.opening div{font-size:13px}section{padding:29px 0}.section-head{grid-template-columns:30px 1fr;gap:8px}h2{font-size:25px}.tax-row{grid-template-columns:1fr;gap:9px;padding:17px 0}.tax-row h3{font-size:17px}.tax-question{display:inline;margin-left:0}.relationship{border-left:2px solid var(--line);padding-left:12px}.paper-links{font-size:13px}.two-cols,.paper-list,.api-grid{grid-template-columns:1fr;gap:19px}.flow{display:grid;grid-template-columns:1fr 24px 1fr}.flow>.arrow:nth-child(4){display:none}.flow>.node:nth-child(5){grid-column:1}.flow>.node:nth-child(n+5),.flow>.arrow:nth-child(6){margin-top:12px}.loop{font-size:11px}.diagnostics{gap:16px}.diagnostics b{font-size:22px}.diagnostics h3{font-size:14px}.result-strip{grid-template-columns:1fr 1fr}.result-strip>div:nth-child(2){border-right:0}.result-strip>div:nth-child(3){padding-left:0}.result-strip>div:nth-child(-n+2){border-bottom:1px solid var(--line)}table{min-width:590px}.budget-card{padding:18px}.budget-header{align-items:flex-start;flex-direction:column;gap:12px}.cost-grid .price{font-size:28px}.gpu-box,.branch-example{grid-template-columns:1fr;gap:18px}.data-rules{grid-template-columns:1fr;gap:14px}.source-grid{grid-template-columns:1fr}footer{flex-direction:column;gap:9px}.footer-right{text-align:left}html{scroll-padding-top:108px}}
+@media(max-width:420px){.opening{grid-template-columns:1fr;gap:14px}.diagnostics{grid-template-columns:1fr;gap:17px}.diagnostics article{display:grid;grid-template-columns:1fr 1fr;gap:6px}.diagnostics b{margin:0;text-align:right}.diagnostics p{grid-column:1/-1}.flow{grid-template-columns:1fr}.flow>.arrow{transform:rotate(90deg);height:26px}.flow>.arrow:nth-child(4){display:grid}.flow>.node:nth-child(n+5),.flow>.arrow:nth-child(6){margin-top:0}.loop{text-align:left}.cost-grid{gap:12px}.cost-grid .price{font-size:25px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{@page{size:A4;margin:16mm}body{background:white;font-size:10px;line-height:1.6;print-color-adjust:exact;-webkit-print-color-adjust:exact}.topbar{display:none}main{padding:0;max-width:none}header{padding-top:0;padding-bottom:20px}h1{font-size:30px}h2{font-size:20px}h3{font-size:12px}.eyebrow{margin-bottom:12px}.lead{font-size:12px}.opening{margin-top:15px}.opening div{font-size:10px}section{padding:24px 0}.section-head{grid-template-columns:28px 1fr;gap:8px;margin-bottom:12px}.section-body{padding-left:0}.section-sub,.callout,.tax-row p,.paper-links,.contribution p,.stage p,.api p{font-size:10px}.tax-row{grid-template-columns:140px 1fr 170px;gap:15px;padding:12px 0}.tax-row h3,.node h3,.contribution h3,.stage h3,.api h3{font-size:12px}.node p,.diagnostics p,.note,.budget-rule,.gpu-box p,.data-rules p{font-size:9px}.flow,.two-cols,.diagnostics,.result-strip,.stage,.tax-row,.budget-card,.branch-example{break-inside:avoid}.flow{grid-template-columns:1fr 18px 1.3fr 18px 1fr 18px .8fr}.flow>.arrow:nth-child(4){display:grid}.flow>.node:nth-child(5){grid-column:auto}.flow>.node:nth-child(n+5),.flow>.arrow:nth-child(6){margin-top:0}.node{padding:12px}.result-strip b{font-size:22px}table{font-size:10px;min-width:0}td,th{padding:7px}.diagnostics b{font-size:21px}.diagnostics h3{font-size:11px}.paper-list{gap:12px}.table-wrap{overflow:visible}summary{font-size:10px}details:not([open]){display:none}.budget-card{padding:16px}.cost-grid .price{font-size:24px}.gpu-value{font-size:19px}select,input{border:0;background:none;padding:0;font-size:10px}.print-only{display:block}h2,h3{break-after:avoid}a{color:inherit}.api-grid{gap:20px}.source-grid,footer{font-size:9px}}
+.advantages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0 0 27px}.advantage{border-top:2px solid var(--green);padding-top:13px}.advantage .label{font-size:11px;letter-spacing:.6px;color:var(--green);margin-bottom:5px}.advantage h3{font-size:17px}.advantage p{font-size:14px;line-height:1.85;color:var(--muted);margin-top:9px}.advantage a{color:inherit}.label-table{min-width:0;table-layout:fixed}.label-table th:first-child,.label-table td:first-child{width:30%;padding-right:14px}
+@media(max-width:700px){.advantages{grid-template-columns:1fr;gap:19px;margin-bottom:23px}.advantage{padding-top:11px}.advantage p{margin-top:6px}}
+@media print{.advantages{gap:18px;break-inside:avoid;margin-bottom:17px}.advantage .label{font-size:8px}.advantage h3{font-size:12px}.advantage p{font-size:10px}}
+.decision-diagram{margin-top:20px;padding:20px;border:1px solid var(--line);background:var(--white);scroll-margin-top:82px}.decision-diagram>figcaption{font-size:15px;font-weight:600;margin-bottom:16px}.decision-pipeline{display:grid;grid-template-columns:minmax(0,1.1fr)28px minmax(0,.85fr)28px minmax(0,1.55fr);align-items:center}.decision-inputs{display:grid;gap:10px}.decision-box{padding:13px 15px;background:var(--paper);border:1px solid var(--line)}.decision-box.prompt{border-left:3px solid var(--green)}.decision-box.scorer{background:var(--soft);padding-block:23px}.decision-diagram h4{margin:0;font-size:14px;font-weight:600;line-height:1.6}.decision-box p{margin-top:5px;font-size:12px;line-height:1.8;color:var(--muted)}.decision-arrow{display:grid;place-items:center;font-size:21px;color:var(--green)}.decision-rules{padding-left:15px;border-left:1px solid var(--line)}.decision-rules>h4{margin-bottom:3px}.decision-rule{padding:8px 0;border-bottom:1px solid var(--line)}.decision-rule:last-child{border-bottom:0;padding-bottom:0}.decision-rule strong{display:block;font-size:13px}.decision-rule span{display:block;font-size:12px;line-height:1.8;color:var(--muted)}.decision-return{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:17px;padding-top:11px;border-top:1px solid var(--line);font-size:12px;color:var(--green)}
+@media(max-width:700px){.decision-diagram{padding:16px;scroll-margin-top:108px}.decision-pipeline{grid-template-columns:minmax(0,1fr)}.decision-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}.decision-box{padding:11px}.decision-box.scorer{padding:13px}.decision-arrow{height:29px;transform:rotate(90deg)}.decision-rules{padding-left:0;border-left:0}.decision-return{gap:4px}.decision-return span{width:100%}}
+@media print{.decision-diagram{padding:13px;break-inside:avoid}.decision-diagram>figcaption{font-size:12px;margin-bottom:11px}.decision-pipeline{grid-template-columns:minmax(0,1.1fr)20px minmax(0,.85fr)20px minmax(0,1.55fr)}.decision-inputs{grid-template-columns:1fr}.decision-diagram h4{font-size:10px}.decision-box{padding:9px}.decision-box.scorer{padding-block:14px}.decision-box p,.decision-rule span,.decision-return{font-size:9px}.decision-rule strong{font-size:10px}.decision-arrow{transform:none;height:auto;font-size:16px}.decision-rules{padding-left:12px;border-left:1px solid var(--line)}.decision-return span{width:auto}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><a class="brand" href="#top" aria-label="返回顶部">JEV / VLA</a><nav class="nav" aria-label="页面章节"><a href="#papers">论文</a><a href="#proposal">设想</a><a href="#results">结果</a><a href="#data">数据</a><a href="#budget">样本规模</a></nav><button class="print" type="button" id="printPage">打印 / PDF</button></div></div>
+<main id="top">
+<header>
+  <div class="eyebrow"><span>ROBOT LEARNING · RESEARCH BRIEF</span><span>2026.11.10</span></div>
+  <h1>JEV + VLA<br>面向成功率的执行监督</h1>
+  <p class="lead">VLA 负责生成动作，JEV 学习在执行偏离时及时干预，帮助机器人完成更多复杂任务。</p>
+  <div class="opening"><div><b>研究目标</b><span>在可接受的额外开销下，提高复杂任务与未见场景的成功率；泛化能力是核心验证要求。</span></div><div><b>当前判断</b><span>重规划有价值；现成 JEV 尚未表现出稳定的增量收益，需要用实际干预结果训练。</span></div></div>
+</header>
+
+<section id="papers" aria-labelledby="papers-title">
+  <div class="section-head"><span class="index">01</span><div><h2 id="papers-title">相关论文分为五类</h2><p class="section-sub">按主要解决的问题归类。重点关注执行监控、重规划与恢复；计算分配作为辅助研究方向。</p></div></div>
+  <div class="section-body">
+    <div class="taxonomy">
+      <article class="tax-row"><div><h3>选择执行长度</h3><p class="tax-question">一段动作先执行多少步？</p></div><div class="paper-links"><a href="https://arxiv.org/abs/2608.03483" target="_blank" rel="noopener">BCP</a><span class="sep">/</span><a href="https://arxiv.org/abs/2604.04161" target="_blank" rel="noopener">AAC</a><br><a href="https://arxiv.org/abs/2609.00908" target="_blank" rel="noopener">Knowing When to Stop</a><span class="sep">/</span><a href="https://arxiv.org/abs/2609.20776" target="_blank" rel="noopener">GeoAAC</a></div><p class="relationship">根据学习到的策略或内部可靠性信号，选择动作前缀，再调用 VLA。</p></article>
+      <article class="tax-row"><div><h3>分配生成计算</h3><p class="tax-question">生成新动作花多少计算？</p></div><div class="paper-links"><a href="https://arxiv.org/abs/2606.31132" target="_blank" rel="noopener">ELASTIC</a><span class="sep">/</span><a href="https://arxiv.org/abs/2610.25043" target="_blank" rel="noopener">VLA-Rolling</a></div><p class="relationship">调整求解计算与候选数量，或复用旧动作尾部，减少重新生成成本。</p></article>
+      <article class="tax-row"><div><h3>改造执行方式</h3><p class="tax-question">如何一边执行一边更新？</p></div><div class="paper-links"><a href="https://arxiv.org/abs/2506.07339" target="_blank" rel="noopener">RTC</a><span class="sep">/</span><a href="https://proceedings.mlr.press/v306/jing26f.html" target="_blank" rel="noopener">MoH</a><br><a href="https://arxiv.org/abs/2601.20130" target="_blank" rel="noopener">REMAC</a><span class="sep">/</span><a href="https://arxiv.org/abs/2609.21022" target="_blank" rel="noopener">VLA-Feedback</a></div><p class="relationship">通过异步衔接、多时间尺度或反馈修正，提高动作响应能力。</p></article>
+      <article class="tax-row"><div><h3>监控、纠正与恢复</h3><p class="tax-question">看到偏差后如何干预？</p></div><div class="paper-links"><a href="https://arxiv.org/abs/2607.01804" target="_blank" rel="noopener">VLA-Corrector</a><span class="sep">/</span><a href="https://arxiv.org/abs/2307.00329" target="_blank" rel="noopener">DoReMi</a><br><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Zhao_FLARE_A_Failure-Aware_Framework_for_Autonomous_Correction_and_Recovery_in_CVPR_2026_paper.html" target="_blank" rel="noopener">FLARE</a><span class="sep">/</span><a href="https://arxiv.org/abs/2510.01642" target="_blank" rel="noopener">FailSafe</a></div><p class="relationship">用新视觉证据发现异常，中断旧动作、纠正采样或执行恢复动作。</p></article>
+      <article class="tax-row"><div><h3>失败检测与评价</h3><p class="tax-question">判断正确，能否真的修好？</p></div><div class="paper-links"><a href="https://vla-safe.github.io/" target="_blank" rel="noopener">SAFE</a><span class="sep">/</span><a href="https://proceedings.mlr.press/v306/yan26r.html" target="_blank" rel="noopener">VLA-FixBench</a></div><p class="relationship">学习与校准失败分数，并检验诊断是否带来真实的闭环恢复收益。</p></article>
+    </div>
+    <div class="callout"><strong>研究空间：学习何时干预能挽救失败，同时避免打断本可成功的动作。</strong><p>BCP、VLA-Corrector、FailSafe 等已有重规划或恢复机制。我们的价值需要体现为未见场景中的成功率提升，并通过固定重规划等对照检验。</p></div>
+    <details><summary>核心论文具体做了什么</summary><div class="detail-content paper-list">
+      <div class="paper-item"><a href="https://arxiv.org/abs/2608.03483">BCP</a><span>2026 · 预印本</span><p>冻结 VLA，用任务奖励与调用成本训练执行前缀选择器。直接对应“何时重规划”，通常在生成后确定前缀。</p></div>
+      <div class="paper-item"><a href="https://arxiv.org/abs/2607.01804">VLA-Corrector</a><span>NeurIPS 2026 已接收</span><p>比较预测视觉变化与新观察，偏差持续时截断动作，并引导纠正采样。与执行中的 JEV 监控最接近。</p></div>
+      <div class="paper-item"><a href="https://arxiv.org/abs/2606.31132">ELASTIC</a><span>2026 · 预印本</span><p>在去噪过程中学习调整积分步长和并行候选数。其预算分配粒度比调用前选择 5/10 轮更细。</p></div>
+      <div class="paper-item"><a href="https://arxiv.org/abs/2610.25043">VLA-Rolling</a><span>2026 · 预印本</span><p>将未执行动作尾部作为再生成基础，按可信度决定加噪和去噪计算；同时复用过去的计算。</p></div>
+      <div class="paper-item"><a href="https://arxiv.org/abs/2604.04161">AAC</a><span>CVPR 2026</span><p>采样多条动作，用动作不确定性选择执行前缀。它是检验语义判断是否必要的重要对照。</p></div>
+      <div class="paper-item"><a href="https://arxiv.org/abs/2506.07339">RTC</a><span>NeurIPS 2025</span><p>执行旧动作时提前生成新动作，并固定必执行前缀以保持衔接。它主要隐藏等待时间。</p></div>
+      <div class="paper-item"><a href="https://vla-safe.github.io/">SAFE</a><span>NeurIPS 2025</span><p>从 VLA 内部特征训练失败探测器，校准告警阈值。失败风险与“重新规划能改善多少”是不同标签。</p></div>
+      <div class="paper-item"><a href="https://proceedings.mlr.press/v306/yan26r.html">VLA-FixBench</a><span>ICML 2026</span><p>将诊断、回滚与纠正放进真实执行闭环。提醒我们：解释合理和干预有效应分别评价。</p></div>
+    </div></details>
+  </div>
+</section>
+
+<section id="proposal" aria-labelledby="proposal-title">
+  <div class="section-head"><span class="index">02</span><div><h2 id="proposal-title">JEV 的特性与预期优势</h2><p class="section-sub">发挥判别式决策与独立接口的特点，训练更准确的执行监督，提升复杂任务的成功率。</p></div></div>
+  <div class="section-body">
+    <div class="advantages">
+      <article class="advantage"><div class="label">决策方式 · 对比 <a href="https://arxiv.org/html/2608.26645v1" target="_blank" rel="noopener">FLARE</a></div><h3>快速判别</h3><p>FLARE 使用 MLLM 提示式视觉监控。JEV 一次前向直接读取<a href="https://github.com/Mapika/decider/blob/d6fc522aed7fc392576a9b66a330409bc6c382bd/decider/vision/model.py" target="_blank" rel="noopener">候选分数</a>，省去判定文本的生成与解析，具有降低输出开销的潜力。</p></article>
+      <article class="advantage"><div class="label">训练目标 · 对比 <a href="https://vla-safe.github.io/" target="_blank" rel="noopener">SAFE</a></div><h3>更准确地选择干预</h3><p>SAFE 预测执行的失败风险。我们用同状态下继续与重规划的配对结果训练 JEV，学习“现在重规划，是否比继续更容易成功”。</p></article>
+      <article class="advantage"><div class="label">接入方式</div><h3>即插式接入</h3><p>通过统一的图像、状态与动作历史接口接入，保持 VLA 不变。相比依赖内部特征的 BCP、SAFE，降低对具体模型结构的依赖。</p></article>
+    </div>
+    <figure aria-label="JEV根据观察决定继续或调用VLA及下次检查时间，求解轮数为辅助研究项，机器人执行并回传观察">
+      <div class="flow"><div class="node"><h3>观察与执行记录</h3><p>当前与历史图像<br>机器人状态<br>剩余动作、实测变化</p></div><div class="arrow" aria-hidden="true">→</div><div class="node em"><h3>训练后的 JEV</h3><p>核心：继续 / 重规划<br>核心：下次检查时间<br>辅助：VLA 求解轮数</p></div><div class="arrow" aria-hidden="true">→</div><div class="node"><h3>冻结的 VLA</h3><p>需要时生成新动作<br>否则继续现有动作<br>预测长度保持 50 步</p></div><div class="arrow" aria-hidden="true">→</div><div class="node"><h3>机器人执行</h3><p>执行动作<br>获得新的观察<br>进入下一次判断</p></div></div>
+      <figcaption class="loop">执行反馈 ↶ 下一次检查　·　动作队列耗尽时自动调用 VLA</figcaption>
+    </figure>
+    <div class="two-cols">
+      <article class="contribution"><div class="label">贡献设想 A · 执行监督机制</div><h3>统一检查、重规划与计算决策</h3><p>关键阶段及时检查，发现有效干预机会后重规划，并分配合适的生成计算。贡献需要体现在这种协同带来的效果上。</p></article>
+      <article class="contribution"><div class="label">贡献设想 B · 具身决策模型</div><h3>训练面向任务成功的 JEV</h3><p>以同状态下不同干预的实际结果为标签，学习可迁移的执行判断。模型贡献的核心是<strong>决策能力及其泛化</strong>。</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="results" aria-labelledby="results-title">
+  <div class="section-head"><span class="index">03</span><div><h2 id="results-title">目前实验结果</h2><p class="section-sub">历史实验展示重规划的作用；最新实验比较检查时机与计算预算的不同设置。</p></div></div>
+  <div class="section-body">
+    <h3>已有两轮实验：50 任务 × 10 场景</h3>
+    <div class="result-strip"><div><b>71.0%</b><span>原生 π0.5 · 355/500</span></div><div><b>72.2%</b><span>随机重规划 · 361/500</span></div><div><b>75.4%</b><span>JEV + VLA · 377/500</span></div><div><b>76.2%</b><span>同检查点直接重规划 · 381/500</span></div></div>
+    <p class="note">直接重规划组回放此前 JEV 的检查时刻。两轮结果支持“更新动作有价值”，尚未证明 JEV 判断优于直接重规划。</p>
+    <h3 class="subheading">最新三决策实验：8 任务 × 5 新场景 × 8 方案</h3>
+    <div class="table-wrap"><table aria-label="最新320次三决策实验结果"><thead><tr><th scope="col">方案</th><th scope="col" class="numeric">成功 / 40</th><th scope="col" class="numeric">成功率</th><th scope="col" class="numeric">总执行 / 分钟</th></tr></thead><tbody>
+      <tr><td>原生 π0.5，求解 10 轮</td><td class="numeric">20</td><td class="numeric">50.0%</td><td class="numeric">121.39</td></tr>
+      <tr><td>每 40 步直接重规划，求解 10 轮</td><td class="numeric">17</td><td class="numeric">42.5%</td><td class="numeric">135.83</td></tr>
+      <tr><td>每 40 步 JEV 判断是否重规划</td><td class="numeric">20</td><td class="numeric">50.0%</td><td class="numeric">123.85</td></tr>
+      <tr><td>每 10 步 JEV 判断是否重规划</td><td class="numeric">20</td><td class="numeric">50.0%</td><td class="numeric">131.61</td></tr>
+      <tr><td>JEV 决定重规划与下次检查时间</td><td class="numeric">20</td><td class="numeric">50.0%</td><td class="numeric">123.91</td></tr>
+      <tr class="highlight"><td>每 40 步直接重规划，求解 5 轮</td><td class="numeric">23</td><td class="numeric"><strong>57.5%</strong></td><td class="numeric">125.07</td></tr>
+      <tr class="highlight"><td>每 40 步重规划，JEV 选择求解轮数</td><td class="numeric">23</td><td class="numeric"><strong>57.5%</strong></td><td class="numeric">127.54</td></tr>
+      <tr><td>JEV 同时决定三项</td><td class="numeric">17</td><td class="numeric">42.5%</td><td class="numeric">128.56</td></tr>
+    </tbody></table></div>
+    <div class="callout"><strong>提示词与提问方式的影响</strong><p>旧版强调“证据不足时重规划”；本轮加入计算成本权衡，并扩展为多项判断，输出更偏向继续执行。提示词可能改变模型的决策倾向，具体影响需通过相同输入下的对照确认。</p></div>
+    <figure class="decision-diagram" id="decision-flow" aria-labelledby="decision-flow-title">
+      <figcaption id="decision-flow-title">JEV 决策流程 · 本轮实验</figcaption>
+      <div class="decision-pipeline">
+        <div class="decision-inputs">
+          <div class="decision-box"><h4>观察与执行状态</h4><p>前后图像、机器人状态<br>已执行动作与剩余动作</p></div>
+          <div class="decision-box prompt"><h4>提示词与候选</h4><p>任务目标、判断要求<br>每个问题的可选项</p></div>
+        </div>
+        <span class="decision-arrow" aria-hidden="true">→</span>
+        <div class="decision-box scorer"><h4>JEV 一次前向</h4><p>给每组选项打分<br>输出证据充分性分数</p></div>
+        <span class="decision-arrow" aria-hidden="true">→</span>
+        <div class="decision-rules"><h4>执行器按规则选择</h4>
+          <div class="decision-rule"><strong>继续 / 重规划</strong><span>继续分数 ≥ 0.55 且证据充分分数 ≥ 0.65：继续；否则重规划。</span></div>
+          <div class="decision-rule"><strong>下次 JEV 检查</strong><span>10 / 40 个执行步：取分数较高项。</span></div>
+          <div class="decision-rule"><strong>VLA 内部求解</strong><span>5 / 10 轮：取分数较高项。</span></div>
+        </div>
+      </div>
+      <div class="decision-return"><span>执行后更新观察 ↶</span><span>按实验组采用输出 · 队列为空时自动调用 VLA</span></div>
+    </figure>
+  </div>
+</section>
+
+<section id="data" aria-labelledby="data-title">
+  <div class="section-head"><span class="index">04</span><div><h2 id="data-title">训练 JEV：数据准备流程</h2><p class="section-sub">用仿真中的实际执行结果制作监督数据，VLA 权重保持冻结。</p></div></div>
+  <div class="section-body">
+    <div class="training-stages">
+      <article class="stage"><div><h3>收集成功与失败轨迹</h3><p>用固定 VLA 运行多种任务与场景，记录图像、任务指令、机器人状态和动作。任务与场景预先划分为训练、验证和测试三组。</p></div></article>
+      <article class="stage"><div><h3>从完整轨迹筛出关键片段</h3><p>先用轨迹信号粗筛，再由 Qwen 定位接触、滑落、停滞等片段的时间范围，同时保留正常片段作对照。通过经过校验的快照或重放恢复对应状态，让不同选择从同一现场出发。</p></div></article>
+      <article class="stage"><div><h3>从同一状态比较不同决策</h3><p>测试“继续 / 重规划、下次 JEV 检查间隔、VLA 求解轮数”的多组完整方案。在其余条件一致时重复运行至任务结束，记录成功与否及耗时。</p></div></article>
+      <article class="stage"><div><h3>根据执行结果生成标签</h3><p>优先选择成功率更高的方案，表现接近时再比较耗时。标签保留实际测试过的整组决策，差异不明确的样本标为等价或暂不使用。</p></div></article>
+      <article class="stage"><div><h3>整理成 JEV 训练样本</h3><p>输入是决策时刻的图像、任务、状态、动作记录与候选方案；将同一优选方案转为 JEV 的三项选择标签。同一轨迹及其分支留在同一集合，测试集只用于最终评估。</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="budget" aria-labelledby="budget-title">
+  <div class="section-head"><span class="index">05</span><div><h2 id="budget-title">2B Decider：训练数据规模</h2><p class="section-sub">在现有权重上继续微调，按去重后的决策片段规划样本量。</p></div></div>
+  <div class="section-body">
+    <h3>Qwen 本地筛片，Gemini 按需复核</h3>
+    <p class="section-sub">本地 <a href="https://huggingface.co/Qwen/Qwen3.5-27B" target="_blank" rel="noopener">Qwen3.5-27B</a> 负责筛片和初标，质量先通过人工抽检确认；Gemini API 仅作为难例复核备选。最终决策标签由仿真对照确定。</p>
+    <div class="table-wrap"><table class="label-table" aria-label="Decider训练样本规模建议"><thead><tr><th>阶段</th><th>训练样本目标</th></tr></thead><tbody>
+      <tr><td>首轮试训</td><td>约 2,000 个有效决策片段</td></tr>
+      <tr><td>正式起步</td><td>约 10,000 个有效决策片段</td></tr>
+      <tr><td>按效果扩展</td><td>约 20,000 个有效决策片段</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<footer><span>JEV + VLA · 研究汇报 · 2026.11.10</span><span class="footer-right">单文件 / 样式与交互已内嵌 / 离线可阅读，外部链接需联网</span></footer>
+</main>
+<script>
+(() => {
+  document.getElementById('printPage').addEventListener('click',()=>window.print());
+  if ('IntersectionObserver' in window) {
+    const links = [...document.querySelectorAll('.nav a')];
+    const visible = new Map();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e=>visible.set(e.target.id,e.isIntersecting));
+      const first = links.find(a=>visible.get(a.hash.slice(1)));
+      links.forEach(a=>a===first?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+    }, {rootMargin:'-15% 0px -55% 0px'});
+    links.forEach(a=>observer.observe(document.querySelector(a.hash)));
+  }
+})();
+</script>
+</body>
+</html>

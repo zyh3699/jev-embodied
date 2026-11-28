@@ -1,0 +1,50 @@
+{
+  "checkpoint_extracted": true,
+  "model_path": "/mnt/data/share/checkpoints/pi05-robotwin2/weights/RoboTwin-lerobot_v30-aloha_agilex-joint-0/29999",
+  "checkpoint_step": "29999",
+  "archive_sha256": "957b07d4319746c70ed5173c2b0ae11b96872410d139931de603d9b4c974ee1c",
+  "files": [
+    "RoboTwin-lerobot_v30-aloha_agilex-joint-0/29999/params/_METADATA",
+    "RoboTwin-lerobot_v30-aloha_agilex-joint-0/29999/params/_sharding",
+    "RoboTwin-lerobot_v30-aloha_agilex-joint-0/29999/params/array_metadatas/process_0",
+    "RoboTwin-lerobot_v30-aloha_agilex-joint-0/29999/params/d/dd4bd6fc33af136ac0e8033b02913f4f",
+    "RoboTwin-lerobot_v30-aloha_agilex-joint-0/29999/params/manifest.ocdbt",
+    "RoboTwin-lerobot_v30-aloha_agilex-joint-0/29999/params/ocdbt.process_0/d/0b9aff54ce8f0b079bce8422439bad17",
+    "RoboTwin-lerobot_v30-aloha_agilex-joint-0/29999/params/ocdbt.process_0/d/24a689e8014137ed616695e1718aaeba",
+    "RoboTwin-lerobot_v30-aloha_agilex-joint-0/29999/params/ocdbt.process_0/d/39077965b0ebbbb81cff233fb4e9088d",
+    "RoboTwin-lerobot_v30-aloha_agilex-joint-0/29999/params/ocdbt.process_0/d/69fff7ec410f9729747b17fb7905a1a3",
+    "RoboTwin-lerobot_v30-aloha_agilex-joint-0/29999/params/ocdbt.process_0/d/6f61e01b99e1d2a44c33b5ccfec047b3",
+    "RoboTwin-lerobot_v30-aloha_agilex-joint-0/29999/params/ocdbt.process_0/d/7237136f82db85abd3a9d95569db0643",
+    "RoboTwin-lerobot_v30-aloha_agilex-joint-0/29999/params/ocdbt.process_0/d/9d4e6fed4b079fed9a452a294778a9de",
+    "RoboTwin-lerobot_v30-aloha_agilex-joint-0/29999/params/ocdbt.process_0/d/a422908840a730a6e61462ff420f5c3d",
+    "RoboTwin-lerobot_v30-aloha_agilex-joint-0/29999/params/ocdbt.process_0/d/de559adc786f65d4dd3d72fb32c4615f",
+    "RoboTwin-lerobot_v30-aloha_agilex-joint-0/29999/params/ocdbt.process_0/d/e6822a9b9b1436ae3176a860c8fc0236",
+    "RoboTwin-lerobot_v30-aloha_agilex-joint-0/29999/params/ocdbt.process_0/manifest.ocdbt",
+    "RoboTwin-lerobot_v30-aloha_agilex-joint-0/29999/assets/RoboTwin_lerobot_v30/norm_stats.json"
+  ],
+  "uncompressed_inference_bytes": 12441049445,
+  "normalization": [
+    {
+      "path": "/mnt/data/share/checkpoints/pi05-robotwin2/weights/RoboTwin-lerobot_v30-aloha_agilex-joint-0/29999/assets/RoboTwin_lerobot_v30/norm_stats.json",
+      "asset_id": "RoboTwin_lerobot_v30",
+      "shapes": {
+        "state": {
+          "mean": 14,
+          "std": 14,
+          "q01": 14,
+          "q99": 14
+        },
+        "actions": {
+          "mean": 14,
+          "std": 14,
+          "q01": 14,
+          "q99": 14
+        }
+      }
+    }
+  ],
+  "optimizer_extracted": false,
+  "model_loaded": false,
+  "runtime_ready": false,
+  "experiment_executed": false
+}

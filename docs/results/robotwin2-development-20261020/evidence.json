@@ -1,0 +1,332 @@
+{
+  "schema": "robotwin2-presentation-v1",
+  "job": "development-20261019T082022-1727da",
+  "source": "/mnt/oss/users/zyh/experiments/robotwin2-adaptive-v1/development-20261019T082022-1727da",
+  "archive": {
+    "sha256": "e10b2885df262fcde4d72875f5af2e958bdb299497ee0319bfc91e9983c551de",
+    "bytes": 431205686,
+    "debug_existing_base": false,
+    "profile": "development",
+    "exit_status": 0,
+    "job_wall_seconds": 38144.636229439,
+    "local_output": "/tmp/robotwin2-job-bbzd_6mw/output",
+    "scope": "DLC task"
+  },
+  "episodes": 120,
+  "tasks": 6,
+  "seeds_per_task": 5,
+  "model": "pi05-robotwin2 / 29999",
+  "gate_model": "Mapika/decider-2b-vision",
+  "modes": [
+    {
+      "id": "pi05-native",
+      "n": 30,
+      "successes": 25,
+      "rollout_seconds": 209.5883005807999,
+      "steps": 472.6666666666667,
+      "vla_calls": 298,
+      "gate_calls": 0,
+      "gate_errors": 0,
+      "request_seconds": {
+        "vla_seconds": 0.09451573033225062,
+        "gate_seconds": null
+      },
+      "statuses": {
+        "success": 25,
+        "native_step_budget": 5
+      }
+    },
+    {
+      "id": "pi05-short",
+      "n": 30,
+      "successes": 21,
+      "rollout_seconds": 255.28381076739998,
+      "steps": 580.5666666666667,
+      "vla_calls": 1749,
+      "gate_calls": 0,
+      "gate_errors": 0,
+      "request_seconds": {
+        "vla_seconds": 0.09412446648711287,
+        "gate_seconds": null
+      },
+      "statuses": {
+        "native_step_budget": 9,
+        "success": 21
+      }
+    },
+    {
+      "id": "pi05-decider-compact",
+      "n": 30,
+      "successes": 26,
+      "rollout_seconds": 213.80453468809978,
+      "steps": 450.9,
+      "vla_calls": 398,
+      "gate_calls": 1141,
+      "gate_errors": 0,
+      "request_seconds": {
+        "vla_seconds": 0.09446352713805264,
+        "gate_seconds": 0.3039879701147319
+      },
+      "statuses": {
+        "success": 26,
+        "native_step_budget": 4
+      }
+    },
+    {
+      "id": "pi05-decider-sparse",
+      "n": 30,
+      "successes": 27,
+      "rollout_seconds": 189.58792526560038,
+      "steps": 427.6666666666667,
+      "vla_calls": 294,
+      "gate_calls": 145,
+      "gate_errors": 0,
+      "request_seconds": {
+        "vla_seconds": 0.09409878903740292,
+        "gate_seconds": 0.3044149657931484
+      },
+      "statuses": {
+        "success": 27,
+        "native_step_budget": 3
+      }
+    }
+  ],
+  "task_success": [
+    {
+      "task": "handover_block",
+      "modes": {
+        "pi05-native": {
+          "n": 5,
+          "successes": 3
+        },
+        "pi05-short": {
+          "n": 5,
+          "successes": 3
+        },
+        "pi05-decider-compact": {
+          "n": 5,
+          "successes": 3
+        },
+        "pi05-decider-sparse": {
+          "n": 5,
+          "successes": 4
+        }
+      }
+    },
+    {
+      "task": "lift_pot",
+      "modes": {
+        "pi05-native": {
+          "n": 5,
+          "successes": 5
+        },
+        "pi05-short": {
+          "n": 5,
+          "successes": 5
+        },
+        "pi05-decider-compact": {
+          "n": 5,
+          "successes": 5
+        },
+        "pi05-decider-sparse": {
+          "n": 5,
+          "successes": 5
+        }
+      }
+    },
+    {
+      "task": "open_laptop",
+      "modes": {
+        "pi05-native": {
+          "n": 5,
+          "successes": 5
+        },
+        "pi05-short": {
+          "n": 5,
+          "successes": 3
+        },
+        "pi05-decider-compact": {
+          "n": 5,
+          "successes": 5
+        },
+        "pi05-decider-sparse": {
+          "n": 5,
+          "successes": 5
+        }
+      }
+    },
+    {
+      "task": "open_microwave",
+      "modes": {
+        "pi05-native": {
+          "n": 5,
+          "successes": 5
+        },
+        "pi05-short": {
+          "n": 5,
+          "successes": 1
+        },
+        "pi05-decider-compact": {
+          "n": 5,
+          "successes": 5
+        },
+        "pi05-decider-sparse": {
+          "n": 5,
+          "successes": 5
+        }
+      }
+    },
+    {
+      "task": "put_bottles_dustbin",
+      "modes": {
+        "pi05-native": {
+          "n": 5,
+          "successes": 4
+        },
+        "pi05-short": {
+          "n": 5,
+          "successes": 5
+        },
+        "pi05-decider-compact": {
+          "n": 5,
+          "successes": 4
+        },
+        "pi05-decider-sparse": {
+          "n": 5,
+          "successes": 5
+        }
+      }
+    },
+    {
+      "task": "stack_bowls_three",
+      "modes": {
+        "pi05-native": {
+          "n": 5,
+          "successes": 3
+        },
+        "pi05-short": {
+          "n": 5,
+          "successes": 4
+        },
+        "pi05-decider-compact": {
+          "n": 5,
+          "successes": 4
+        },
+        "pi05-decider-sparse": {
+          "n": 5,
+          "successes": 3
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "pi05-native": {
+        "id": "handover_block-11",
+        "mode": "pi05-native",
+        "success": false,
+        "status": "native_step_budget",
+        "steps": 800,
+        "rollout_seconds": 331.723114446002,
+        "vla_calls": 16,
+        "gate_calls": 0
+      },
+      "pi05-decider-sparse": {
+        "id": "handover_block-11",
+        "mode": "pi05-decider-sparse",
+        "success": true,
+        "status": "success",
+        "steps": 267,
+        "rollout_seconds": 105.92099713900097,
+        "vla_calls": 7,
+        "gate_calls": 3
+      },
+      "id": "handover_block-11",
+      "task": "handover_block",
+      "replan_steps": [
+        10
+      ]
+    },
+    {
+      "pi05-native": {
+        "id": "put_bottles_dustbin-9",
+        "mode": "pi05-native",
+        "success": false,
+        "status": "native_step_budget",
+        "steps": 1700,
+        "rollout_seconds": 756.7438126240013,
+        "vla_calls": 34,
+        "gate_calls": 0
+      },
+      "pi05-decider-sparse": {
+        "id": "put_bottles_dustbin-9",
+        "mode": "pi05-decider-sparse",
+        "success": true,
+        "status": "success",
+        "steps": 778,
+        "rollout_seconds": 358.7987285630006,
+        "vla_calls": 17,
+        "gate_calls": 8
+      },
+      "id": "put_bottles_dustbin-9",
+      "task": "put_bottles_dustbin",
+      "replan_steps": [
+        10,
+        100
+      ]
+    }
+  ],
+  "paired": {
+    "both_success_n": 25,
+    "native_seconds": 156.13345981963977,
+    "sparse_seconds": 159.6192085794004,
+    "success_gain": [
+      "handover_block-11",
+      "put_bottles_dustbin-9"
+    ],
+    "success_loss": []
+  },
+  "notes": [
+    "Same frozen cotrained VLA; not unseen-task VLA generalization",
+    "GIFs sample every ten control actions; playback is not wall-clock timing",
+    "Gate scores and sparse schedule are experimental controls, not safety guarantees"
+  ],
+  "driver": {
+    "cuda_driver": {
+      "ok": true,
+      "exit_code": 0,
+      "details": {
+        "ok": true,
+        "cuInit": 0,
+        "cuDriverGetVersion_status": 0,
+        "cuda_driver_api": 12020
+      },
+      "stdout_tail": "ADAPTIVE_PROBE_JSON={\"ok\": true, \"cuInit\": 0, \"cuDriverGetVersion_status\": 0, \"cuda_driver_api\": 12020}\n",
+      "stderr_tail": ""
+    },
+    "nvidia_smi": {
+      "exit_code": 0,
+      "stdout": "NVIDIA H20, 535.183.06, 97871 MiB\n",
+      "stderr": ""
+    },
+    "bootstrap_python": "3.11.17 (main, Oct  7 2026, 00:02:24) [GCC 15.3.0]",
+    "uv": null,
+    "loader_environment": {
+      "CUDA_VISIBLE_DEVICES": null,
+      "NVIDIA_VISIBLE_DEVICES": "all",
+      "LD_LIBRARY_PATH": ""
+    },
+    "scope": "driver diagnosis only; no model loaded; not an experiment result"
+  },
+  "restore-timing": {
+    "restore_and_asset_staging_seconds": 766.8550042349999
+  },
+  "startup": {
+    "pi05": 20.033411133000072,
+    "gate": 22.04366195900002
+  },
+  "media_counts": {
+    "gif": 120,
+    "mp4": 120
+  }
+}

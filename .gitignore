@@ -18,3 +18,27 @@ build/
 dist/
 .DS_Store
 MUJOCO_LOG.TXT
+# Pinned upstream checkout is downloaded by prepare_adaptive_assets.py.
+third_party/decider/
+
+# Experiment runtime products stay outside versioned source.
+experiments/**/data/
+experiments/**/images/
+experiments/**/outputs/
+experiments/**/checkpoints/
+experiments/**/checkpoint-*/
+experiments/**/*.jsonl
+*.safetensors
+*.ckpt
+*.pth
+*.pt
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.log
+
+# API/account snapshots are private; only reviewed aggregates are archived.
+**/billing-before.json
+**/billing-after.json
+**/connectivity.json

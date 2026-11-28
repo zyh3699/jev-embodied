@@ -1,0 +1,15 @@
+{
+  "format":"embodied-jev-suite-v1", "name":"adaptive-action-reuse-heldout-tasks", "backend":"libero", "split":"test",
+  "cases":[
+    {"id":"object-milk-init2","suite":"libero_object","task_id":7,"init_index":2,"seed":17},
+    {"id":"object-milk-init3","suite":"libero_object","task_id":7,"init_index":3,"seed":18},
+    {"id":"spatial-cookie-init2","suite":"libero_spatial","task_id":6,"init_index":2,"seed":17},
+    {"id":"spatial-cookie-init3","suite":"libero_spatial","task_id":6,"init_index":3,"seed":18},
+    {"id":"goal-cabinet-init2","suite":"libero_goal","task_id":2,"init_index":2,"seed":17},
+    {"id":"goal-cabinet-init3","suite":"libero_goal","task_id":2,"init_index":3,"seed":18},
+    {"id":"goal-bowl-plate-init2","suite":"libero_goal","task_id":8,"init_index":2,"seed":17},
+    {"id":"goal-bowl-plate-init3","suite":"libero_goal","task_id":8,"init_index":3,"seed":18},
+    {"id":"goal-wine-rack-init2","suite":"libero_goal","task_id":9,"init_index":2,"seed":17},
+    {"id":"goal-wine-rack-init3","suite":"libero_goal","task_id":9,"init_index":3,"seed":18}
+  ]
+}

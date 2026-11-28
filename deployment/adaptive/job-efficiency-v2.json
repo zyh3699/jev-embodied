@@ -1,0 +1,47 @@
+{
+  "project_dir": "/mnt/oss/users/zyh/releases/jev-adaptive-efficiency-20261018-v2",
+  "runtime_dir": "/tmp/phase2-bootstrap",
+  "runtime_archive": "/mnt/oss/users/zyh/runtime/adaptive-runtime-cu121-20261018-v1.tar.gz",
+  "runtime_id": "adaptive-cu121-candidate-20261018-v1",
+  "runtime_status": "validated-on-H20-driver535.183.06-by-development-20261018T052723-1",
+  "runtime_lock": "deployment/adaptive/runtime-lock-cu12.json",
+  "disable_torch_compile": true,
+  "pi05_model": "/mnt/oss/users/zyh/models/openpi/pi05_libero",
+  "gate_model": "/mnt/data/share/checkpoints/Mapika/decider-2b-vision",
+  "gate_source": "/mnt/oss/users/zyh/releases/jev-adaptive-20261016/third_party/decider",
+  "output_root": "/mnt/oss/users/zyh/experiments/adaptive-vla-efficiency-v2",
+  "gpu": "0",
+  "pi05_port": 8015,
+  "gate_port": 8016,
+  "prefix_steps": 5,
+  "max_plan_steps": 20,
+  "continue_threshold": 0.8,
+  "evidence_threshold": 0.8,
+  "experimental_continue_threshold": 0.55,
+  "experimental_evidence_threshold": 0.65,
+  "compact_tile_size": 128,
+  "sparse_audit_interval": 8,
+  "warmup_calls": 3,
+  "visual_threshold": 0.03,
+  "startup_timeout": 900,
+  "profiles": {
+    "smoke": {
+      "manifest": "benchmarks/libero-adaptive-smoke.json",
+      "modes": ["pi05-fixed", "pi05-long", "pi05-decider", "pi05-decider-relaxed", "pi05-decider-compact", "pi05-decider-sparse"],
+      "max_steps": 30,
+      "timeout": 300
+    },
+    "development": {
+      "manifest": "benchmarks/libero-adaptive-development.json",
+      "modes": ["pi05-fixed", "pi05-long", "pi05-decider", "pi05-decider-relaxed", "pi05-decider-compact", "pi05-decider-sparse"],
+      "max_steps": 500,
+      "timeout": 1800
+    },
+    "holdout": {
+      "manifest": "benchmarks/libero-adaptive-holdout.json",
+      "modes": ["pi05-fixed", "pi05-long", "pi05-decider", "pi05-decider-relaxed", "pi05-decider-compact", "pi05-decider-sparse"],
+      "max_steps": 500,
+      "timeout": 1800
+    }
+  }
+}

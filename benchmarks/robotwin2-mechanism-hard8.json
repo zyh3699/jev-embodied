@@ -1,0 +1,53 @@
+{
+  "protocol": "robotwin2-mechanism-hard8-clean-v1",
+  "source_revision": "ea8b21121ebb3cd201ff5b3fe361944ac94eda3f",
+  "source_file": "env_cfg/task_config/_eval_step_limit.yml",
+  "source_protocol": "robotwin2-full50-clean-v1",
+  "source_report_sha256": "d583f8957ec37ba2116042657b0ae032d22259f15f56f26c0ef9caa4102de2a2",
+  "task_config": "demo_clean",
+  "tasks": [
+    "hanging_mug",
+    "move_pillbottle_pad",
+    "move_stapler_pad",
+    "click_bell",
+    "stamp_seal",
+    "stack_blocks_three",
+    "blocks_ranking_size",
+    "handover_block"
+  ],
+  "seeds_per_task": 5,
+  "seed_start": 2000,
+  "seed_budget": 100,
+  "max_steps": 0,
+  "step_budget_policy": "Use each task's full official step limit; max_steps=0 delegates to the native environment limit.",
+  "official_step_limits": {
+    "hanging_mug": 900,
+    "move_pillbottle_pad": 400,
+    "move_stapler_pad": 400,
+    "click_bell": 400,
+    "stamp_seal": 400,
+    "stack_blocks_three": 1200,
+    "blocks_ranking_size": 1200,
+    "handover_block": 800
+  },
+  "selection": {
+    "source_mode": "pi05-native",
+    "primary_metric": "historical_success_rate",
+    "ordering": [
+      "historical_success_rate ascending",
+      "task_id lexicographic ascending"
+    ],
+    "take": 8,
+    "rule": "Select the first eight tasks after sorting the full 50-task native baseline by historical success rate, breaking ties lexicographically by task id.",
+    "outcome_scope": "Only historical pi05-native outcomes are used; no other mode outcomes enter task selection.",
+    "metadata_file": "docs/results/robotwin2-mechanism-preparation-20261107/task-selection.json"
+  },
+  "scene_selection": {
+    "rule": "For each task, test candidate seeds in ascending order and accept the first five official expert-feasible scenes before any model rollout.",
+    "eligibility": "env.plan_success and env.check_success() after env.play_once()",
+    "task_config": "demo_clean",
+    "reuse_across_modes": "Freeze the accepted scene identities and prompts; all modes must share the same scenes and initial observation fingerprints.",
+    "no_outcome_filtering": "Do not select, replace, or drop scenes based on any model rollout outcome.",
+    "infeasible_or_error_handling": "Record every attempt and reason. If fewer than five eligible scenes are found in the candidate range, report incomplete preparation rather than silently reducing the denominator."
+  }
+}

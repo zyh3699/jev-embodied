@@ -1,0 +1,37 @@
+{
+  "archives_ready": true,
+  "selection_only": false,
+  "files": [
+    {
+      "name": "embodiments.zip",
+      "path": "/mnt/oss/users/zyh/data/robotwin2/embodiments.zip",
+      "size": 219847741,
+      "sha256": "85ffeff55a5066def5931224a85cfa3f8abaa1fbf779bd17789a7fb3f85bc789",
+      "verified": true
+    },
+    {
+      "name": "objects.zip",
+      "path": "/mnt/oss/users/zyh/data/robotwin2/objects.zip",
+      "size": 3737778549,
+      "sha256": "6aa56b3cf1e1064f7c809308144da36b00815f8b137fef2d7e4de856f8becf27",
+      "verified": true
+    },
+    {
+      "name": "background_texture.zip",
+      "path": "/mnt/oss/users/zyh/data/robotwin2/background_texture.zip",
+      "size": 10970687027,
+      "sha256": "54ede0fb5b783e0faa2bc98720d3affd6ca3bb9280b225b48c1aafaf31473070",
+      "verified": true
+    },
+    {
+      "name": "RoboTwin-lerobot_v30-aloha_agilex-joint-0.tar.gz",
+      "path": "/mnt/data/share/checkpoints/pi05-robotwin2/RoboTwin-lerobot_v30-aloha_agilex-joint-0.tar.gz",
+      "size": 12443100901,
+      "sha256": "957b07d4319746c70ed5173c2b0ae11b96872410d139931de603d9b4c974ee1c",
+      "verified": true
+    }
+  ],
+  "runtime_ready": false,
+  "gpu_render_verified": false,
+  "note": "Archives only; no dependencies installed or experiment executed"
+}

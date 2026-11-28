@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "source": "output/jev-vla-weekly-20261125/evidence.json",
+    "field": "training",
+    "original_evidence_source": "read-only SSH: personal experiments/decider-replan-20261123-v1/status.json and metrics.jsonl",
+    "collection": "Historical read-only record; not a fresh server inspection"
+  },
+  "event": "complete",
+  "completed_utc": "2026-11-22T20:45:08Z",
+  "completed_asia_shanghai": "2026-11-23 04:45:08",
+  "step": 1500,
+  "checkpoint": "checkpoint-01500",
+  "model": "Mapika/decider-2b-vision",
+  "epochs": 3,
+  "world": 2,
+  "batch_per_device": 2,
+  "gradient_accumulation": 4,
+  "effective_batch": 16,
+  "learning_rate": 0.000005,
+  "trainable_parameters": 1881825088,
+  "test_before": {
+    "n": 1000,
+    "accuracy": 0.53,
+    "confusion": [
+      [
+        446,
+        54
+      ],
+      [
+        416,
+        84
+      ]
+    ]
+  },
+  "test_after": {
+    "n": 1000,
+    "accuracy": 0.605,
+    "confusion": [
+      [
+        255,
+        245
+      ],
+      [
+        150,
+        350
+      ]
+    ]
+  },
+  "final_validation_accuracy": 0.751,
+  "labels": "weak intervention proxies, not causal replanning-benefit labels",
+  "label_order": [
+    "continue",
+    "request_replan"
+  ],
+  "confusion_layout": "rows=true label, columns=predicted label",
+  "metrics_semantics": "Offline weak-label classification; not closed-loop task success"
+}

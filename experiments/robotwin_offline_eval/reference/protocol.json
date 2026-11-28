@@ -1,0 +1,43 @@
+{
+  "source": "/mnt/oss/users/zyh/experiments/robotwin2-full50-v1/full-clean-20261024T132502-8737a7",
+  "seed": 20261123,
+  "tasks": [
+    "place_object_basket",
+    "stack_blocks_two",
+    "place_mouse_pad",
+    "pick_dual_bottles",
+    "move_pillbottle_pad",
+    "press_stapler",
+    "beat_block_hammer",
+    "click_bell",
+    "put_object_cabinet",
+    "turn_switch",
+    "place_fan",
+    "scan_object"
+  ],
+  "episodes": 24,
+  "sample_count": 72,
+  "sampling": "12 deterministic hash-selected tasks with both native successes and failures; earliest seed per outcome; 35/65/85 percent episode progress nearest nonempty-queue checkpoint",
+  "annotation": "Assistant visual review before predictions, using task and past/current images; unknown excluded; no API pseudo-labels, no episode-outcome-to-frame-label mapping",
+  "primary_input": "Current head-camera image + task; same training question/options; no state, future or past frames",
+  "secondary_input": "Current 3-camera montage + task; view-format sensitivity only",
+  "limitations": [
+    "Selected success/failure-balanced episodes, not a random deployment sample",
+    "Visible correction-needed proxy, not counterfactual replanning benefit",
+    "Repeated samples within episodes are correlated",
+    "Assistant labels require independent human validation"
+  ],
+  "unique_samples": 71,
+  "label_counts": {
+    "0": 38,
+    "None": 25,
+    "1": 8
+  },
+  "excluded_duplicates": [
+    "rw-057"
+  ],
+  "reviewer": "assistant; not independent human annotation",
+  "outcome_visibility": "Episode outcomes were known in stratified selection; review was not outcome-blinded. No model predictions were available.",
+  "reference_labels": "Provisional visual proxy labels, not replan-benefit ground truth",
+  "labels_sha256": "78a541f0fbf2f42408d6cade0f0585f246b0a57f1f9f8d88f734d3815f0f68ca"
+}

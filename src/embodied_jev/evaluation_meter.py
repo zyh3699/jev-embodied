@@ -40,7 +40,9 @@ def make_policy(provider, connection=None):
                         key = self.connection.get("key", "")
                         record["model"] = model.replace(key, "[hidden]") if key else model
                     usage = body.get("usage")
-                    names = ("prompt_tokens", "completion_tokens") if self.provider == "chat" else ("input_tokens", "output_tokens")
+                    names = (("prompt_tokens", "completion_tokens")
+                             if self.provider in {"chat", "jev-vl"}
+                             else ("input_tokens", "output_tokens"))
                     if isinstance(usage, dict):
                         for side, name in zip(("input", "output"), names):
                             value = usage.get(name)
